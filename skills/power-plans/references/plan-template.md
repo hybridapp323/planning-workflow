@@ -68,8 +68,10 @@ O usuário preenche a coluna Modelo na hora de executar.
 
 **Caminho crítico:** C0 → T2 → I1 → T6 → C1 → S1 → C2
 
-**Estimativa (ordem de grandeza):** ~<N> M tokens totais · ~<N> k de saída no caminho crítico →
-~<N> min de geração + ~<N> min de esperas fixas (<quais>). Domina: <geração | esperas>.
+**Estimativa (ordem de grandeza):** ~<N> M tokens totais · ~<N> k de saída total (código + testes)
+· ~<N> k de saída no caminho crítico → ~<N> min de geração efetiva (~10–15 tok/s com raciocínio e
+ciclos de teste) + ~<N> min de coordenação + ~<N> min de esperas fixas (<quais>) [+ ~<N> min de
+reserva pós-gate na escala completa]. Domina: <geração | coordenação | esperas>.
 
 O gate é um só, antes do primeiro passo irreversível, sobre tudo que foi integrado até ali.
 Nenhuma onda tem gate: quem a guarda é o aceite do coordenador dela e a integração em C1.

@@ -38,14 +38,41 @@ Marque o **caminho crítico**. É o que diz se vale acrescentar worker ou se voc
 **Estimativa: em tokens, nunca em dias.** "Dois dias", "uma semana" medem trabalho humano em
 série; aqui quem implementa é modelo em paralelo, e o que levaria dias costuma sair no mesmo dia.
 O plano dá três números, como ordem de grandeza: **tokens totais** (o custo), **tokens de saída**
-(o que os workers escrevem) e **tempo de relógio** ≈ tokens de saída do **caminho crítico** ÷ vazão
-do modelo (referência: ~60 tok/s), somado às esperas fixas (suíte, deploy, teste pago, aceite do
-usuário). Tarefas fora do caminho crítico entram no custo e não no relógio. Nunca divida o total
+(código **e** testes que os workers escrevem — em escala completa, testes e neutralizações costumam
+dobrar a saída frente ao código de produção) e **tempo de relógio ativo**, composto por quatro
+parcelas:
+
+1. **Geração efetiva no caminho crítico:** `tokens de saída do caminho crítico ÷ vazão efetiva`
+   (**referência: ~10–15 tok/s efetivos**, não os ~60 tok/s de streaming bruto). Um worker com
+   raciocínio alto alterna pensamento invisível, leitura de código, edição, execução de testes,
+   correção e neutralização; como referência prática por tarefa no caminho crítico, ~15–25 min por
+   tarefa Média e ~30–60 min por tarefa Complexa.
+2. **Overhead serial do coordenador:** revisão independente de diff, contraprovas, integração
+   entre trilhas e commits (~5–10 min por tarefa aceita).
+3. **Esperas fixas de validação e ambiente:** suítes completas, carga, build, deploy, teste pago e
+   aceite do usuário.
+4. **Reserva de pós-gate (escala completa):** em planos com muitas tarefas paralelas (8+), prever
+   explicitamente 1 rodada de gate + 1 onda de correção estrutural + revalidação completa
+   (tipicamente +1 h a +1 h 45 min).
+
+Tarefas fora do caminho crítico entram no custo e não no relógio. Nunca divida o total de entrada
 pela vazão: quase todo o total é releitura de contexto, que não custa esse tempo, e a conta sai
 dezenas de vezes maior. Diga qual parcela domina; quando são as esperas, mais worker não adianta.
+Ao medir no fecho, separe sempre **tempo ativo** de **pausas humanas ociosas** entre turnos.
 Vale também na conversa: quando o usuário pergunta o prazo, a resposta sai desta conta, não de
-horas por onda somadas. Medido em 2026-10-23: a resposta em conversa somou horas por camada e deu
-2 a 3 dias para um plano cuja própria conta dava menos de um dia.
+horas por onda somadas.
+
+- *Medido em 2026-10-23:* a resposta em conversa somou horas por camada e deu 2 a 3 dias para um
+  plano cuja própria conta dava menos de um dia.
+- *Medido em 2026-11-22:* num plano completo de 15 tarefas paralelas (banco, API, serviço em
+  segundo plano e interface, ~78 mil linhas de código, testes e documentação), a estimativa antiga
+  a 60 tok/s previu `26–42 min` de geração serial (`260–420k` tokens de saída) e `~2 h a 3 h 40 min`
+  totais incluindo publicação. Na execução real (descontada uma pausa humana ociosa de `7 h 10 min`,
+  sem a etapa de publicação), o **tempo ativo real foi `~5 h 00 min`** (`171 min` em C0 + tarefas
+  em paralelo + aceites do coordenador, `32 min` de validações integradas em paralelo e `95 min` no
+  bloco pós-gate: `18 min` gate + `59 min` onda de correção + `18 min` revalidação). A fórmula a
+  60 tok/s subestimou a geração em ~4×–6× por ignorar raciocínio/loops de teste, dobrou para menos
+  a saída de testes e não orçou overhead do coordenador nem pós-gate.
 
 **Sem número fixo de workers.** Tarefas que tocam arquivos diferentes e não dependem uma da
 outra rodam todas ao mesmo tempo, na mesma trilha ou em trilhas paralelas; um teto como "3 por vez"

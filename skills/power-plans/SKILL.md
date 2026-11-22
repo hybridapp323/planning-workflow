@@ -154,8 +154,10 @@ item 3: suba.
   se resolve congelando em C0, com ponto de integração, ou movendo a consumidora. Não funda trilhas.
 - Escreva sempre: o grafo em ASCII, o que roda junto, o que **não** roda junto com a razão de cada
   par, e o caminho crítico.
-- **Estimativa em tokens, nunca em dias:** totais, de saída, e relógio ≈ saída do caminho crítico
-  ÷ vazão do modelo, mais as esperas fixas. Sem teto fixo de workers.
+- **Estimativa em tokens, nunca em dias:** totais, saída (código e testes) e relógio ≈ saída do
+  caminho crítico ÷ vazão efetiva (~10–15 tok/s com raciocínio e ciclos de teste, não streaming
+  bruto), mais overhead do coordenador, esperas fixas e reserva pós-gate na escala completa
+  (`references/grafo.md`). Sem teto fixo de workers.
 - **Ordene por dependência de comportamento:** primeiro o aditivo e inerte, depois o que entrega,
   por último a chave que liga, reversível em uma linha. Passo de validação com item que você já
   sabe que vai falhar por causa de tarefa posterior: reordene.

@@ -97,8 +97,9 @@ sonda. Recorte antes de entregar (ver *Um pedido, uma família* e *Sonda não é
   coordenador?
 - Algum worker precisa rodar comando que este projeto proíbe delegar?
 - O caminho crítico está marcado?
-- A estimativa está em tokens e tempo de relógio, sem "dias" ou "semanas", e o tempo saiu dos
-  tokens de saída do caminho crítico, não do total?
+- A estimativa está em tokens e tempo de relógio ativo, sem "dias" ou "semanas", usando vazão
+  efetiva (~10–15 tok/s com raciocínio e ciclos de teste, nunca streaming bruto nem total de
+  entrada), com overhead do coordenador, esperas fixas e reserva pós-gate na escala completa?
 - Sobrou placeholder de modelo, e nenhum modelo nomeado?
 - A tabela de níveis tem a linha `Gate / Advisor` com `<MODELO_GATE>`, e o §7 traz o orçamento do
   advisor (uma consulta por veredito de gate)?
