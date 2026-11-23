@@ -80,7 +80,7 @@ de que o desenho depende se mede com uma chamada real, agora ou como primeiro pa
 
 ### Questione o caminho antes de abrir a árvore
 
-O pedido costuma chegar como um **caminho**, não como um **objetivo**. Depois de ler o contexto, escreva em uma linha o objetivo por trás do pedido (se o usuário não disse o para quê, essa é a primeira pergunta, aberta, sem opções) e confira se o caminho pedido é o mais barato até ele. Se existe um que chega lá com uma fração do esforço, ou se o pedido contraria decisão já registrada no projeto, apresente o trade-off e a recomendação **antes** de qualquer pergunta sobre o como. Não fabrique alternativa; se o usuário reafirma o caminho, registre a decisão com a descartada e siga. Pedido com vários subsistemas independentes: diga isso de saída e decomponha, um ciclo por peça; "tudo junto" decide a entrega, não o número de specs (pergunte). Detalhe: `references/profundidade.md`.
+O pedido costuma chegar como um **caminho**, não como um **objetivo**. Depois de ler o contexto, escreva em uma linha o objetivo por trás do pedido (sem o para quê, essa é a primeira pergunta, aberta, sem opções) e confira se o caminho pedido é o mais barato. Se existe caminho que chega lá com uma fração do esforço, ou se contraria decisão já registrada, apresente o trade-off e a recomendação **antes** de perguntar o como. Não fabrique alternativa; se o usuário reafirma, registre a decisão com a descartada e siga. Mesmo tema: uma spec e um plano em ondas paralelas (um leitor por trilha); só separe subsistema ou defeito sem relação (`references/profundidade.md`).
 
 ## Fase 2 — as rodadas
 
@@ -169,7 +169,7 @@ Releia com olhos frios e conserte na hora:
 
 1. **Placeholder** — sobrou "TBD", "a definir", seção vazia, requisito vago?
 2. **Contradição** — alguma seção briga com outra? Resposta de rodada que invalidou uma frase anterior **substitui** a frase; nada contraditório sobrevive "para contexto".
-3. **Escopo** — isso cabe em um plano de implementação só, ou precisa ser decomposto?
+3. **Escopo** — entrou subsistema ou defeito sem relação com o tema que deveria seguir em outro ciclo?
 4. **Ambiguidade** — algum requisito comporta duas leituras? Escolha uma e escreva explícito. Procure token a token, pela lista de *Placeholders* de `references/coverage-scan.md`.
 5. **Decisão órfã** — sobrou decisão marcada "assumida por mim" que devia ter virado pergunta? Se sim, pare a escrita e faça a rodada: não há aprovação depois para pegá-la.
 6. **Rastreabilidade** — todo FR tem cenário de aceitação e uma linha em "como se prova"? Todo SC tem número e baseline?

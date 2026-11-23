@@ -40,24 +40,25 @@ consulta:
 Se para escrever o item 3 você precisar de mais de um dono ou de um contrato novo, a escala não era
 mínima: suba.
 
-### Um pedido, uma família
+### Um plano por tema; ondas paralelas para as trilhas
 
-Quando a entrada é um relatório com vários achados (auditoria, triagem, lista de bugs), agrupe por
-**família**: achados que têm a mesma causa e o mesmo dono da decisão. **Um plano por família**, com
-a família no título. Plano que mistura famílias sem relação é recortado antes de escrever: cada
-família a mais multiplica leituras, contratos, fixtures e rodadas de gate, e nenhuma delas fica
-mais bem consertada por estar junto. O urgente sai já; o resto segue a cadência que o projeto
-definir. Vale para a spec que chega: spec que junta famílias sem relação é recortada no mesmo
-passo (Fase 0, *Validar a spec*), e cada família segue com o seu plano.
+Quando a entrada traz vários itens ou achados, separe apenas o que **não tem relação com o tema**
+(outro serviço independente, ou um defeito alheio descoberto durante a investigação): esse item
+ganha ciclo próprio para não travar nem poluir a iniciativa atual.
 
-Número de requisitos é **alerta que vira pergunta**: passou de uns dez, ou a spec se divide em
-trilhas que ela mesma chama de independentes, recorte em um plano por família. Se o usuário pediu
-tudo junto, isso decide a entrega, não o número de planos: pergunte, com o custo à mostra, se o
-trabalho segue em um plano por trilha com a entrega combinada no fim, ou num plano só. Plano
-único com mais de uma família fica escrito como decisão dele, e o pré-voo roda um verificador
-por trilha (medição em `pre-voo.md`).
-Mudanças que precisam ser atômicas ficam juntas mesmo assim, e o plano diz por quê. Medido no mesmo
-projeto: requisitos por ciclo subiram de 5 para 45 em um mês, sempre juntando o relatório inteiro.
+Quando todas as frentes pertencem ao **mesmo tema ou iniciativa** — mesmo que somem mais de dez
+requisitos ou se organizem em trilhas paralelas (cliente, tempo real, servidor, banco) — o padrão é
+**um único plano dividido em ondas paralelas**, com coordenador principal e um coordenador
+secundário por trilha em worktree própria, nunca vários arquivos de plano para o mesmo assunto.
+
+Para que um plano grande de múltiplas trilhas não dilua a revisão, quem escala por trilha é a
+**verificação**, não o número de documentos: a conferência do construtor e o pré-voo despacham **um
+verificador de contexto limpo por trilha** (medição em `pre-voo.md`), mantendo um único grafo, uma
+única matriz de ownership e uma cadência clara de integração e entrega. Mudanças que precisam ser
+atômicas ficam na mesma onda ou ligadas pela chave final em ordem explícita. Medido em 11/2026:
+aplicar "um plano por subfamília" dentro de uma mesma iniciativa temática levava o agente a propor
+três planos separados para o mesmo pacote, multiplicando cerimônia sem ganho real sobre ondas
+paralelas num plano só.
 
 ### Recortar não é adiar
 

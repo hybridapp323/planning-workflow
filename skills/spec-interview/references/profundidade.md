@@ -41,19 +41,8 @@ Não fabrique alternativa para parecer crítico: se o caminho pedido já é o me
 
 Vale no caminho **arquitetural** sempre e na **limitada** quando o pedido contraria um fato do projeto. Sonda não passa por aqui.
 
-**Se o pedido tem vários subsistemas independentes** ("uma plataforma com chat, arquivos, cobrança e analytics"), diga isso imediatamente, antes de gastar perguntas refinando detalhe. Ajude a decompor: quais são as peças independentes, como se relacionam, em que ordem. Cada peça ganha o próprio ciclo spec → plano → implementação.
+**Separe o que não tem relação; mantenha junto o que é do mesmo tema.** Se o pedido mistura subsistemas sem relação ("uma plataforma com chat, arquivos, cobrança e analytics") ou se surgir no caminho um defeito em outro serviço fora do assunto, diga isso de saída e separe em ciclos próprios. Já quando todas as frentes pertencem ao **mesmo tema ou iniciativa** (uma auditoria temática, uma capacidade que atravessa cliente, servidor e banco), o padrão é **uma spec única e um plano único dividido em ondas paralelas** (coordenador principal na árvore principal e coordenadores secundários por trilha), não vários arquivos de plano para o mesmo assunto.
 
-**"Quero tudo junto" decide a entrega, não o número de specs.** Quando o usuário pede as peças
-entregues de uma vez, pergunte as duas coisas em separado, com a sua recomendação: a publicação é
-única? E o trabalho segue em uma spec ou em uma por peça, com a entrega combinada no fim? Diga o
-custo de cada opção: uma spec só reparte a entrevista, a conferência e a revisão por todas as
-peças, e a peça mais delicada recebe a mesma atenção que a mais simples. O mesmo vale quando a
-spec, já no meio, passa de uns dez requisitos ou você se pega escrevendo "trilhas independentes":
-pare e pergunte antes de continuar. Se o usuário mantém tudo numa spec, registre a decisão e rode
-a conferência do construtor por trilha.
+**Mais de dez requisitos ou várias trilhas pedem leitores separados, não planos separados.** Quando uma spec do mesmo tema passa de uns dez requisitos ou tem trilhas paralelas, não empurre a divisão em múltiplos planos: mantenha um único plano por ondas e proteja a atenção despachando **um leitor de contexto limpo por trilha** na conferência do construtor e no pré-voo. Assim cada trilha recebe leitura dedicada sem obrigar o usuário a coordenar vários documentos do mesmo tema.
 
-Medido em 11/2026: perguntado sobre a entrega, o usuário pediu todas as peças de uma vez, e isso
-foi lido como uma spec e um plano. Saíram cerca de 30 requisitos em cinco trilhas e um plano
-de 51 tarefas e mais de 5 mil linhas, escrito em menos de quatro horas. O pré-voo e a revisão
-externa devolveram 58 achados, e as correções caíram em outros requisitos; os dois requisitos que
-depois custaram correção em cadeia passaram por todas as leituras sem achado nenhum.
+Medido em 11/2026: num ciclo de ~30 requisitos em cinco trilhas lido por um único verificador global, o pré-voo e a revisão devolveram 58 achados concentrados nas trilhas mais visíveis e deixaram dois requisitos delicados sem nenhum; repartir a leitura por trilha resolveu a diluição de atenção sem quebrar uma iniciativa coesa em vários arquivos de plano (onde o agente passava a sugerir três planos separados para tarefas do mesmo tema).

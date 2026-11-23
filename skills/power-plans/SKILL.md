@@ -58,10 +58,10 @@ Decida antes de escrever, e diga ao usuário qual escolheu e por quê.
 - **Teto de tamanho.** Plano mínimo cabe numa tela (umas 40 linhas); parcial, em umas 200. Em
   qualquer escala, plano mais evidência maior que o diff que ele planeja é sinal de duas famílias
   ou de sonda arquivada: recorte antes de entregar.
-- **Um plano por família** (mesma causa, mesmo dono da decisão). Relatório com vários achados é
-  recortado antes de escrever. Mais de uns dez requisitos, ou trilhas que a spec chama de
-  independentes: **pergunte** ao usuário antes de recortar ("tudo junto" decide a entrega, não o
-  número de planos).
+- **Um plano por tema, ondas por trilha.** Frentes do mesmo tema ou iniciativa entram num único
+  plano dividido em ondas paralelas (coordenador principal, secundários por trilha e um verificador
+  por trilha no pré-voo); só separe em outro plano serviço independente ou defeito sem relação com
+  o tema (`references/escala.md`).
 - **Recortar nunca é adiar.** Spec fechada sai planejada inteira neste ciclo: todo requisito tem
   tarefa antes de qualquer execução. Entrega em fatias é ordem dentro do plano (ondas, e a chave
   que liga cada fatia), nunca "esta parte agora, o resto se planeja depois": o que fica para
