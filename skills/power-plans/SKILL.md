@@ -138,11 +138,13 @@ item 3: suba.
   e as simuladas). Tarefas em tabela compacta carregam as colunas `FR` e `Pronto quando`.
 - Risco de ordem de eventos ou de integração: a primeira prova do percurso crítico roda na
   integração real assim que as dependências existem, antes de ampliar variantes.
-- **Tela.** Tarefa que entrega interface com referência visual aprovada (spec §8.3) leva no
-  `Pronto quando` a comparação lado a lado com a referência, estado a estado. O plano põe um passo
-  do coordenador "comparação de tela" **antes** do passo que integra ou publica o front, e esse
-  passo só roda com o arquivo de comparação de cada tarefa de tela presente. Spec com interface e
-  sem referência visual nem dispensa registrada: volte à spec antes de planejar.
+- **Tela.** Com referência visual ou protótipo interativo aprovado (spec §8.3), o plano inclui um
+  passo antes da onda 1 para capturar **todos** os estados da referência (fechado, aberto, expandido,
+  erro, folhas e sequência de transições/animações) e anexá-los ao brief. Cada tarefa de tela leva no
+  `Pronto quando` comparação lado a lado de todos os estados **mais vídeo quadro a quadro** de toda
+  transição, animação e resposta de primeiro toque, fechados pelo passo "comparação de tela" do
+  coordenador **antes** de integrar ou publicar (`references/decompor.md`). Sem referência nem
+  dispensa registrada: volte à spec.
 
 ## 4. Grafo
 

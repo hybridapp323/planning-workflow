@@ -214,3 +214,35 @@ real e separe os eventos como acontecem nela; registre candidato, resultado e li
 Esta é prova no aceite do coordenador, não outro gate adversarial, e respeita as autorizações
 do projeto. Medido em 2026-10-09: testes com etapas agrupadas passaram com falhas de transição
 e reabertura na aplicação real; a prova tardia exigiu novas rodadas de correção.
+
+### Interface com protótipo interativo: captura completa, transições e primeiro toque
+
+Quando a spec referencia um protótipo interativo aprovado, **resumo em prosa não transfere a
+interface para o executor**: quem implementa a partir de texto improvisa hierarquia, tamanho de
+botão, cortes secos entre passos e deixa de fora micro-interações e coreografias de envio ou
+confirmação. O plano trava esse desvio em três pontos obrigatórios:
+
+1. **Pacote de referência antes da onda 1 (passo do coordenador).** Antes de despachar qualquer
+   tarefa de interface, capture o protótipo inteiro em todos os estados relevantes (inicial,
+   selecionado, expandido/recolhido, carregamento, erro, folhas secundárias, confirmação e pós-ação)
+   e registre a lista de transições, animações, gestos e tempos da referência. O brief de cada tarefa
+   de tela referencia esses arquivos diretamente — nunca só uma paráfrase.
+2. **Transições e controles nativos entram no contrato e no `Pronto quando`.** Transição entre
+   passos, abertura/expansão de seções, animação de envio/confirmação e feedback tátil/visual do
+   controle nativo não são "polimento posterior": entram explícitos na tarefa com critério verificável.
+   Quando um controle do sistema (slider, seletor, campo) convive com gestos ou wrappers da tela
+   (ex.: detector de toque para dispensar teclado), o critério exige testar a resposta visual e
+   funcional já no **primeiro toque**, não apenas depois do foco adquirido.
+3. **Comparação lado a lado com prints + vídeo quadro a quadro antes de integrar ou publicar.**
+   Capturas estáticas provam composição; **não** provam transição, voo, morph nem resposta de
+   primeiro toque. Para toda parte animada ou gestual, o passo "comparação de tela" do coordenador
+   exige gravação em vídeo (20 a 30 fps) com quadros extraídos da janela do gesto/transição,
+   comparada contra a referência aprovada, além da execução real das ações críticas contra o backend
+   (erros de latência ou limite de recurso sob uso real aparecem ali, não em mock).
+
+Medido em 11/2026: num fluxo multi-etapas com protótipo interativo aprovado, despachar tarefas de
+interface a partir de descrição textual e validar a primeira entrega apenas com capturas estáticas
+deixou passar hierarquia alterada, botões de ação desproporcionais, controle nativo sem feedback
+visual no primeiro toque, cortes secos entre etapas e ausência das coreografias de envio e
+confirmação — exigindo uma rodada completa de refino, captura integral do protótipo e validação em
+vídeo quadro a quadro.

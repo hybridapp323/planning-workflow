@@ -89,13 +89,20 @@ credencial colada>.
    passo em que a regra da tarefa não é alcançada (o gatilho sai num estado e a regra trata em
    outro), o termo que classifica a entrada e não tem definição na spec, e o cenário sem as
    entradas literais.
+7. INTERFACE COM PROTÓTIPO APROVADO (quando o plano entrega tela). Confira se existe passo antes da
+   onda 1 para capturar todos os estados do protótipo (fechado, expandido, folhas, erro,
+   carregamento), se cada tarefa de tela explicita as transições/animações e a interação de
+   primeiro toque no `Pronto quando`, e se o passo "comparação de tela" exige comparação lado a
+   lado + vídeo quadro a quadro das animações antes de integrar ou publicar.
 
-Antes da tabela, a cobertura dos itens 5 e 6, uma linha cada, mesmo quando não há achado:
+Antes da tabela, a cobertura dos itens 5, 6 e 7, uma linha cada, mesmo quando não há achado:
 - por requisito da spec no seu alcance: a frase do requisito, a frase do contrato ou da tarefa que
   o implementa, e as condições que só a segunda tem ("nenhuma" vale);
 - por cenário de aceitação com mais de uma interação: o estado em cada passo e se a regra é
-  alcançada.
-Requisito ou cenário sem linha conta como não conferido.
+  alcançada;
+- se há tarefa de interface com protótipo aprovado: se o pacote de capturas pré-onda 1, as
+  transições/animações no `Pronto quando` e o vídeo quadro a quadro no aceite estão presentes.
+Requisito, cenário ou frente de tela sem linha conta como não conferido.
 
 Depois responda em tabela, do mais grave ao menos grave, só o confirmado com evidência, no máximo 15:
 achado | evidência (arquivo:linha ou saída do comando) | classe (fato errado, consumidor esquecido,

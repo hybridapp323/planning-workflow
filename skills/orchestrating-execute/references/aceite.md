@@ -107,14 +107,16 @@ Se a spec ou o plano cita um protótipo aprovado pelo usuário (artefato, Figma,
 opcional, não depende de o plano repetir a exigência e não se troca por "revisei os screenshots".
 
 1. **Uma linha por estado de cada prancha que a tarefa toca:** a captura da implementação ao lado
-   da prancha aprovada, no mesmo estado (carregando, vazio, erro, resultado; computador e
-   celular). Interação e animação também entram: clique, seleção, progresso, transição e o que
-   aparece depois do clique. Para o que se mexe, grave (vídeo ou GIF) ou capture a sequência de
-   quadros, nos dois lados.
+   da prancha aprovada, no mesmo estado (inicial, selecionado, expandido/recolhido, carregando,
+   vazio, erro, folhas secundárias, resultado; computador e celular). Interação, animação e
+   **comportamento de primeiro toque** também entram: clique, arraste inicial de controles nativos,
+   seleção, progresso, transição entre etapas e coreografia de envio/confirmação. Para tudo que se
+   mexe, grave vídeo (20 a 30 fps) e extraia quadros da janela do gesto/transição — nunca aprove
+   animação ou gesto só por print estático.
 2. **Confira composição, não só defeito:** layout e onde a tela vive (dentro do app ou fora),
-   navegação e destaque do item atual, imagens e exemplos que a prancha mostra, ordem e textos.
-   Revisar captura procurando bug (plural, transbordo) não é comparar com o protótipo: os dois
-   passam juntos e a tela sai diferente.
+   navegação e destaque do item atual, proporção e hierarquia dos botões/ações, imagens e exemplos
+   que a prancha mostra, ordem e textos. Revisar captura procurando bug (plural, transbordo) não é
+   comparar com o protótipo: os dois passam juntos e a tela sai diferente.
 3. **Diferença é devolução.** Cada divergência vira correção (`T<n>b`) ou adaptação aceita pelo
    usuário por escrito, registrada no documento do ciclo com o motivo. Divergência que só você
    aceitou é desvio do protótipo, não adaptação.
@@ -128,11 +130,19 @@ opcional, não depende de o plano repetir a exigência e não se troca por "revi
    não substitui a comparação: diga que a tela ainda não foi comparada e faça antes de integrar.
    Regra em prosa já existia no plano quando o caso abaixo aconteceu; o que faltava era a trava.
 
-O brief do worker de front leva o caminho das pranchas e esta exigência no `Pronto quando`; quem
-roda e julga a comparação final é você, no aceite.
+O brief do worker de front leva o pacote completo de capturas de todos os estados do protótipo (não
+só um resumo textual) e esta exigência no `Pronto quando`; quem roda e julga a comparação final é
+você, no aceite.
 
 Medido em 09/11/2026: o plano mandava comparar com o protótipo, o aceite só revisou capturas
 procurando defeito, e a área foi para produção fora do layout do app, com abas sem destaque,
 itens de uma lista sem as imagens da prancha, opções de escolha sem o exemplo visual e um
 progresso diferente do aprovado. O usuário reprovou a UI inteira, e o redesign custou um ciclo
 novo.
+
+Medido em 24/11/2026: num fluxo multi-etapas com protótipo interativo aprovado, despachar a tela
+por resumo textual e validar a primeira entrega sem vídeo quadro a quadro das animações nem teste
+de primeiro toque deixou passar cortes secos entre etapas, ausência da coreografia de envio e
+confirmação, botões desproporcionais e um controle nativo que só exibia o feedback visual no
+segundo toque (porque um wrapper de tela roubava o primeiro gesto). A segunda rodada com captura
+integral do protótipo e vídeo a 20–30 fps de cada gesto/transição fechou a paridade de primeira.
