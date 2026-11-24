@@ -61,17 +61,30 @@ cron virado tarefa de backlog; o usuário teve de pedir de novo.
 ## Fecho
 
 1. Rode lint e testes do projeto, você mesmo.
-2. **Mova plano e spec pelo tipo de entrega que o plano declarou** (`power-plans`, seção
-   *Saída de "em validação"*), no mesmo commit do fecho. Se o projeto guarda planos em pastas
-   por estado (a fazer / em validação / feito, ou o nome que o `CLAUDE.md` / `AGENTS.md` der):
-   - **Com backend:** de "a fazer" para "em validação", com `sai até AAAA-MM-DD` na linha de
-     estado, e o(s) cron(s) de verificação **já agendado(s)** (o do prazo e, se a mudança envia
-     algo a pessoas reais, a leitura curta de 7 dias), com o nome de cada um na linha de estado, no
-     MESMO commit do fecho (ver *Cron de verificação: nunca pendente*, abaixo). **Nunca vá para
-     "feito" no fecho:** quem move é quem lê o veredito.
+2. **Portão obrigatório — mova plano e spec pelo tipo de entrega que o plano declarou** (`power-plans`, seção
+   *Saída de "em validação"*), no mesmo commit da integração ou do fecho. **O ciclo não fecha sem
+   este passo:** código integrado à branch principal ou entregue para validação **nunca** pode
+   deixar plano e spec parados em "a fazer" ou na raiz. Mova junto os anexos do ciclo (arquivo de
+   estado corrente, pastas de evidência, comparações de tela) e atualize a linha `**Estado:**` para
+   que pasta e conteúdo não se contradigam.
+   - *Por que virou portão explícito* (medido em 11/2026): quando a entrega passa por merge, canal
+     de teste e só depois produção, o coordenador encerrava a sessão logo após integrar o código e
+     esquecia de mover a documentação — dez planos já integrados à branch principal acumularam na
+     pasta de "a fazer" ou na raiz, misturando trabalho entregue com trabalho não iniciado.
+   Se o projeto guarda planos em pastas por estado (a fazer / em validação / feito, ou o nome que o
+   `CLAUDE.md` / `AGENTS.md` der):
+   - **Com backend (ou fase 1 integrada aguardando validação para abrir fase 2):** de "a fazer"
+     para "em validação", com `sai até AAAA-MM-DD` na linha de estado, e o(s) cron(s) de
+     verificação **já agendado(s)** (o do prazo e, se a mudança envia algo a pessoas reais, a
+     leitura curta de 7 dias), com o nome de cada um na linha de estado, no MESMO commit do fecho
+     (ver *Cron de verificação: nunca pendente*, acima). **Nunca vá para "feito" no fecho:** quem
+     move é quem lê o veredito.
    - **Só interface:** o usuário valida antes de produção; publicada em produção, vai direto para
      "feito", sem prazo nem cron. Se a publicação ainda não aconteceu, siga para "em validação"
      com a nota "só interface: vai para feito ao publicar em produção".
+   - **No relatório final ao usuário**, declare explicitamente em uma linha: de qual pasta para
+     qual pasta plano e spec foram movidos (e o motivo, se continuarem em "em validação"). Se essa
+     linha não puder ser escrita com um `git mv` já commitado, o fecho está incompleto.
    Reescreva toda referência ao caminho antigo: índices, outros planos, skills, scripts e
    comentário de código. Link relativo de dentro da pasta movida muda de profundidade junto.
    Se o projeto não tem pastas de estado, pergunte uma vez se quer adotá-las; sem resposta,

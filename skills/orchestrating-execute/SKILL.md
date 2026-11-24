@@ -61,6 +61,9 @@ sozinho: releia a referência da fase em que você está antes de continuar.
 9. **Reparo é do modelo da tarefa.** Você conserta no aceite só o trivial, sem decisão de
    comportamento (um texto, uma linha), e registra. O resto volta ao worker, no mesmo terminal.
 10. **Worker escala, não improvisa.** E você trata escalação na hora: worker escalando está parado.
+11. **Código integrado sai de "a fazer" no mesmo commit.** Plano e spec nunca ficam em "a fazer"
+    depois de integrados à branch principal ou entregues em validação; mova junto com a entrega,
+    atualize a linha de estado e declare o destino no relatório final.
 
 ## 1. Preflight
 
@@ -177,9 +180,14 @@ sozinho: releia a referência da fase em que você está antes de continuar.
 - **Cron de verificação: nunca pendente.** Ele entra agendado no mesmo commit do fecho, com a
   prova de que a janela abre na data. Mudança que envia algo a pessoas reais leva também a leitura
   curta de 7 dias; se o plano não trouxe, acrescente e diga.
-- **No fecho:** lint e testes você mesmo; mover plano e spec pelo tipo de entrega declarado;
-  commit; responder os portões de entrega do projeto; documentação exigida no mesmo commit; fechar
-  tasks e terminais; conferir que toda `ADV-n` tem registro; dizer o que ficou de fora.
+- **Portão de fecho — mover plano e spec (obrigatório):** antes de declarar o ciclo encerrado ou
+  integrado, mova plano, spec e anexos (arquivo de estado, comparações) para a pasta do estado
+  real ("em validação" ou "feito", nunca deixando em "a fazer" depois de integrar), atualize a
+  linha de estado e as referências no mesmo commit, e declare no relatório final de onde para onde
+  foram movidos. Faltou mover, o ciclo não fechou.
+- **No fecho:** lint e testes você mesmo; commit; responder os portões de entrega do projeto;
+  documentação exigida no mesmo commit; fechar tasks e terminais; conferir que toda `ADV-n` tem
+  registro; dizer o que ficou de fora.
 - **Preencha a parte de execução do `## Registro do ciclo` do plano** (o bloco e as regras estão
   nas referências da skill `power-plans`, arquivo `registro-do-ciclo.md`): emendas de contrato, escalações, veredito e achados do gate,
   comparação de tela, sonda externa, tokens. Desconhecido é `nd`. Sem ele ninguém consegue medir
