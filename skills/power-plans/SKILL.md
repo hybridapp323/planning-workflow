@@ -159,7 +159,8 @@ item 3: suba.
 - **Estimativa em tokens, nunca em dias:** totais, saída (código e testes) e relógio ≈ saída do
   caminho crítico ÷ vazão efetiva (~10–15 tok/s com raciocínio e ciclos de teste, não streaming
   bruto), mais overhead do coordenador, esperas fixas e reserva pós-gate na escala completa
-  (`references/grafo.md`). Sem teto fixo de workers.
+  (`references/grafo.md`). Serve só para noção de dimensão do usuário, não é teto de parada. Sem
+  teto fixo de workers.
 - **Ordene por dependência de comportamento:** primeiro o aditivo e inerte, depois o que entrega,
   por último a chave que liga, reversível em uma linha. Passo de validação com item que você já
   sabe que vai falhar por causa de tarefa posterior: reordene.
@@ -175,7 +176,8 @@ item 3: suba.
 - Gate é tarefa com nível, dono e "bloqueia C<z>" no título. BLOQUEIA pede correção com teste, não
   segunda rodada.
 - Declare o modelo e o orçamento do advisor na linha `Gate / Advisor`. No §7: aceitação
-  observável, limites técnicos, tokens e saldo pago já autorizado, num estado corrente único.
+  observável, freio de tentativas/patinação (sem teto de tokens) e saldo pago já autorizado, num
+  estado corrente único.
 - Revisão da spec ou do plano nunca é tarefa do grafo: nenhum `S0`, nenhum "bloqueia a onda 1".
 
 ## 6. Fecho do plano
@@ -206,8 +208,9 @@ isso a conferência é mecânica e de olhos novos, nesta ordem (`references/pre-
 
 ## 8. Pare e pergunte: revisão externa ou commit e push
 
-- Plano escrito, pré-voo limpo e nenhuma decisão do usuário em aberto: **pare, sem commitar.** Uma
-  pergunta, duas opções, a recomendada primeiro.
+- Plano escrito, pré-voo limpo e nenhuma decisão do usuário em aberto: **pare, sem commitar**,
+  informe ao usuário a estimativa de tokens e tempo ativo (noção de dimensão) e faça uma pergunta
+  com duas opções, a recomendada primeiro.
 - **Escala completa:** recomende a revisão externa, dizendo o que este plano tem de caro, e peça o
   modelo. **Mínima e parcial:** recomende commit e push; revisão externa só se o usuário pedir.
 - Usuário já nomeou o modelo no pedido: rode sem perguntar. O modelo nomeado decide o mecanismo:
@@ -219,7 +222,8 @@ isso a conferência é mecânica e de olhos novos, nesta ordem (`references/pre-
 - **Ao receber o relatório:** confira cada bloqueador você mesmo (recusar com prova também é
   triagem; aceitar tudo por deferência não é), separe o técnico da decisão de negócio, leve as
   decisões de negócio ao usuário numa rodada **antes** do commit, registre aceitos, recusados e o
-  custo de cada um (documental, decisão, redesenho), e commite e dê push sem novo aval.
+  custo de cada um (documental, decisão, redesenho), commite e dê push sem novo aval, e informe ao
+  usuário a estimativa final de tokens e tempo ativo na entrega do plano.
 - **Bloqueador de redesenho se redesenha neste ciclo.** Nunca vira recorte com parte "em aberto".
   Dois planos do mesmo pedido saem os dois fechados, com o mesmo coordenador principal, um
   secundário cada e o paralelismo entre eles escrito (`references/escala.md`).

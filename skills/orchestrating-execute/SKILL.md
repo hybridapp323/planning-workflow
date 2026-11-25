@@ -74,9 +74,9 @@ sozinho: releia a referência da fase em que você está antes de continuar.
   escrito; erro novo é âncora deslocada, e se conserta no plano antes do primeiro despacho.
 - Saiba quais arquivos modificados na árvore não são deste trabalho.
 - Tarefa do grafo que revisa o próprio plano não é passo de execução: pule e diga que pulou.
-- **Controle de avanço:** registre o comportamento observável de aceitação, os limites de
-  candidatas e tentativas, a estimativa de tokens e o saldo pago já autorizado, num estado
-  corrente único. Trocar SHA, worker ou sessão não zera tentativas.
+- **Controle de avanço:** registre o comportamento observável de aceitação, o freio de candidatas
+  e tentativas (intervir se um worker patina sem avanço, sem teto de tokens) e o saldo pago já
+  autorizado, num estado corrente único. Trocar SHA, worker ou sessão não zera tentativas.
 - Lote com modelo estocástico não fecha em 100% por amostra: classifique cada vermelho (defeito
   que repete, ou variação) antes de abrir candidata. E verde não é aceite: leia as respostas.
 

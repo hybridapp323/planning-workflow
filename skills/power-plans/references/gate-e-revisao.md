@@ -30,11 +30,12 @@ e esforço da linha `Gate / Advisor`. Além de mecanismo/contrato, limite técni
 tentativas ou esforço e segunda reprovação da mesma família acionam consulta automática,
 sem perguntar ao usuário se deve insistir.
 
-Em §7, declare aceitação observável, limites técnicos, tokens totais/saída/caminho crítico e
-saldo pago já autorizado. Mantenha fonte, último aceite, falha/família, tentativas, consumo,
-evidência e próximo passo em um estado corrente único. Trocar SHA/worker/sessão não zera
-contadores. O advisor define o rumo e a prova offline antes da campanha completa; não autoriza
-requisito novo, residual, ação irreversível ou quota adicional. Detalhe em
+Em §7, declare aceitação observável, freio técnico de candidatas/tentativas (para intervir se um
+worker patinar sem avanço, sem teto de tokens) e saldo pago já autorizado. A estimativa de tokens
+e tempo fica em §2 só como referência de dimensão. Mantenha fonte, último aceite, falha/família,
+tentativas, consumo, evidência e próximo passo em um estado corrente único. Trocar SHA/worker/sessão
+não zera contadores. O advisor define o rumo e a prova offline antes da campanha completa; não autoriza
+requisito novo, residual, ação irreversível ou verba paga adicional. Detalhe em
 `orchestrating-execute`, seção O advisor e `references/advisor.md`.
 
 ### Revisão externa da spec e do plano: o agente para e pergunta, o usuário decide
@@ -69,10 +70,11 @@ implementação. Implementar exige pedido explícito do usuário, e a skill ent�
 
 - **Commit e push:** registre "não solicitada" no §0.1, commite spec e plano juntos com caminhos
   explícitos (nunca "adicione tudo") e dê push na branch principal, seguindo a convenção de git do
-  projeto. Relate os caminhos e o commit, e pare.
+  projeto. Relate os caminhos, o commit e a estimativa de tokens e tempo ativo, e pare.
 - **Revisão externa:** rode pelo procedimento de `references/external-review.md`. Ao receber o
   relatório, o coordenador o analisa como abaixo, decide o que entra e o que é recusado, aplica,
-  registra no §0.1, e commita e dá push na branch principal **sem pedir aval**. A única parada
+  registra no §0.1, e commita e dá push na branch principal **sem pedir aval**, informando na
+  entrega a estimativa final de tokens e tempo ativo. A única parada
   antes do commit é decisão de negócio nascida da revisão (sem resposta técnica): essa vai ao
   usuário numa rodada, e o commit vem logo depois da resposta.
 

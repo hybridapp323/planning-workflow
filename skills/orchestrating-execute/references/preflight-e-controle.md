@@ -35,9 +35,10 @@ segue a seção *Dois mecanismos de qualidade*.
 
 ## Controle de avanço e custo
 
-Registre no plano o comportamento observável de aceitação, limites técnicos de candidatas e
-tentativas, estimativas de tokens totais/saída/caminho crítico e saldo pago já autorizado.
-Estimativa não concede quota. Mantenha um estado corrente único: fonte, último aceite,
+Registre no plano o comportamento observável de aceitação, o freio técnico de candidatas e
+tentativas (para intervir se um worker patinar sem solução) e o saldo pago já autorizado. A
+estimativa de tokens e tempo do plano serve apenas para noção de dimensão, nunca como teto de
+parada de tokens. Mantenha um estado corrente único: fonte, último aceite,
 falha/família, tentativas acumuladas, consumo, evidência e próximo passo; ligue logs por
 referência. Contagem de testes verdes não aprova jornada vermelha ou prova modelo simulado.
 

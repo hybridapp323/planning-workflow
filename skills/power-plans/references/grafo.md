@@ -37,7 +37,9 @@ Marque o **caminho crítico**. É o que diz se vale acrescentar worker ou se voc
 
 **Estimativa: em tokens, nunca em dias.** "Dois dias", "uma semana" medem trabalho humano em
 série; aqui quem implementa é modelo em paralelo, e o que levaria dias costuma sair no mesmo dia.
-O plano dá três números, como ordem de grandeza: **tokens totais** (o custo), **tokens de saída**
+A estimativa serve apenas para dar ao usuário uma noção da dimensão do plano (não vira teto de
+parada de tokens na execução) e deve sempre ser informada ao usuário ao entregar o plano pronto ou
+revisado. O plano dá três números, como ordem de grandeza: **tokens totais** (dimensão), **tokens de saída**
 (código **e** testes que os workers escrevem — em escala completa, testes e neutralizações costumam
 dobrar a saída frente ao código de produção) e **tempo de relógio ativo**, composto por quatro
 parcelas:

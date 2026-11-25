@@ -266,9 +266,9 @@ Só o coordenador roda estes. Nenhum worker.
 
 Estado corrente único: <fonte; último aceite; falha/família; tentativas; consumo;
 evidência; próximo passo>. Atualizar, sem copiar a cronologia inteira.
-Limites: <tokens totais; saída; caminho crítico; candidatas/tentativas; runs já autorizados>.
-Estimativa não concede quota. Freio técnico chama advisor; produto, residual, ação não
-autorizada ou verba adicional continuam com o usuário.
+Freios: <candidatas/tentativas por família quando um worker patina sem avanço; saldo/runs pagos já autorizados (se houver)>.
+Sem teto de tokens (a estimativa em §2 serve apenas para dimensão). Freio técnico chama advisor;
+produto, residual, ação não autorizada ou verba paga adicional continuam com o usuário.
 
 | Risco | Mitigação |
 | ----- | --------- |
