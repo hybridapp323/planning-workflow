@@ -26,6 +26,8 @@ Nunca herde o modelo de Complexa para esse papel.
 
 Se o usuário atribuir um modelo por tarefa ou por nível, aceite: o que ele fixou vale como está.
 
+**Mapeamento de modelo → provedor → harness (CLI):** consulte a skill `model-catalog` (quando instalada na máquina) antes de montar os comandos de terminal, para respeitar o provedor e o harness corretos de cada modelo. Se o ciclo usar uma versão mais nova de um modelo do catálogo, atualize o catálogo na hora substituindo a versão anterior (sem manter legado).
+
 ### Esforço: do usuário quando ele nomeia, seu por tarefa quando não
 
 Esforço alto paga exploração e decisão. Quando o worker começa, a spec já decidiu, o plano já
