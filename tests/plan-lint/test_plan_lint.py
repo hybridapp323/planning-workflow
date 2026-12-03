@@ -795,6 +795,49 @@ class AprimoramentosV2(Asserts):
             self.assertTrue(any(a["checagem"] == "project-lint" and "timeout" in a["mensagem"] for a in rel.achados),
                             rel.achados)
 
+    # ---- 11. checkout-atrasado ----
+    def test_11_checkout_atrasado_detecta_base_velha_perfil_remoto_e_allow_behind(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            remoto = Path(tmp) / "remoto.git"
+            outro = Path(tmp) / "outro"
+            raiz = Path(tmp) / "local"
+            subprocess.run(["git", "init", "--bare", "-q", "-b", "main", str(remoto)], check=True)
+            shutil.copytree(REPO, raiz)
+            subprocess.run(["git", "-C", str(raiz), "init", "-q", "-b", "main"], check=True)
+            subprocess.run(["git", "-C", str(raiz), "config", "user.email", "t@example.com"], check=True)
+            subprocess.run(["git", "-C", str(raiz), "config", "user.name", "Test"], check=True)
+            subprocess.run(["git", "-C", str(raiz), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(raiz), "commit", "-qm", "init"], check=True)
+            subprocess.run(["git", "-C", str(raiz), "remote", "add", "origin", str(remoto)], check=True)
+            subprocess.run(["git", "-C", str(raiz), "push", "-q", "-u", "origin", "main"], check=True)
+
+            # Em dia com origin/main passa
+            code, d = rodar(LIMPO, root=raiz)
+            self.assertEqual(code, 0, d["achados"])
+            self.assertSem(d, "checkout-atrasado")
+
+            # Outro clone avança origin/main adicionando .claude/plan-profile.md
+            subprocess.run(["git", "clone", "-q", str(remoto), str(outro)], check=True)
+            subprocess.run(["git", "-C", str(outro), "config", "user.email", "t@example.com"], check=True)
+            subprocess.run(["git", "-C", str(outro), "config", "user.name", "Test"], check=True)
+            (outro / ".claude").mkdir(parents=True, exist_ok=True)
+            (outro / ".claude" / "plan-profile.md").write_text("---\n---\n# perfil\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(outro), "add", ".claude/plan-profile.md"], check=True)
+            subprocess.run(["git", "-C", str(outro), "commit", "-qm", "add profile"], check=True)
+            subprocess.run(["git", "-C", str(outro), "push", "-q", "origin", "main"], check=True)
+
+            # Local faz fetch sem atualizar HEAD -> reprova com checkout-atrasado e avisa do perfil
+            subprocess.run(["git", "-C", str(raiz), "fetch", "-q", "origin"], check=True)
+            code2, d2 = rodar(LIMPO, root=raiz)
+            self.assertEqual(code2, 1)
+            self.assertAchou(d2, "checkout-atrasado", trecho="1 commit(s) atrás de `origin/main`")
+            self.assertAchou(d2, "checkout-atrasado", trecho=".claude/plan-profile.md")
+
+            # --allow-behind ignora explicitamente
+            code3, d3 = rodar(LIMPO, "--allow-behind", root=raiz)
+            self.assertEqual(code3, 0, d3["achados"])
+            self.assertSem(d3, "checkout-atrasado")
+
 
 if __name__ == "__main__":
     unittest.main()

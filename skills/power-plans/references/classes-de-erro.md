@@ -281,6 +281,25 @@ plano* e *Etiqueta de procedência* do `SKILL.md`.
     irreversível; custou uma tarefa de correção. Depois do `revoke all`, a medição efetiva confirmou
     INSERT e DELETE negados.
 
+20. **Efeito externo antes de reservar posse ou sem versão esperada (CAS).** Lock só na gravação
+    final do banco não protege chamada HTTP externa nem timeout nem mudança do pedido entre a
+    leitura na tela e o clique do operador. A mesma falha aparece ao marcar aviso/envio como
+    concluído antes da confirmação externa real. Regra: reserve operação/posse e valide versão
+    esperada **antes** do efeito externo, persista o identificador criado antes de cancelar o
+    anterior, reconcilie resposta incerta por leitura e separe visualmente "decisão salva" de
+    "entrega confirmada". Medido em 03/12/2026: quatro bloqueadores de redesenho num único plano
+    vieram de reserva pós-HTTP, ausência de versão esperada em clique/edição e marcação de entrega
+    antes do retorno externo.
+
+21. **Chamada paga fora do orçamento conjunto e janela banco novo × código antigo.** Adicionar um
+    classificador ou etapa paga sem contabilizá-la na mesma soma do teto mensal fura o orçamento
+    prometido (e isenções não podem drenar o saldo normal dos demais itens). Na mesma classe de
+    sistema vivo: quando chaves já estão ligadas em produção, aplicar migração que começa a gerar
+    trabalho novo antes de publicar os consumidores compatíveis corrompe a fila durante o deploy
+    (use expand-contract: consumidores e interface primeiro, chave do produtor novo por último).
+    Medido em 03/12/2026: dois bloqueadores de redesenho num plano sobre sistema já ativo em
+    produção com teto mensal compartilhado.
+
 ### Cenário de teste escrito e não executado é HIPÓTESE, não cobertura
 
 Medido em 2026-08-27. Dois cenários E2E foram escritos junto

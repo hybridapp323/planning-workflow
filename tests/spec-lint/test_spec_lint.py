@@ -287,6 +287,45 @@ class ChecagensSpecLint(Asserts):
             SL.check_spec_lint_hook("comando-inexistente-xyz", raiz / "spec.md", raiz, rel2)
             self.assertTrue(any(a["checagem"] == "project-lint" and "não encontrado" in a["mensagem"] for a in rel2.achados))
 
+    # ---- 9. checkout-atrasado ----
+    def test_9_checkout_atrasado_detecta_base_velha_e_allow_behind(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            remoto = Path(tmp) / "remoto.git"
+            outro = Path(tmp) / "outro"
+            raiz = Path(tmp) / "local"
+            subprocess.run(["git", "init", "--bare", "-q", "-b", "main", str(remoto)], check=True)
+            shutil.copytree(REPO, raiz)
+            subprocess.run(["git", "-C", str(raiz), "init", "-q", "-b", "main"], check=True)
+            subprocess.run(["git", "-C", str(raiz), "config", "user.email", "t@example.com"], check=True)
+            subprocess.run(["git", "-C", str(raiz), "config", "user.name", "Test"], check=True)
+            subprocess.run(["git", "-C", str(raiz), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(raiz), "commit", "-qm", "init"], check=True)
+            subprocess.run(["git", "-C", str(raiz), "remote", "add", "origin", str(remoto)], check=True)
+            subprocess.run(["git", "-C", str(raiz), "push", "-q", "-u", "origin", "main"], check=True)
+
+            code, d = rodar(LIMPA, root=raiz)
+            self.assertEqual(code, 0, d["achados"])
+            self.assertSem(d, "checkout-atrasado")
+
+            subprocess.run(["git", "clone", "-q", str(remoto), str(outro)], check=True)
+            subprocess.run(["git", "-C", str(outro), "config", "user.email", "t@example.com"], check=True)
+            subprocess.run(["git", "-C", str(outro), "config", "user.name", "Test"], check=True)
+            (outro / ".claude").mkdir(parents=True, exist_ok=True)
+            (outro / ".claude" / "plan-profile.md").write_text("---\n---\n# perfil\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(outro), "add", ".claude/plan-profile.md"], check=True)
+            subprocess.run(["git", "-C", str(outro), "commit", "-qm", "add profile"], check=True)
+            subprocess.run(["git", "-C", str(outro), "push", "-q", "origin", "main"], check=True)
+
+            subprocess.run(["git", "-C", str(raiz), "fetch", "-q", "origin"], check=True)
+            code2, d2 = rodar(LIMPA, root=raiz)
+            self.assertEqual(code2, 1)
+            self.assertAchou(d2, "checkout-atrasado", trecho="1 commit(s) atrás de `origin/main`")
+            self.assertAchou(d2, "checkout-atrasado", trecho=".claude/plan-profile.md")
+
+            code3, d3 = rodar(LIMPA, "--allow-behind", root=raiz)
+            self.assertEqual(code3, 0, d3["achados"])
+            self.assertSem(d3, "checkout-atrasado")
+
 
 if __name__ == "__main__":
     unittest.main()

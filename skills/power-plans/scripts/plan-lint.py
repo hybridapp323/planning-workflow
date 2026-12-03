@@ -52,6 +52,7 @@ SEVERIDADE = {
     "revisao-no-grafo": ERRO,
     "modelo-nomeado": ERRO,
     "checkout-sujo-em-ownership": ERRO,
+    "checkout-atrasado": ERRO,
     "secao-obrigatoria-perfil": ERRO,
     "project-lint": ERRO,
     "comando-inexistente": ERRO,
@@ -1987,9 +1988,81 @@ def check_project_lint(cmd_spec, caminho, spec_path, raiz, rel):
                 rel.add("project-lint", 0, ln)
 
 
-def lint(caminho, spec_arg, raiz, termos, *, check_dirty_flag=False, no_project_lint=False):
+def _refs_remotas_referencia(raiz):
+    """Retorna refs remotas locais de referência (sem rede) para detectar checkout atrasado."""
+    refs = []
+    for cmd in (
+        ["git", "-C", str(raiz), "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}"],
+        ["git", "-C", str(raiz), "symbolic-ref", "--short", "refs/remotes/origin/HEAD"],
+    ):
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        val = r.stdout.strip()
+        if r.returncode == 0 and val and val not in refs:
+            refs.append(val)
+    for cand in ("origin/main", "origin/master"):
+        if cand in refs:
+            continue
+        r = subprocess.run(
+            ["git", "-C", str(raiz), "rev-parse", "--verify", "--quiet", f"refs/remotes/{cand}"],
+            capture_output=True, text=True,
+        )
+        if r.returncode == 0:
+            refs.append(cand)
+    return refs
+
+
+def check_checkout_atrasado(raiz, rel):
+    """Reprova quando a raiz git está atrás da ref remota local (upstream ou branch principal)."""
+    try:
+        topo = git_topo(raiz)
+    except OSError:
+        return
+    if topo is None or topo.resolve() != Path(raiz).resolve():
+        return
+    try:
+        refs = _refs_remotas_referencia(raiz)
+    except OSError:
+        return
+    pior_ref, pior_atraso = None, 0
+    for ref in refs:
+        try:
+            r = subprocess.run(
+                ["git", "-C", str(raiz), "rev-list", "--count", f"HEAD..{ref}"],
+                capture_output=True, text=True,
+            )
+        except OSError:
+            continue
+        if r.returncode != 0:
+            continue
+        try:
+            atraso = int(r.stdout.strip())
+        except ValueError:
+            continue
+        if atraso > pior_atraso:
+            pior_ref, pior_atraso = ref, atraso
+    if not pior_ref or pior_atraso <= 0:
+        return
+    extra = ""
+    if not (Path(raiz) / ".claude" / "plan-profile.md").is_file():
+        rp = subprocess.run(
+            ["git", "-C", str(raiz), "cat-file", "-e", f"{pior_ref}:.claude/plan-profile.md"],
+            capture_output=True, text=True,
+        )
+        if rp.returncode == 0:
+            extra = f"; `.claude/plan-profile.md` existe em `{pior_ref}` e está ausente neste checkout"
+    rel.add(
+        "checkout-atrasado",
+        0,
+        f"checkout está {pior_atraso} commit(s) atrás de `{pior_ref}`{extra} — atualize a base ou trabalhe em worktree limpa de `{pior_ref}` (ou passe --allow-behind)",
+    )
+
+
+def lint(caminho, spec_arg, raiz, termos, *, check_dirty_flag=False, no_project_lint=False, allow_behind=False):
     plano = Plano(caminho.read_text(encoding="utf-8", errors="replace"))
     rel, repo = Relatorio(), Repo(raiz)
+
+    if not allow_behind:
+        check_checkout_atrasado(raiz, rel)
 
     perfil, err_perfil = ler_perfil(raiz)
     if err_perfil:
@@ -2053,6 +2126,8 @@ def main(argv=None):
                     help="reprova se git status tiver arquivo sujo que intersecta Ownership §3 ou Arquivos §5")
     ap.add_argument("--no-project-lint", action="store_true",
                     help="não executa o gancho project_lint de .claude/plan-profile.md")
+    ap.add_argument("--allow-behind", action="store_true",
+                    help="ignora checagem de checkout atrás da ref remota local")
     ap.add_argument("--json", action="store_true", help="saída estruturada")
     a = ap.parse_args(argv)
 
@@ -2080,6 +2155,7 @@ def main(argv=None):
         termos,
         check_dirty_flag=a.check_dirty,
         no_project_lint=a.no_project_lint,
+        allow_behind=a.allow_behind,
     )
     erros = sum(1 for x in rel.achados if x["severidade"] == ERRO)
     if a.json:

@@ -35,9 +35,9 @@ Um plano na medida do risco, e nada mais: nenhuma linha de código, nenhuma migr
 | 8. Revisão externa ou commit | `references/gate-e-revisao.md`, `references/external-review.md` |
 | Esqueleto do plano | `references/plan-template.md` |
 
-## 0. Perfil e regras do projeto (leia antes da Escala)
+## 0. Base atualizada e perfil do projeto (antes da Escala)
 
-Antes de escolher a escala, leia `CLAUDE.md` / `AGENTS.md` do projeto e **`.claude/plan-profile.md` (se existir)**: proibições de delegação, regras de branch/worktree, como mudança de schema é aplicada, portões de entrega, documentação obrigatória no mesmo commit e convenções de idioma/git. O `scripts/plan-lint.py` lê automaticamente o frontmatter de `.claude/plan-profile.md` e executa o validador próprio do projeto. Sem esses arquivos, pergunte ao usuário antes de escrever.
+Antes da Escala, confira se o checkout está em dia com a branch principal remota (se atrás ou sujo, trabalhe numa worktree limpa dela — `plan-lint.py` reprova base atrasada). Só então leia `CLAUDE.md` / `AGENTS.md` e **`.claude/plan-profile.md` (se existir)**; `plan-lint.py` executa automaticamente o validador do projeto. Sem esses arquivos, pergunte antes de escrever.
 
 ## 1. Escala: o menor aparato que ainda prova
 
@@ -64,7 +64,7 @@ O **plano mínimo** (`arquivo:linha`/consulta): (1) causa provada; (2) arquivos;
 - **Cenário de vários passos percorre-se no código de hoje** antes de virar tarefa (estado a cada passo e dono da transição).
 - **Todo fato leva etiqueta:** `[MEDIDO: cmd → resultado]`, `[LIDO: arquivo:linha]` ou `[SUPOSTO: falsificador]`. Fato que sustenta tarefa não fica suposto (meça agora ou vire passo 1 da tarefa com "se der diferente, PARE e escale"); fato que sustenta decisão ao usuário mede-se antes de perguntar; norma em doc vira `[MEDIDO:]` contra o código.
 - **Afirmações de carga (§0.1):** toda afirmação estrutural ("nunca", "só", "continua garantido") entra com falsificador em uma frase e a consulta que **conta** o falsificador no universo inteiro (mesmo 0).
-- **Confira as 19 classes de erro medidas** (`references/evidencia.md`, `references/classes-de-erro.md`): semântica de campo, no-op, disparo de critério, caminho/comando/nomes de schema em verificadores e crons, invariante/isolamento, emissores de remoção (código + dados + chaves), receita copiada, pipeline, vários executores, gatilhos do módulo substituído, hospedeiro, entrada no chamador, produtor real/várias rodadas, leitores por tempo, escritor único, provisionamento global, detector de texto, alvo único, privilégio herdado.
+- **Confira as 21 classes de erro medidas** (`references/evidencia.md`, `references/classes-de-erro.md`): semântica de campo, no-op, disparo de critério, caminho/comando/schema em verificadores e crons, invariante/isolamento, emissores de remoção (código+dados+chaves), receita copiada, pipeline, vários executores, gatilhos substituídos, hospedeiro, entrada no chamador, produtor real/várias rodadas, leitores por tempo, escritor único, provisionamento global, detector de texto, alvo único, privilégio herdado, pré-lock/CAS em efeito externo, chamada paga fora do teto e janela banco novo × código antigo.
 - O que é emergente vai para a **watchlist** com método de verificação. Cenário não executado é hipótese; vermelho/verde só vale com causa inspecionada.
 - **Fato externo é sonda, não premissa:** meça API/modelo de terceiro antes do código consumidor (adiar só por decisão registrada do usuário, marcando `[SUPOSTO:]`).
 
@@ -105,7 +105,7 @@ O **plano mínimo** (`arquivo:linha`/consulta): (1) causa provada; (2) arquivos;
 Conferência mecânica e de olhos novos, nesta ordem (`references/pre-voo.md`):
 
 1. **`scripts/plan-lint.py <plano> --spec <spec>`** (lê `.claude/plan-profile.md` e executa o validador do projeto). Erro se conserta, não se explica. Mínima com arquivo para aqui.
-2. **Verificador de contexto limpo** (parcial e completa; um por trilha em planos multi-trilha): relê linhas citadas, reexecuta falsificadores, faz grep bidirecional e **reporta TODOS os achados confirmados de severidade alta/bloqueante sem truncar**, cobrindo obrigatoriamente: (a) contratos de escrita, concorrência, idempotência e múltiplos escritores; (b) matriz "o que roda com a chave desligada"; (c) ordem de deploy/migração, fecho transitivo e compatibilidade de rollout; (d) validade de provas/sondas/rollbacks e **100% dos nomes reais de tabelas, colunas e funções em scripts verificadores e crons**.
+2. **Verificador de contexto limpo + banco vivo** (parcial e completa; um por trilha em multi-trilha): segue o brief completo de `references/pre-voo.md` (**todos os bloqueantes sem truncar**: conteúdo literal reutilizado, contratos/pré-lock/CAS/orçamento, chave desligada, janela de rollout/fecho/hashes vigiados, provas sem skip e schema em verificadores/crons). Se o verificador rodar sem acesso ao banco/ambiente vivo, o coordenador executa a conferência direta §2.5 antes de fechar o pré-voo.
 3. **Corrija no lugar** (substitua o texto contradito, nunca anexe embaixo), re-rode o lint e registre os números no `## Registro do ciclo`.
 4. Feche pela lista de julgamento de `references/auto-revisao.md`.
 

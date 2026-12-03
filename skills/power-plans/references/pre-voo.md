@@ -40,13 +40,13 @@ python3 <pasta desta skill>/scripts/plan-lint.py <plano.md> --spec <spec.md>
 
 Roda da raiz do projeto (fora de um repositório git, a raiz é a pasta atual ou `--root`). Lê o
 frontmatter de `.claude/plan-profile.md` (se existir) e executa automaticamente o validador próprio
-do projeto. Confere, entre outras coisas: requisito da spec que nenhuma tarefa cita; caminho de
+do projeto. Confere, entre outras coisas: **checkout atrás da branch remota (`checkout-atrasado`, acusando inclusive `.claude/plan-profile.md` ausente localmente)**; requisito da spec que nenhuma tarefa cita; caminho de
 arquivo que não existe; `arquivo:linha` além do fim do arquivo; `[SUPOSTO:]` sustentando uma tarefa
 sem "PARE"; tarefa sem `Pronto quando` ou sem `Cobre`; célula vazia em tabela obrigatória; arquivo
 com dois donos; esquema YAML e enums canônicos do `## Registro do ciclo`; script citado nos passos
 do coordenador que não existe. Com `--retired termo1,termo2` conta o que uma correção aposentou e
 devia ter sumido do plano; com `--check-dirty` cruza `git status` do checkout contra a matriz de
-ownership.
+ownership; `--allow-behind` dispensa a trava de base atrasada só em auditoria histórica deliberada.
 
 - **Erro se conserta, não se explica.** Se o lint errou (formato que ele não conhece), o conserto
   é no lint, no mesmo trabalho, pela seção *Documentação viva* do `SKILL.md`.
@@ -67,9 +67,11 @@ conferir fatos. Somente leitura: não edite arquivo, não rode git que altere es
 banco só de leitura. Plano: <caminho>. Spec: <caminho>. Acesso ao dado: <como consultar, sem
 credencial colada>.
 
-1. LINHAS CITADAS. Para cada `[LIDO: arquivo:linha]` e cada célula `arquivo:linha` do traçado
-   (§3.1): abra o trecho e diga se ele afirma o que o plano diz que afirma. Leia também a função
-   auxiliar de que o trecho depende e os testes vizinhos.
+1. LINHAS CITADAS E CONTEÚDO LITERAL REUTILIZADO. Para cada `[LIDO: arquivo:linha]` e cada célula
+   `arquivo:linha` do traçado (§3.1): abra o trecho e diga se ele afirma o que o plano diz que
+   afirma. Leia também a função auxiliar de que o trecho depende, os testes vizinhos e o **conteúdo
+   literal** de todo tópico, template, índice/restrição (`ON CONFLICT`/unicidade) ou rotina
+   compartilhada que o plano promete reutilizar ou alterar (nunca aceite o nome como prova).
 2. AFIRMAÇÕES DE CARGA (§0.1). Rode de novo a consulta do falsificador de cada linha e compare a
    contagem. Depois tente UM falsificador que o autor não tentou (o caminho de exceção, o bypass,
    os casos da mesma forma que ficaram fora da amostra).
@@ -84,13 +86,21 @@ credencial colada>.
    transitivo completo de tudo que importa módulos compartilhados alterados? Algum passo liga um
    comportamento antes de o código dele existir, depende de algo que só nasce num passo posterior,
    ou quebra compatibilidade entre cliente novo/antigo e servidor antigo/novo durante o rollout?
-5. CONTRATOS, ESCRITA E MÚLTIPLOS ESCRITORES. Leia cada regra dos contratos congelados contra as
+   Se chaves/rotinas já estiverem ligadas em produção, verifique a janela entre aplicar o banco e
+   publicar consumidores novos (banco novo gerando trabalho que código antigo descarta ou corrompe).
+   Confira também se arquivos alterados quebram assinaturas, hashes ou testes de frescor de outros
+   módulos/geradores do repositório.
+5. CONTRATOS, ESCRITA, CONCORRÊNCIA E ORÇAMENTO. Leia cada regra dos contratos congelados contra as
    outras e contra os requisitos da spec: contradição, regra inexecutável, contrato mais restrito
    ou mais frouxo que o requisito, caso que o contrato não cobre. Para toda operação que grava,
    verifique as 4 respostas obrigatórias (autorização por dono/recurso, chave de repetição,
    resposta perdida após confirmação, concorrência simultânea) e se existem outros escritores
-   (funções auxiliares, gatilhos, jobs) gravando na mesma entidade. Leia a frase de cada requisito
-   ao lado da frase do contrato que o implementa e liste toda condição que só o contrato tem.
+   (funções auxiliares, gatilhos, jobs) gravando na mesma entidade. Para efeito externo (API de
+   terceiro, cobrança, agenda, envio), verifique se reserva/lock e versão esperada (CAS contra
+   mudança entre leitura e ação) acontecem **antes** da chamada externa e se há reconciliação em
+   timeout — não só na gravação final. Para qualquer chamada paga/cota nova, verifique se entra no
+   mesmo teto/orçamento prometido e se isenções não drenam o saldo comum. Leia a frase de cada
+   requisito ao lado da frase do contrato que o implementa e liste toda condição que só o contrato tem.
 6. MATRIZ "O QUE RODA COM A CHAVE DESLIGADA". Quando o plano usa feature flag ou chave de ativação,
    verifique todas as superfícies (cliente, admin, workers, crons, webhooks, textos/UI): o
    comportamento padrão é fechado (fail-closed) e cada consumidor decide por resposta positiva, sem
@@ -98,8 +108,10 @@ credencial colada>.
 7. PROVAS, SONDAS, ROLLBACKS E NOMES REAIS EM VERIFICADORES/CRONS. Confira validade de provas,
    sondas e rollbacks, e valide 100% dos nomes reais de tabelas, colunas e funções citados em
    scripts verificadores, consultas e crons planejados contra o snapshot real do schema (não só no
-   código de produção). Confira também se cada fronteira produtor ↔ consumidor tem teste integrado
-   real de costura sem mock espelhado e com estado não-virgem.
+   código de produção). Confira se cada fronteira produtor ↔ consumidor tem teste integrado real de
+   costura sem mock espelhado e com estado não-virgem, se algum comando de prova pode passar verde
+   pulando casos obrigatórios (sem credencial/rede/assertiva estrita) e se todas as variantes reais
+   de produção (ex.: tipos de evento/canal) estão cobertas nas sondas.
 8. CENÁRIOS DE VÁRIOS PASSOS. Para cada cenário de aceitação com mais de uma interação: percorra
    o código de hoje passo a passo e escreva em que estado o sistema está em cada passo. Aponte o
    passo em que a regra da tarefa não é alcançada (o gatilho sai num estado e a regra trata em
@@ -113,10 +125,14 @@ credencial colada>.
 
 Antes da tabela de achados, entregue a cobertura obrigatória das classes críticas (uma linha por
 item, mesmo quando não há achado — item sem linha conta como não conferido):
-- contratos de escrita, concorrência, idempotência e múltiplos escritores (as 4 respostas por operação);
+- contratos de escrita, concorrência, idempotência, múltiplos escritores, pré-lock/versão (CAS) em
+  efeitos externos e inclusão de chamadas pagas novas no teto de orçamento;
+- conteúdo literal de rotinas, tópicos, templates e índices/restrições reutilizados ou alterados;
 - matriz "o que roda com a chave desligada" por superfície (ou "não há chave");
-- ordem de deploy/migração, fecho transitivo de módulos compartilhados e compatibilidade no rollout;
-- validade de provas, sondas, rollbacks e conferência 100% de nomes de schema em verificadores/crons;
+- ordem de deploy/migração, janela banco novo × código antigo com chaves já ligadas, fecho
+  transitivo de módulos compartilhados, assinaturas/hashes vigiados e compatibilidade no rollout;
+- validade de provas (sem skip silencioso), sondas (todas as variantes), rollbacks e conferência
+  100% de nomes de schema em verificadores/crons;
 - por requisito da spec no seu alcance: frase do requisito, frase do contrato/tarefa e condições que
   só a segunda tem ("nenhuma" vale);
 - por cenário de aceitação de vários passos: estado em cada passo e se a regra é alcançada;
@@ -149,6 +165,22 @@ aperto apareceu na linha daquele requisito, e o cenário de vários passos que n
 apareceu com o estado de cada passo. Remover o corte em bloqueantes garante que achados críticos de
 contrato, chave desligada, fecho transitivo e nomes de schema em verificadores/crons nunca sejam
 descartados no meio da fila.
+
+## 2.5 Conferência direta no ambiente/banco vivo (quando o verificador não tem acesso)
+
+Se os subagentes de pré-voo rodarem em sandbox sem rede ou sem acesso ao banco, tudo que exige
+estado vivo cai em *"não conferível"* — e vaza direto para a revisão externa (medido em 03/12/2026:
+quatro verificadores sem acesso ao banco deixaram passar migrações recentes de produção, permissões
+padrão abertas em tabelas novas e contagens reais de borda). Antes de fechar o pré-voo, o próprio
+coordenador roda uma checagem curta somente leitura no banco/ambiente vivo cobrindo:
+
+1. **Últimas migrações aplicadas e definição vigente em produção** de toda função, view ou gatilho
+   que o plano altera ou estende (evita sobrescrever otimização recém-publicada ou colidir número).
+2. **Privilégios padrão do schema** (ex.: `pg_default_acl`) e chaves compostas existentes sempre
+   que o plano criar tabela/função nova.
+3. **Contagens e amostras reais de borda** que sustentam afirmações de carga ou decisões de produto
+   (ex.: origem real por registro vs estado atual do pai, filas sem dono, contas multi-tenant).
+4. **Resolução de todo item em *"não conferível"*** do verificador que dependia de leitura do banco.
 
 ## 3. Depois do pré-voo
 

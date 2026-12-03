@@ -194,6 +194,10 @@ estão em `references/classes-de-erro.md`: **leia a classe inteira quando ela se
     da restrição (índice único, reserva no chamador).
 19. **Grant explícito não tira privilégio padrão herdado:** meça o privilégio efetivo depois de criar
     o objeto, não o texto do `grant`.
+20. **Efeito externo antes de reservar posse ou sem versão esperada (CAS):** reserve operação e
+    valide versão **antes** do HTTP externo; reconcilie timeout e separe "salvo" de "entregue".
+21. **Chamada paga fora do teto e janela banco novo × código antigo:** toda chamada paga entra no
+    teto conjunto; com chaves já ligadas, publique consumidores antes de ativar produtor novo.
 
 ### O que NÃO dá para decidir no plano — diga isso em vez de fingir
 

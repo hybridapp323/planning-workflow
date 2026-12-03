@@ -44,7 +44,7 @@ Segundo portão: **nada se escreve, nem spec nem código, enquanto houver decis�
 
 ## Fase 1 — contexto, antes da primeira pergunta
 
-1. **Perfil e regras do projeto primeiro:** antes da primeira pergunta, leia direto `CLAUDE.md` / `AGENTS.md`, `.claude/plan-profile.md` (se existir) e o que eles mandam consultar primeiro.
+1. **Base atualizada e perfil primeiro:** antes da primeira pergunta, confira `git fetch` / `HEAD` contra a branch principal remota (se atrás ou suja por outra sessão, trabalhe em worktree/cópia limpa da remota); só então leia `CLAUDE.md` / `AGENTS.md`, `.claude/plan-profile.md` (se existir) e o que eles mandam consultar.
 2. **Pesquisa é de subagente; a sua janela é da entrevista.** Explorar código, docs, histórico e web vai para subagentes de contexto limpo em paralelo, cada um com pergunta estreita e retorno com `arquivo:linha`. Você lê direto só as regras acima e a linha que sustenta uma decisão (resumo de subagente é pista). Sem subagente no harness, leia só o necessário.
 3. **Fato é trabalho seu, decisão é do usuário.** Nunca pergunte ao usuário o que você pode medir no código ou no banco. Não bloqueie a rodada inteira por uma busca: pergunte agora o que já está pronto.
 4. **Fato externo é sonda, não premissa.** Comportamento de API externa ou modelo de que o desenho depende mede-se com chamada real agora ou como passo inicial do plano.
