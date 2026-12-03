@@ -127,7 +127,8 @@ Este é o passo que mais gera valor, e o mais fácil de pular.
    porque X"*. Sem a linha, a lição fica no relatório e a próxima spec paga de novo. Medido: as
    lições de duas revisões de 2026-09-08 e 2026-09-09 ficaram só nos relatórios, sem decisão
    registrada de entrar ou não. O que entrar segue a seção *Documentação viva* do `SKILL.md`:
-   melhorar antes de acrescentar, escrever no clone do plugin, não commitar, avisar o usuário.
+   melhorar antes de acrescentar, escrever no clone do plugin, rodar `scripts/check-skills.sh`,
+   commitar só os caminhos alterados, dar push e sincronizar os harnesses.
 
 ## Custo
 

@@ -73,6 +73,16 @@ read-only, por exemplo, quando só foram nomeados implementadores), **pergunte**
 escolher: acrescentar um modelo por conta própria é decisão do usuário sendo tomada por você,
 e ele descobre depois, pela fatura ou pela qualidade.
 
+### Remanejamento intra-roster quando uma conta ou cota esgota
+
+Quando uma conta ou cota de um dos modelos da lista esgotar no meio da execução, redistribua sem
+sair do time autorizado (medido em 12/2026):
+
+1. Confirme esgotamento real (não falha transitória de rede ou CLI) e registre o ocorrido no documento do ciclo.
+2. Redistribua as tarefas pendentes entre os demais modelos **já listados pelo usuário**, preservando capacidade compatível com o nível (não rebaixe Complexa ou Gate para modelo leve sem avisar).
+3. Anote a nova atribuição (`tarefa → modelo` e motivo) no documento do ciclo e avise o usuário em uma linha na comunicação seguinte.
+4. Se nenhum modelo autorizado restante cobrir o nível da tarefa ou o papel `Gate / Advisor`, **pare e pergunte ao usuário** — nunca introduza modelo fora da lista.
+
 ### Antes de criar o primeiro terminal, faça um smoke de cada modelo atribuído
 
 Um modelo listado no catálogo do CLI não é um modelo que responde. Antes da onda 1, rode **uma

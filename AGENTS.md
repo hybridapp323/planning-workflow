@@ -73,7 +73,7 @@ repositório continuam fora, inclusive ali.
 - **Doc desatualizada é pior que doc ausente:** a próxima sessão segue a instrução errada com
   confiança. A edição entra no mesmo trabalho em que o aprendizado aconteceu, nunca "depois".
 - **Verificação antes de prosa.** Se uma checagem mecânica pegaria o defeito, a lição vira
-  checagem (`plan-lint.py`, brief do verificador, `check-skills.sh`), não parágrafo. Medido em
+  checagem (`spec-lint.py`, `plan-lint.py`, brief do verificador, `check-skills.sh`), não parágrafo. Medido em
   11/2026: três meses de lições em texto dobraram a skill de plano, e os bloqueadores por
   revisão externa não caíram; em dez casos a regra já existia e o defeito voltou.
 - **`SKILL.md` tem teto de 19 mil caracteres**, e `scripts/check-skills.sh` recusa o commit acima

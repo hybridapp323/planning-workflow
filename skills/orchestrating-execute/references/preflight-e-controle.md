@@ -4,7 +4,10 @@ Referência da skill `orchestrating-execute`. Leia antes do primeiro comando da 
 
 ## Preflight
 
-Leia o plano inteiro antes de qualquer comando. Ele precisa ter, no mínimo:
+1. **Perfil e regras do projeto primeiro:** leia `CLAUDE.md` / `AGENTS.md` e **`.claude/plan-profile.md`
+   (se existir)** antes de qualquer despacho — é ali que moram proibições de delegação, regras de
+   checkout/worktree, portões de entrega e o validador próprio do projeto.
+2. Leia o plano inteiro antes de qualquer comando. Ele precisa ter, no mínimo:
 
 - nível de complexidade em cada tarefa;
 - matriz de ownership de arquivo;
@@ -17,9 +20,18 @@ Leia o plano inteiro antes de qualquer comando. Ele precisa ter, no mínimo:
 Faltando qualquer um, **pare e volte para `power-plans`**. Executar um plano sem ownership é combinar colisão; sem contrato congelado é combinar divergência; **sem critério de pronto é combinar que o coordenador invente um — e ele vai inventar relendo a spec, que é exatamente onde o sentido se perde.** Custa menos consertar o documento agora.
 
 O quinto item tem uma verificação mecânica, e ela custa segundos: rode de novo o `plan-lint.py`
-da skill `power-plans` (`scripts/plan-lint.py <plano> --spec <spec>`). Ele acusa requisito que
-nenhuma tarefa cita e, como o código andou desde que o plano foi escrito, também o caminho e a
-linha que deixaram de existir. Erro novo é âncora deslocada: conserte o plano antes de despachar.
+da skill `power-plans`, **com `--check-dirty`**:
+
+```bash
+python3 <pasta-de-power-plans>/scripts/plan-lint.py <plano> --spec <spec> --check-dirty
+```
+
+Ele lê `.claude/plan-profile.md`, acusa requisito que nenhuma tarefa cita, detecta caminho e linha
+que deixaram de existir desde a escrita do plano **e cruza `git status` do checkout principal contra
+a matriz de ownership** para detectar antecipadamente arquivo sujo de outra sessão que bloquearia
+commits ou fast-forward no fecho (medido em 12/2026: edição não commitada de outra sessão em
+arquivo da matriz só foi descoberta no fecho, travando a sincronização final). Erro novo é âncora
+deslocada ou colisão de checkout: resolva antes de despachar.
 
 Medido em 2026-09-03: a spec tinha 13 FRs com cenário executável; o plano citava **6 deles zero vezes** e não tinha nenhum `Pronto quando`. O coordenador escreveu o critério de cada briefing de cabeça, e um campo que a spec mandava tratar como *"desconhecido, nunca zero"* virou "zero" no briefing — um valor inventado entrou na conta como se fosse medido, e o defeito só apareceu na revisão adversarial do fim. `plano=0` num FR é um requisito que nenhum worker vai ver.
 

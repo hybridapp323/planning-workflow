@@ -42,8 +42,11 @@ terminais mortos na interface.
 
 Para cada `worker_done`, nesta ordem, e nenhum passo pula o anterior:
 
-1. **Leia o relatório e o diff.** `wave.sh report <task>` traz o corpo do `worker_done`, os
-   arquivos e o diff; `dispatch-show` não traz o corpo.
+1. **Leia o relatório, o diff e abra arquivos novos ou críticos.** `wave.sh report <task>` traz o
+   corpo do `worker_done`, os arquivos e o diff; `dispatch-show` não traz o corpo. **Proibido
+   aceitar entrega sem abrir e ler diretamente arquivos novos ou críticos** (especialmente scripts
+   verificadores, migrações e arquivos de contrato) e **sem saída real executada em cópia limpa**
+   (relato textual do worker sem comando provado não é evidência).
    **Antes de ler o conteúdo, confira o ESCOPO, que é mecânico:** a lista de arquivos alterados
    pelo worker contra a lista de arquivos do brief. Numa árvore compartilhada por vários workers,
    o `git status` mistura as entregas: tire um retrato dos arquivos modificados (caminho e hash)
@@ -55,11 +58,25 @@ Para cada `worker_done`, nesta ordem, e nenhum passo pula o anterior:
    lendo diff. A comparação de listas os pega na entrega, em segundos.
    No diff dos testes, confira também os caminhos de arquivo que eles leem: caminho ignorado
    (`git check-ignore` responde) ou fora do repositório é devolução, porque só existe nesta árvore.
-2. **Aceite com casos seus.** Rode o `Pronto quando` com casos que não são os do worker e confira
-   a prova de neutralização (seção *Dois mecanismos de qualidade*). Tarefa que mexe em detector
-   de texto: seus casos saem de frases reais do histórico e da lista de variações do plano
-   (negação, erro de digitação, outra flexão, acento colado no termo), não da frase do relatório.
-   Foi assim que o aceite pegou dois dos defeitos dessa família em 25/09/2026.
+2. **Aceite com casos seus.** Rode o `Pronto quando` com casos que não são os do worker, em cópia
+   limpa, e confira a prova de neutralização (seção *Dois mecanismos de qualidade*). Confira três
+   invariantes obrigatórias de prova no aceite:
+   - **Teste negativo pareado com chamada positiva na mesma sessão viva, conferindo o código exato
+     da camada sob teste.** Um erro 401 ou 400 retornado por camada anterior (sessão revogada,
+     gateway ou validação de entrada) **nunca** prova guard ou regra de camada interna (403, 409,
+     erro de política/gatilho): exija o código/motivo exato da camada sob teste, pareado com a
+     chamada positiva que atravessa o mesmo caminho na mesma sessão viva (medido em 12/2026: três
+     testes negativos passaram aceitando 401 de camada externa sem nunca atingir o guard interno).
+   - **Script de validação (visual, funcional ou SQL) retorna `exit != 0` em qualquer falha
+     obrigatória.** Proibido aceitar runner que grava `false` ou `"FAIL"` em JSON/log e encerra com
+     código de saída `0` (medido em 12/2026: bateria visual gerou dezenas de capturas e saiu verde
+     com código 0 enquanto gravava uma asserção obrigatória falsa no JSON).
+   - **Na integração (antes do gate): rode o teste integrado real de costura** (produtor ↔
+     consumidor reais sem mock espelhado, semeado com estado não-virgem como versão/epoch de
+     configuração > 1 ou dados legados reais) para cada fronteira alterada pelo ciclo.
+   Tarefa que mexe em detector de texto: seus casos saem de frases reais do histórico e da lista de
+   variações do plano (negação, erro de digitação, outra flexão, acento colado no termo), não da
+   frase do relatório. Foi assim que o aceite pegou dois dos defeitos dessa família em 25/09/2026.
    - **Não passou:** a correção é uma **task nova** (`T<n>b`), despachada **para o mesmo
      terminal** (`dispatch --task <nova> --to terminal:<handle>`): o contexto do worker vale mais
      que refazer do zero. A task original já está `completed` e o terminal continua vivo de

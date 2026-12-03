@@ -7,14 +7,18 @@ Referência da skill `power-plans`. Leia ao escolher a escala e ao escrever um p
 Antes de qualquer coisa, decida quanto aparato essa feature merece. Um plano de 15 tarefas para uma mudança de duas telas é imposto, não rigor.
 
 **O critério é o RISCO da mudança, não a superfície que ela toca.** Publicar uma função ou um
-serviço se desfaz republicando a versão anterior; isso sozinho não sobe o nível. O que sobe é o que
-não se desfaz, o que atravessa donos e o que protege dado de terceiros.
+serviço reversível se desfaz republicando a versão anterior; isso sozinho não sobe o nível. O que
+sobe — e **sempre** exige escala completa — é mudança estrutural, segurança, permissão, dinheiro,
+isolamento entre clientes, escrita em dado ou migração irreversível, ou paralelismo entre vários
+agentes. **Nunca rebaixe risco estrutural, de segurança, dinheiro, isolamento ou dado irreversível
+para `parcial` para economizar.**
 
 | Escala | Quando | O que fazer |
 | --- | --- | --- |
-| **Mínima** | Um defeito ou uma família, um dono da decisão, nenhum contrato novo entre tarefas, **sem** migração de schema e sem escrita em dado de produção, reversível por revert + republicação | Plano mínimo (abaixo) e implemente. Sem ondas, sem gate. |
-| **Parcial** | Duas ou mais tarefas com donos diferentes, **ou** um contrato que uma tarefa produz e outra consome | Níveis, ownership de arquivo e `Pronto quando` por tarefa. Sem ondas nem gate. |
-| **Completa** | Migração, escrita em dado de produção ou outro passo irreversível, **ou** invariante de segurança, permissão ou isolamento entre clientes, **ou** trabalho genuinamente paralelo em arquivos disjuntos | Fases 0 a 4, com um gate antes do passo irreversível. |
+| **Direta** | Mudança delimitada, um dono: você lista os arquivos e a prova antes de começar, e ela se desfaz com revert | Não é plano. Faça (3–5 linhas no chat, se ajudar). |
+| **Mínima** | Ajuste único **reversível** (um defeito ou uma família, um dono, nenhum contrato novo entre tarefas, sem risco estrutural, segurança, dinheiro, isolamento ou dado irreversível; deploy reversível só se já houver portão próprio) | Plano mínimo (abaixo) e implemente. Sem ondas, sem gate, sem revisão externa. |
+| **Parcial** | Trabalho multi-tarefa **reversível** (dois ou mais donos **ou** contrato entre tarefas), **sem** mudança estrutural, risco de segurança, dinheiro, isolamento entre clientes ou dado irreversível | Níveis, ownership de arquivo e `Pronto quando` por tarefa. Sem ondas nem gate. |
+| **Completa** | Mudança estrutural, segurança, permissão, dinheiro, isolamento entre clientes, migração ou escrita em dado irreversível (sempre completa), **ou** trabalho paralelo de vários agentes em arquivos disjuntos | Fases 2 a 8 do `SKILL.md`, com gate único antes do passo irreversível. |
 
 Diga ao usuário qual dos três você escolheu, e por quê, antes de escrever o plano. Se ele discordar, ele corrige agora e não depois de vinte minutos de documento.
 
@@ -53,9 +57,10 @@ secundário por trilha em worktree própria, nunca vários arquivos de plano par
 
 Para que um plano grande de múltiplas trilhas não dilua a revisão, quem escala por trilha é a
 **verificação**, não o número de documentos: a conferência do construtor e o pré-voo despacham **um
-verificador de contexto limpo por trilha** (medição em `pre-voo.md`), mantendo um único grafo, uma
-única matriz de ownership e uma cadência clara de integração e entrega. Mudanças que precisam ser
-atômicas ficam na mesma onda ou ligadas pela chave final em ordem explícita. Medido em 11/2026:
+verificador de contexto limpo por trilha** (medição em `references/pre-voo.md`), e em planos acima
+de ~1.000 linhas ou 12+ tarefas recomenda-se também **dividir a revisão externa por trilha em
+paralelo** quando necessário — mantendo um único plano, um único grafo, uma única matriz de
+ownership e uma cadência clara de integração e entrega. Mudanças que precisam ser atômicas ficam na mesma onda ou ligadas pela chave final em ordem explícita. Medido em 11/2026:
 aplicar "um plano por subfamília" dentro de uma mesma iniciativa temática levava o agente a propor
 três planos separados para o mesmo pacote, multiplicando cerimônia sem ganho real sobre ondas
 paralelas num plano só.

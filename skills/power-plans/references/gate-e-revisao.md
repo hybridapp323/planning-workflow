@@ -8,7 +8,10 @@ Um gate não é uma revisão. Revisão acontece depois e informa; gate acontece 
 
 **Um gate por plano**, sobre o candidato integrado, imediatamente **antes** do primeiro passo
 irreversível: aplicar migration em produção, deployar, publicar. Migration aplicada não tem `git
-revert`, e uma revisão que chega depois disso só documenta o estrago. Um segundo gate só quando há
+revert`, e uma revisão que chega depois disso só documenta o estrago. Em entregas grandes (> ~50
+arquivos ou múltiplas superfícies), esse gate único roda **fatiado em leitores paralelos por
+superfície com livro de cobertura 100%** (`orchestrating-execute/references/gate.md`) em vez de
+multiplicar gates ou depender de um único leitor diluído. Um segundo gate só quando há
 um segundo passo irreversível com superfície própria (uma publicação de frontend separada do
 deploy de backend), ou quando o plano decide ir à produção em etapas porque uma onda corrige algo
 ao vivo e não pode esperar as outras: aí é um gate por produção, com a razão escrita. Nunca um
@@ -36,7 +39,7 @@ e tempo fica em §2 só como referência de dimensão. Mantenha fonte, último a
 tentativas, consumo, evidência e próximo passo em um estado corrente único. Trocar SHA/worker/sessão
 não zera contadores. O advisor define o rumo e a prova offline antes da campanha completa; não autoriza
 requisito novo, residual, ação irreversível ou verba paga adicional. Detalhe em
-`orchestrating-execute`, seção O advisor e `references/advisor.md`.
+`orchestrating-execute/references/advisor-regra.md` e `orchestrating-execute/references/advisor.md`.
 
 ### Revisão externa da spec e do plano: o agente para e pergunta, o usuário decide
 
@@ -57,7 +60,9 @@ parecem iguais por dentro.
 do harness quando houver), a recomendada primeiro:
 
 1. **Revisão externa** — *"recomendo porque <o que este plano tem de caro: dado de produção, N
-   tarefas em paralelo, invariante que ele promete preservar>; diga o modelo"*. Feature pequena:
+   tarefas em paralelo, invariante que ele promete preservar>; diga o modelo"*. Em plano grande
+   (acima de ~1.000 linhas ou 12+ tarefas), recomende dividir a revisão externa por trilha em
+   paralelo para evitar diluição de atenção, mantendo um único documento de plano. Feature pequena:
    diga que não paga e recomende a opção 2.
 2. **Commit e push** — spec e plano entram na branch principal sem revisão.
 

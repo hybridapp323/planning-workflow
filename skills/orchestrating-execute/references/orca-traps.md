@@ -1,10 +1,8 @@
 # Armadilhas do Orca já pagas
 
-Cada item aqui custou tempo real numa execução. Este arquivo guarda só o que é específico de executar um plano com vários CLIs de modelo. A mecânica do Orca (comandos, espera, despacho, terminais) está na skill `orchestration`; quando uma seção diz `→ skill orchestration`, a receita está lá.
+Cada item aqui custou tempo real numa execução. Este arquivo guarda só armadilhas reais específicas de executar um plano com vários CLIs de modelo. A skill `orchestration` é a **fonte única** da mecânica e das flags canônicas do CLI do Orca (como `send --to dispatch:<id>`, `task-update --id <task_id>` e `worker-read --dispatch <dispatch_id>`); quando uma seção diz `→ skill orchestration`, a receita canônica está lá.
 
 **Leitura:** o coordenador lê o índice e a lista *Leia sempre* antes da primeira onda, e abre a seção quando o sintoma aparecer. Acrescente armadilhas novas no mesmo trabalho em que aparecerem, e atualize o índice junto.
-
-Quando as duas cópias dão receitas diferentes, o índice aponta para os dois lados e nenhum foi escolhido: ver o bloco *Conflito* no índice.
 
 ## Índice por sintoma
 
@@ -84,6 +82,7 @@ Cada linha aponta para uma seção deste arquivo. `[global]` aponta para a skill
 | Codex parado no aviso de update; `terminal wait` diz `blockedReason` | Prompt de update do codex trava o `tui-idle` |
 | `codex exec` rejeita `-a never` ou recusa rodar fora de diretório confiável | `codex exec` não é o TUI |
 | Codex na partida bloqueia todo `send` com texto (aviso "Hooks need review") | Codex: aviso "Hooks need review" na partida bloqueia todo `send` com texto (2026-10-29) |
+| Notificações de workers entram na fila do TUI do Codex e atrasam despertar | Codex: fila de despertar (`Enter` vs `Alt+M`) enquanto o agente está em turno ativo (2026-12-02) |
 | Codex responde 400 `model is not supported`; worker parado | Modelo Codex: `gpt-5.6` puro NÃO existe — é `-sol`/`-terra`/`-luna`, e o effort é argumento separado |
 | opencode para num painel de permissão e parece vivo | opencode: `--auto` não é conveniência, é o que impede o worker de travar (2026-08-29) |
 | opencode: `dispatch --inject` responde `agent_prompt_stalled` e o worker não manda `worker_done` | opencode NÃO aceita `dispatch --inject`, e a falha é enganosa (2026-08-29) |
@@ -116,7 +115,7 @@ Cada linha aponta para uma seção deste arquivo. `[global]` aponta para a skill
 | Verificação de read-only: o revisor mexeu em arquivo depois do `worker_done` | Verifique o read-only de um revisor duas vezes |
 | Gate que devia só ler executou um passo irreversível | Revisor read-only executou um passo irreversível |
 | Teste importa o arquivo de entrada e falha com `NotCapable` | Teste que importa o módulo de entrada de um servidor morre no listener |
-| `bunx` ou `bun run` dá `error loading current directory` | Comando de pacote (`bunx`, `bun run`) quebra quando o caminho do checkout tem espaço |
+| Executor de pacote local dá `error loading current directory` | Executor de pacote local quebra quando o caminho do checkout tem espaço |
 | Gate reprova por falha que não é da entrega | Gate que reprova por flakiness pré-existente ainda é reprovação — verifique, não presuma |
 | Typecheck verde com erro de identificador no arquivo editado | "Checagem de tipos passou" pode não ter checado nada |
 | Classe no JSX sem efeito; lint e teste passam | Classe de CSS sem regra no bundle passa no lint e no teste (2026-09-04) |
@@ -127,17 +126,6 @@ Cada linha aponta para uma seção deste arquivo. `[global]` aponta para a skill
 | Comparação de testes por conjunto esconde teste duplicado que sumiu | Comparação por nome usa MULTICONJUNTO, não conjunto (2026-09-06) |
 | Host do Orca lento, app dá `connect timeout`, load muito acima das CPUs | Verificação pesada em N workers satura o host do Orca (2026-10-18) |
 | Campo novo obrigatório em tipo compartilhado quebra fixture de outro dono | Editou um tipo compartilhado? Rode o typecheck ANTES de despachar, não depois |
-
-### Conflito entre as duas cópias (não escolhi lado)
-
-| Sintoma que você vê | Armadilha (título da seção) |
-| --- | --- |
-| Conflito: opencode aceita `dispatch --inject`? | opencode NÃO aceita `dispatch --inject`, e a falha é enganosa (2026-08-29) · [global] Terminal Permission Mode |
-| Conflito: `send --to dispatch:` entrega o corpo da resposta? | `reply` pode ficar órfã: o `ask` do worker expira e ele abre thread NOVA · [global] 1. `send --to dispatch:<ctx>` entrega só o ASSUNTO — e isso quebra a receita de "resposta durável" |
-| Conflito: Grok, Ctrl+Enter ou `--wait-submit`? | No Grok, Enter NÃO envia — Ctrl+Enter envia · [global] `terminal send` só ENFILEIRA: o worker fica `dispatched` e nunca começa (2026-09-12) |
-| Conflito: espera em background, timeout em foreground ou Monitor? | `wave.sh wait` em background é morto por algumas harnesses · [global] A espera em background é colhida por SILÊNCIO, não por duração (2026-08-28) · [global] Waiter em background NÃO reinvoca o coordenador nesta harness (2026-09-14) |
-| Conflito: `inbox` serve para a sua run ou mistura sessões? | Sentinela que vigia STATUS não vê worker BLOQUEADO — e ele fecha sozinho, calado (2026-09-03) · [global] `orchestration inbox` NÃO é escopado por Run — ele mistura sessões (2026-09-08) |
-| Conflito: qual flag de título do `task-create`? | `task-create` usa `--task-title`, nao `--title` (2026-09-04) · Os flags do `dispatch` e do `task-update` não são os que a skill sugere (2026-09-06) |
 
 ## Leia sempre antes da primeira onda
 
@@ -533,7 +521,7 @@ não-consumidor) e a CAIXA para saber o que aconteceu. `inbox`, `check --peek` e
 `check --all` **não dão `ack`** e por isso não competem com sentinela nenhuma —
 a objeção "check compete com o coordenador" vale só para `check`/`check --wait`,
 que fixam a Delivery. A skill `orchestration` traz o mecanismo pronto
-(`scripts/wave.sh`).
+(utilitário `wave.sh`).
 
 Complementos: terminal `exited` + task `completed` = worker terminou e saiu
 (não é crash); terminal `exited` + task `dispatched` = morreu no meio — aí
@@ -621,14 +609,13 @@ correto e NÃO deve ser revertido", ou o worker recomeça do zero.
 Em 2026-08-25 foram 6 continuações assim numa execução de 8 tarefas, e nenhuma
 custou retrabalho — só um dispatch a mais cada.
 
-## Comando de pacote (`bunx`, `bun run`) quebra quando o caminho do checkout tem espaço
-Medido num checkout cujo caminho tinha espaço: `bunx vitest run`, `bun run lint` e `bun run dev` respondiam `error loading current directory` / `CouldntReadCurrentDirectory`, e nem chegavam a carregar teste. Dois workers reportaram "bloqueado por ambiente" com o código já pronto e correto, e o dispatch foi queimado por um comando no brief.
+## Executor de pacote local quebra quando o caminho do checkout tem espaço
+Medido num checkout cujo caminho tinha espaço: executores de pacote que invocam `<executor> <runner> run` ou `<gerenciador> run lint` respondiam `error loading current directory` / `CouldntReadCurrentDirectory`, e nem chegavam a carregar teste. Dois workers reportaram "bloqueado por ambiente" com o código já pronto e correto, e o dispatch foi queimado por um comando no brief.
 
-Antes da onda 1, rode UMA VEZ o comando de teste do plano você mesmo. Se falhar, use o binário que já está no diretório de dependências e ponha essa rota em TODO brief:
+Antes da onda 1, rode UMA VEZ o comando de teste do plano você mesmo. Se falhar, use o binário direto dentro do diretório de dependências e ponha essa rota em TODO brief:
 
 ```bash
-node node_modules/vitest/vitest.mjs run <caminho>
-./node_modules/.bin/vitest run <caminho>
+./node_modules/.bin/<runner-de-testes> run <caminho>
 ./node_modules/.bin/eslint <arquivos>
 ./node_modules/.bin/vite                 # servidor de desenvolvimento
 ```
@@ -828,7 +815,7 @@ inclui o trabalho não commitado das tasks irmãs?* Em onda de várias correçõ
 os mesmos arquivos, quase sempre não inclui. A resposta certa é a receita de base:
 
 ```bash
-git archive HEAD supabase src | tar -x -C <dir>   # os DOIS diretorios
+git archive HEAD <dir-a> <dir-b> | tar -x -C <dir>   # os diretorios tocados
 # copie por cima os arquivos NAO COMMITADOS das tasks irmas
 # so entao aplique os seus
 ```
@@ -971,8 +958,8 @@ brief não muda o que o worker recebe.
 ## MCP autenticado na sessão do coordenador pode NÃO estar no terminal do worker (2026-09-02)
 
 Um terminal Codex recém-criado subiu com
-`⚠ The supabase MCP server requires OAuth reauthentication` e
-`⚠ MCP startup incomplete (failed: supabase)`, enquanto o coordenador consultava o mesmo banco
+`⚠ The <banco> MCP server requires OAuth reauthentication` e
+`⚠ MCP startup incomplete (failed: <banco>)`, enquanto o coordenador consultava o mesmo banco
 sem problema.
 
 Consequência: um brief cujo **primeiro passo obrigatório** é "rode esta query e confirme" manda
@@ -1249,9 +1236,11 @@ lista de válidos no erro (leia essa lista, ela resolve na hora):
 | escrito | responde | certo |
 | --- | --- | --- |
 | `orchestration dispatch --terminal <h>` | `Unknown flag --terminal` | `--to terminal:<handle>` |
-| `orchestration task-create --title` | `Unknown flag --title` | `--display-name` |
+| `orchestration task-create --title` | `Unknown flag --title` | `--task-title` (ou `--display-name` para o rótulo) |
 | `orchestration task-update --task <id>` | `Unknown flag --task` | `--id <id>` |
 | `orca task-list` (sem o grupo) | `Unknown command` | `orca orchestration task-list` |
+
+Para referência completa das flags atuais (`send --to dispatch:<id>`, `task-update --id <task_id>`, `worker-read --dispatch <dispatch_id>`), consulte a skill `orchestration` ou `<subcomando> --help`.
 
 ## Terminal errado depois do dispatch: `worker-abandon`, não `task-update` (2026-09-06)
 
@@ -1314,7 +1303,7 @@ nada.
 ## `wave.sh wait` em background morre por memória com worker + suíte grande (2026-09-08)
 
 Três mortes seguidas com `status: killed` e "system is running low on memory", numa máquina
-de 15 GB com 3 a 6 workers vivos, duas sessões paralelas e `vitest` rodando dos dois lados.
+de 15 GB com 3 a 6 workers vivos, duas sessões paralelas e o runner de testes rodando dos dois lados.
 O plano B da skill (`Monitor persistent` + `arm-external`) sobreviveu a todas.
 
 Duas coisas que reduziram a pressão de verdade, e valem antes de trocar de mecanismo:
@@ -1323,7 +1312,7 @@ resposta em que você aceita), e **remover o worktree de gate** assim que o rela
 estiver copiado para o checkout principal. Um worktree deste projeto são 6.415 arquivos.
 
 E a suíte inteira (721 arquivos) também morre por memória nesse estado: rode em duas metades
-(`vitest run src/lib src/hooks` e depois o resto) em vez de insistir na completa.
+(`<runner> run src/lib src/hooks` e depois o resto) em vez de insistir na completa.
 
 ## `agy` trava em "Signing in..." e NUNCA vira erro — o tier inteiro cai calado (2026-09-13)
 
@@ -1604,3 +1593,17 @@ workers continuaram trabalhando; confira com `terminal list` e uma leitura do pa
 a esperar. Não recrie terminal nem redespache por causa da atualização.
 
 Medido: uma vez, no meio do gate; nada perdido.
+
+## Codex: fila de despertar (`Enter` vs `Alt+M`) enquanto o agente está em turno ativo (2026-12-02)
+
+No TUI do Codex, notificações de conclusão de workers ou avisos de despertar enviados com `Enter`
+enquanto o agente ainda está em turno ativo entram na **fila de mensagens do compositor** em vez de
+despertar/interromper imediatamente (onde o TUI distingue o envio na fila via `Enter` do atalho de
+entrega imediata/controle de fila como `Alt+M` conforme indicado no rodapé da versão instalada).
+Resultado: avisos de `worker_done` acumulam na fila e atrasam o despertar do coordenador.
+
+O que fazer: antes de assumir que o coordenador ou worker perdeu um aviso, leia o rodapé e o
+compositor do TUI do Codex (`orca terminal read`) para ver se há notificações paradas na fila;
+evite disparar múltiplos `terminal send --enter` enquanto o turno estiver ativo, prefira aguardar
+`tui-idle` ou usar os canais estruturados do orquestrador (`task-list` + `inbox`), e quando precisar
+desencalhar um aviso no TUI confira o atalho ativo no rodapé (`Enter` vs `Alt+M`).

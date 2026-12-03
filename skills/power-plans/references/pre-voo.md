@@ -38,12 +38,15 @@ Nenhuma das duas peças julga o desenho: isso é do revisor externo e do usuári
 python3 <pasta desta skill>/scripts/plan-lint.py <plano.md> --spec <spec.md>
 ```
 
-Roda da raiz do projeto (fora de um repositório git, a raiz é a pasta atual ou `--root`). Confere,
-entre outras coisas: requisito da spec que nenhuma tarefa cita;
-caminho de arquivo que não existe; `arquivo:linha` além do fim do arquivo; `[SUPOSTO:]` sustentando
-uma tarefa sem "PARE"; tarefa sem `Pronto quando` ou sem `Cobre`; célula vazia em tabela
-obrigatória; arquivo com dois donos; script citado nos passos do coordenador que não existe. Com
-`--retired termo1,termo2` conta o que uma correção aposentou e devia ter sumido do plano.
+Roda da raiz do projeto (fora de um repositório git, a raiz é a pasta atual ou `--root`). Lê o
+frontmatter de `.claude/plan-profile.md` (se existir) e executa automaticamente o validador próprio
+do projeto. Confere, entre outras coisas: requisito da spec que nenhuma tarefa cita; caminho de
+arquivo que não existe; `arquivo:linha` além do fim do arquivo; `[SUPOSTO:]` sustentando uma tarefa
+sem "PARE"; tarefa sem `Pronto quando` ou sem `Cobre`; célula vazia em tabela obrigatória; arquivo
+com dois donos; esquema YAML e enums canônicos do `## Registro do ciclo`; script citado nos passos
+do coordenador que não existe. Com `--retired termo1,termo2` conta o que uma correção aposentou e
+devia ter sumido do plano; com `--check-dirty` cruza `git status` do checkout contra a matriz de
+ownership.
 
 - **Erro se conserta, não se explica.** Se o lint errou (formato que ele não conhece), o conserto
   é no lint, no mesmo trabalho, pela seção *Documentação viva* do `SKILL.md`.
@@ -76,54 +79,76 @@ credencial colada>.
    Chave ou opção que desliga uma exigência conta como remoção: procure todo ponto que exige e
    todo texto que manda exigir (instrução de modelo, template, mensagem), em todos os caminhos,
    partindo do comportamento e não do nome da chave.
-4. ORDEM. Compare os passos do coordenador com o script ou roteiro real de publicação e de
-   migração do projeto: o que o plano publica cobre tudo que importa o que mudou? Algum passo liga
-   um comportamento antes de o código dele existir, ou depende de algo que só nasce num passo
-   posterior?
-5. CONTRATOS. Leia cada regra dos contratos congelados contra as outras e contra os requisitos da
-   spec: contradição, regra inexecutável, contrato mais restrito ou mais frouxo que o requisito,
-   caso que o contrato não cobre. Leia a frase de cada requisito ao lado da frase do contrato que
-   o implementa e liste toda condição que só o contrato tem.
-6. CENÁRIOS DE VÁRIOS PASSOS. Para cada cenário de aceitação com mais de uma interação: percorra
+4. ORDEM, FECHO TRANSITIVO E COMPATIBILIDADE. Compare os passos do coordenador com o script ou
+   roteiro real de publicação e de migração do projeto: o que o plano publica cobre o fecho
+   transitivo completo de tudo que importa módulos compartilhados alterados? Algum passo liga um
+   comportamento antes de o código dele existir, depende de algo que só nasce num passo posterior,
+   ou quebra compatibilidade entre cliente novo/antigo e servidor antigo/novo durante o rollout?
+5. CONTRATOS, ESCRITA E MÚLTIPLOS ESCRITORES. Leia cada regra dos contratos congelados contra as
+   outras e contra os requisitos da spec: contradição, regra inexecutável, contrato mais restrito
+   ou mais frouxo que o requisito, caso que o contrato não cobre. Para toda operação que grava,
+   verifique as 4 respostas obrigatórias (autorização por dono/recurso, chave de repetição,
+   resposta perdida após confirmação, concorrência simultânea) e se existem outros escritores
+   (funções auxiliares, gatilhos, jobs) gravando na mesma entidade. Leia a frase de cada requisito
+   ao lado da frase do contrato que o implementa e liste toda condição que só o contrato tem.
+6. MATRIZ "O QUE RODA COM A CHAVE DESLIGADA". Quando o plano usa feature flag ou chave de ativação,
+   verifique todas as superfícies (cliente, admin, workers, crons, webhooks, textos/UI): o
+   comportamento padrão é fechado (fail-closed) e cada consumidor decide por resposta positiva, sem
+   vazar efeito, consulta ou texto novo enquanto a chave estiver desligada?
+7. PROVAS, SONDAS, ROLLBACKS E NOMES REAIS EM VERIFICADORES/CRONS. Confira validade de provas,
+   sondas e rollbacks, e valide 100% dos nomes reais de tabelas, colunas e funções citados em
+   scripts verificadores, consultas e crons planejados contra o snapshot real do schema (não só no
+   código de produção). Confira também se cada fronteira produtor ↔ consumidor tem teste integrado
+   real de costura sem mock espelhado e com estado não-virgem.
+8. CENÁRIOS DE VÁRIOS PASSOS. Para cada cenário de aceitação com mais de uma interação: percorra
    o código de hoje passo a passo e escreva em que estado o sistema está em cada passo. Aponte o
    passo em que a regra da tarefa não é alcançada (o gatilho sai num estado e a regra trata em
    outro), o termo que classifica a entrada e não tem definição na spec, e o cenário sem as
    entradas literais.
-7. INTERFACE COM PROTÓTIPO APROVADO (quando o plano entrega tela). Confira se existe passo antes da
+9. INTERFACE COM PROTÓTIPO APROVADO (quando o plano entrega tela). Confira se existe passo antes da
    onda 1 para capturar todos os estados do protótipo (fechado, expandido, folhas, erro,
    carregamento), se cada tarefa de tela explicita as transições/animações e a interação de
    primeiro toque no `Pronto quando`, e se o passo "comparação de tela" exige comparação lado a
    lado + vídeo quadro a quadro das animações antes de integrar ou publicar.
 
-Antes da tabela, a cobertura dos itens 5, 6 e 7, uma linha cada, mesmo quando não há achado:
-- por requisito da spec no seu alcance: a frase do requisito, a frase do contrato ou da tarefa que
-  o implementa, e as condições que só a segunda tem ("nenhuma" vale);
-- por cenário de aceitação com mais de uma interação: o estado em cada passo e se a regra é
-  alcançada;
-- se há tarefa de interface com protótipo aprovado: se o pacote de capturas pré-onda 1, as
-  transições/animações no `Pronto quando` e o vídeo quadro a quadro no aceite estão presentes.
-Requisito, cenário ou frente de tela sem linha conta como não conferido.
+Antes da tabela de achados, entregue a cobertura obrigatória das classes críticas (uma linha por
+item, mesmo quando não há achado — item sem linha conta como não conferido):
+- contratos de escrita, concorrência, idempotência e múltiplos escritores (as 4 respostas por operação);
+- matriz "o que roda com a chave desligada" por superfície (ou "não há chave");
+- ordem de deploy/migração, fecho transitivo de módulos compartilhados e compatibilidade no rollout;
+- validade de provas, sondas, rollbacks e conferência 100% de nomes de schema em verificadores/crons;
+- por requisito da spec no seu alcance: frase do requisito, frase do contrato/tarefa e condições que
+  só a segunda tem ("nenhuma" vale);
+- por cenário de aceitação de vários passos: estado em cada passo e se a regra é alcançada;
+- se há interface com protótipo aprovado: capturas pré-onda 1, transições/primeiro toque e vídeo
+  quadro a quadro.
 
-Depois responda em tabela, do mais grave ao menos grave, só o confirmado com evidência, no máximo 15:
-achado | evidência (arquivo:linha ou saída do comando) | classe (fato errado, consumidor esquecido,
-contradição, ordem, prova que não prova, contrato incompleto, cenário que não chega na regra). Depois, "conferido e correto" (o que
-você abriu e estava certo) e "não conferível". Sem opinião sobre o desenho.
+Depois responda em tabela, do mais grave ao menos grave, só o confirmado com evidência. **Reporte
+TODOS os achados confirmados de severidade alta/bloqueante, SEM TRUNCAR** (jamais corte um
+bloqueante para caber em limite; notas de baixa severidade podem ser resumidas no fim):
+severidade (alta/bloqueante | média | baixa) | achado | evidência (arquivo:linha ou saída do comando)
+| classe (fato errado, consumidor esquecido, escrita/concorrência, chave desligada, ordem/fecho,
+schema em verificador/cron, contradição, prova que não prova, contrato incompleto, cenário que não
+chega na regra). Depois, "conferido e correto" (o que você abriu e estava certo) e "não conferível".
+Sem opinião sobre o desenho.
 ```
 
 **Plano com mais de uma trilha: um verificador por trilha**, em paralelo, cada um com o brief
-acima mais a linha *"confira só a trilha <X>; leia o resto para contexto"*. O teto de 15 achados
-vale por verificador. Medido em 11/2026: num plano de cinco trilhas e 51 tarefas, o pré-voo
-devolveu 51 achados e a revisão externa mais 7, e os dois requisitos que depois custaram correção
-em cadeia passaram sem nenhum. Os itens 3, 5 e 6 acima pegam os dois; num plano desse tamanho,
-só chegam a cada requisito se cada trilha tiver o seu leitor.
+acima mais a linha *"confira só a trilha <X>; leia o resto para contexto"*. Sem teto de corte para
+achados de severidade alta/bloqueante em nenhum verificador. Medido em 11/2026: num plano de cinco
+trilhas e 51 tarefas, o pré-voo devolveu 51 achados e a revisão externa mais 7, e os dois
+requisitos que depois custaram correção em cadeia passaram sem nenhum. Os itens 3, 5 e 8 acima
+pegam os dois; num plano desse tamanho, só chegam a cada requisito se cada trilha tiver o seu
+leitor.
 
-**A linha de cobertura existe porque o teto de achados esconde o que não foi conferido.** Medido
-em 11/2026, uma rodada de cada, sobre o mesmo plano já escrito e sem dizer ao verificador o que
-procurar: sem a cobertura, ele devolveu 15 achados e o aperto de um requisito pelo contrato não
-apareceu em lugar nenhum; com ela, o aperto apareceu na linha daquele requisito, e o cenário de
-vários passos que não chegava na regra apareceu com o estado de cada passo. Nas duas rodadas
-ficou de fora um texto de instrução de modelo que mandava exigir o que a chave desligava: o
-item 3 ainda depende de o verificador procurar pelo comportamento.
+**A linha de cobertura e a ausência de teto em bloqueantes existem porque truncar esconde o que
+vazaria para a revisão externa.** Medido em 11/2026, uma rodada de cada, sobre o mesmo plano já
+escrito e sem dizer ao verificador o que procurar: com corte em 15 achados e sem cobertura, o
+aperto de um requisito pelo contrato não apareceu em lugar nenhum; com cobertura obrigatória, o
+aperto apareceu na linha daquele requisito, e o cenário de vários passos que não chegava na regra
+apareceu com o estado de cada passo. Remover o corte em bloqueantes garante que achados críticos de
+contrato, chave desligada, fecho transitivo e nomes de schema em verificadores/crons nunca sejam
+descartados no meio da fila.
 
 ## 3. Depois do pré-voo
 

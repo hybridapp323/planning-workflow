@@ -158,6 +158,24 @@ na execução, **5 escalações**, todas uma destas quatro formas, nenhuma defei
 custou um worker parado e uma ida e volta; duas vieram em dobro (escalação e pergunta bloqueante
 com o mesmo texto).
 
+### Matriz de chave desligada (obrigatória quando há feature flag)
+
+Quando a entrega nasce atrás de feature flag ou chave de ativação, inclua no plano uma tabela
+listando **cada superfície que encosta no recurso** e o comportamento garantido com a chave
+desligada:
+
+| Superfície | O que roda com a chave desligada | Como decide (fail-closed) | Dono / teste |
+| --- | --- | --- | --- |
+| Cliente / interface | oculto ou fluxo antigo intacto | resposta positiva explícita do servidor | T<n> |
+| Admin / configuração | só leitura ou oculto, sem vazar ação | resposta positiva explícita | T<n> |
+| Workers / filas / crons | não enfileira nem processa a trilha nova | leitura explícita da chave; erro = não executa | T<n> |
+| Webhooks / endpoints | recusa ou mantém rota legada | chave ausente/erro = comportamento fechado | T<n> |
+| Textos / templates / notificações | zero menção ao recurso novo | só renderiza quando chave confirmada ativa | T<n> |
+
+**Regra fail-closed:** todo consumidor decide **apenas por resposta positiva** confirmando a chave
+ligada (nunca por ausência de erro, fallback permissivo ou cache obsoleto), e o plano exige teste
+provando que a superfície fica inerte com a chave desligada ou indisponível.
+
 ### Critério de pronto: é contrato também, e cola literal
 
 O `Pronto quando` de cada tarefa **é o cenário de aceitação do FR**, copiado da spec, não uma
@@ -214,6 +232,30 @@ real e separe os eventos como acontecem nela; registre candidato, resultado e li
 Esta é prova no aceite do coordenador, não outro gate adversarial, e respeita as autorizações
 do projeto. Medido em 2026-10-09: testes com etapas agrupadas passaram com falhas de transição
 e reabertura na aplicação real; a prova tardia exigiu novas rodadas de correção.
+
+**1 teste integrado real de costura (sem mocks espelhados) por fronteira produtor ↔ consumidor.**
+Mocks escritos em paralelo dos dois lados de uma fronteira (ex.: persistência ↔ serviço ↔
+interface) repetem a mesma suposição e passam verdes mesmo quando os dois lados não conversam em
+produção. Todo plano que cruza fronteiras exige, antes do gate, pelo menos **um teste integrado
+real de costura** exercitando produtor e consumidor reais juntos, **semeado com estado não-virgem**
+(ex.: versão/epoch de configuração > 1, dados legados reais, histórico anterior), nunca apenas em
+banco vazio ou registro recém-criado.
+
+**Arreios locais de dados, cardinalidade e realidade de homologação:**
+- **Gatilhos reais e papel real do cliente:** arreio local de camada de dados deve montar **todos
+  os gatilhos/hooks ativos das entidades tocadas** (nunca um subconjunto parcial) e executar os
+  fluxos de cliente sob o **papel real do cliente autenticado** — rodar apenas como superusuário ou
+  dono do banco pula controles de acesso e mascara colisões entre gatilhos que abortam operações
+  reais em produção (medido em 12/2026: suítes locais passaram sem os gatilhos ativos da entidade
+  enquanto a guarda nova abortava toda criação real de registro por usuário autenticado).
+- **Entidade efêmera isolada para invariantes de cardinalidade:** toda prova de invariante do tipo
+  *"último X"*, *"único Y"* ou limite por grupo cria uma **entidade efêmera isolada** no próprio
+  teste, nunca sobre fixture compartilhada pré-seedada onde registros vizinhos poluem ou mascaram o
+  invariante.
+- **Restrições reais do ambiente de homologação:** confira antes de congelar o contrato o que a
+  infraestrutura de homologação bloqueia ou altera (cabeçalhos reescritos por borda/proxy, dono
+  real de schemas gerenciados pelo provedor, restrições de tipo MIME em storage), evitando tarefas
+  ou testes que assumem comportamento impossível fora do ambiente local.
 
 ### Interface com protótipo interativo: captura completa, transições e primeiro toque
 

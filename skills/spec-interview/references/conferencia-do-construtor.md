@@ -33,7 +33,11 @@ escreveu nem com quem pediu. Somente leitura: não edite arquivo e não rode com
 estado. Spec: <caminho>. Raiz do projeto: <caminho>.
 
 Leia a spec inteira. Onde ela citar código, dado ou documento do projeto, abra e confira: o que o
-projeto responde não é pergunta.
+projeto responde não é pergunta. Confira também se os quatro pontos da Matriz de convivência com o
+sistema vivo (colisão com regras/exceções/dados legados ativos, convivência entre versões no
+rollout, compatibilidade de versão/SDK entre homologação e produção quando houver mudança de
+parâmetro de banco/gateway/infra, e rotas/pontos de montagem reais de telas citadas) estão
+respondidos ou explicitamente marcados como "não se aplica porque X".
 
 Liste só as perguntas que você ainda precisaria ver respondidas para planejar bem: os pontos em
 que teria de chutar, e em que o chute errado mudaria o que é construído. Para cada uma:
@@ -74,6 +78,14 @@ régua da entrevista. Depois separe em três:
 | Já estava respondida, na conversa ou no projeto | A resposta entra na spec, no lugar onde o leitor procurou. Se ele não achou, o planejador também não acharia |
 | Técnica | Decida, e registre na tabela de decisões como "assumida por mim", com o porquê |
 | De produto | Volta ao usuário **numa rodada única**, no formato das rodadas, com a sua recomendação em cada pergunta. O plano espera a resposta |
+
+**Portão duro de classificação:** **NUNCA** transforme uma pergunta classificada como `PRODUTO` em
+`"assumida por mim"`, mesmo quando o usuário disser `"pode seguir"` ou `"chega, escreve"`. Se ele
+mandar seguir com perguntas de produto abertas, apresente todas elas numa mensagem única com a sua
+recomendação explícita em cada uma e obtenha um aval único antes de abrir o plano — e registre
+como *decidida pelo usuário ao mandar seguir*, nunca como *assumida por mim*. Antes de oferecer
+qualquer opção na rodada, confirme no código ou no ambiente se ela cabe na máquina existente
+(`references/profundidade.md`).
 
 Atualize a spec com as respostas e siga para `power-plans`. **É a única rodada que a conferência
 produz**: não rode o leitor de novo sobre a spec corrigida, e não transforme a conferência em laço.

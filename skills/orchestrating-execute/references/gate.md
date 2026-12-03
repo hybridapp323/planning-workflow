@@ -70,6 +70,35 @@ própria (uma publicação de frontend separada do deploy de backend, por exempl
 em etapas que o plano decidiu, um por produção. Nunca um por onda: quem guarda a onda é o aceite do coordenador. Plano de escala parcial ou mínima não tem
 gate; aceite mais suíte.
 
+### Entregas grandes: gate único fatiado em leitores paralelos com livro de cobertura 100%
+
+Quando a entrega integrada passa de **~50 arquivos ou atravessa múltiplas superfícies**, um único
+leitor dilui atenção e deixa arquivos críticos só de passagem. Continue rodando **1 único gate**
+(cartada única), mas **fatiado em leitores paralelos por superfície** — por exemplo:
+**Banco/Schema · Servidor/Workers · Interface · Provas/Scripts**.
+
+1. **Livro de cobertura obrigatório por leitor:** cada leitor devolve, antes dos achados, uma tabela
+   `arquivo | modo de leitura (integral / diff / execução) | status` cobrindo toda a sua fatia.
+2. **Conferência mecânica de 100% pelo coordenador:** ao receber os relatórios, cruze a união dos
+   livros contra `git diff --name-only <base>..HEAD` — arquivo do diff fora do livro conta como
+   **não auditado** e precisa ser coberto antes de avançar.
+3. **Adequação do modelo do gate:** nunca use modelo leve ou inadequado para auditar mega-diffs ou
+   superfícies críticas; o gate roda no modelo forte da linha `Gate / Advisor` no maior esforço
+   aceito pelo CLI.
+
+### Trava pós-revisão de PR (antes do merge)
+
+Quando o ciclo passa por revisão de PR (humana ou automatizada) e nascem correções que alteram
+**lógica de produção ou contrato**, proíba corrigir em subagentes isolados e mergear direto. Antes
+do merge, exija obrigatoriamente:
+
+1. **Conferência cruzada de funções e rotinas irmãs:** confira se a mesma invariante ou falha
+   existe em caminhos paralelos do mesmo módulo ou domínio.
+2. **Re-execução do teste integrado real de costura** (produtor ↔ consumidor reais, sem mock
+   espelhado e com estado não-virgem) sobre o conjunto integrado pós-correção.
+
+Sem essas duas verificações sobre a árvore integrada final, a correção de PR não entra em merge.
+
 Medido em 20 e 21/09/2026, três planos no mesmo repositório: quatro ondas com um gate por onda
 rodaram **cinco** gates (um deles repetido "sobre o delta") e nove tarefas de correção; doze
 tarefas com três gates planejados rodaram dois deles, uma vez cada, e o terceiro nem rodou

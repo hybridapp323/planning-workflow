@@ -44,6 +44,11 @@ plano* e *Etiqueta de procedência* do `SKILL.md`.
    pelo nome do subcomando. Medido em 2026-09-21: concluir "esse comando não existe" a partir de
    um recorte fez o plano proibir, no brief de TODAS as tarefas, uma capacidade que o executor
    tinha — e o coordenador passou a executá-la à mão por ele, 13 vezes.
+   **E nomes de schema em scripts verificadores e crons entram na mesma checagem:** 100% dos nomes
+   de tabelas, colunas e funções citados em contratos de verificadores, consultas e crons planejados
+   devem ser conferidos contra o snapshot real do schema no pré-voo, não apenas o código de
+   produção (medido em 12/2026: seis nomes trocados ou inexistentes passaram pelo plano em scripts
+   verificadores e no rascunho do cron até o gate e a homologação).
 
 5. **Invariante que você promete PRESERVAR.** "A mudança mantém a garantia G" é afirmação
    de carga (ver *A carga do plano*, no `SKILL.md`). O comentário do código **não é** evidência de G: comentário envelhece,
@@ -200,7 +205,7 @@ plano* e *Etiqueta de procedência* do `SKILL.md`.
     grep pela chave que só a linha "duplicada" carregava (`idempotent_skip_notify`) deu zero
     leitores, e a afirmação de carga "ninguém consome a segunda linha" passou. O consumidor real
     lia `order by triggered_at desc limit 1` — a **última** linha, qualquer que fosse
-    (`evolution-webhook/index.ts:1005`, referência de abandono para reativar; reproduzido na
+    (no receptor de webhooks de entrada, como referência de abandono para reativar; reproduzido na
     fronteira das 24 h). Regra: para toda linha que o plano deixa de gravar, procure `order by
     … desc`, `limit 1`, `max(`, `last` e `lag(` sobre a tabela, além dos campos da linha.
 

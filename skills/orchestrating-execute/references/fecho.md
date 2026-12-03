@@ -27,6 +27,14 @@ outro ciclo durante a execução, e a do plano entraria fora de ordem.
 
 Ao commitar, estage caminho por caminho e confira o que está estagiado. Em checkout compartilhado por sessões paralelas, `add -A` varre trabalho alheio para dentro do seu commit, e ninguém acha depois pelo histórico.
 
+## Smoke real obrigatório antes de ligar a chave em produção
+
+Antes de ativar qualquer feature flag ou chave nova em produção (cutover), execute **1 transação
+ponta a ponta viva em cada fluxo principal novo** que a chave vai ligar — nunca valide apenas o
+fluxo adjacente ou legado presumindo que o novo acompanha — e registre no documento do ciclo a
+evidência completa (entrada usada, efeito persistido, resposta observada e limpeza do registro de
+teste se aplicável). Sem o smoke vivo em cada fluxo principal novo, a chave não é ligada.
+
 ## Cron de verificação: nunca pendente
 
 Regra do usuário (02/11/2026): **terminou a tarefa, o cron entra agendado no mesmo commit.**

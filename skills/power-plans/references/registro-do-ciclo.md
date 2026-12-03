@@ -55,6 +55,12 @@ registro_do_ciclo:
 
 ## Regras
 
+- **Validado mecanicamente por `scripts/plan-lint.py`.** O lint valida o esquema YAML e os **enums
+  canônicos** acima, proibindo chaves inventadas ou valores fora da lista aceita. Se precisar de
+  uma métrica nova no ciclo, não invente chave no bloco: registre em prosa no documento do ciclo ou
+  proponha evolução formal do esquema.
+- **Arquivos auxiliares de estado (sidecars `.estado.md`) ficam dentro da subpasta do ciclo**,
+  nunca soltos na raiz da pasta de planos (onde poluem listagens e confundem scripts de varredura).
 - **Número desconhecido é `nd`, nunca chute.** Um zero inventado estraga a medição mais que um vazio.
 - **Conte no momento do fato.** Emenda de contrato e escalação se contam quando acontecem, no
   documento do ciclo; o fecho só copia o total. Reconstituir de memória no fim subconta.

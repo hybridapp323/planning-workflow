@@ -16,6 +16,7 @@ Uma resposta do usuário quase sempre abre galho novo — ele escolhe uma opçã
 - Você não sabe o que acontece com quem já é usuário hoje.
 - O usuário respondeu com "acho que", "sei lá" ou "tanto faz" — isso é uma decisão em aberto disfarçada de resposta, não um aval. Ofereça a sua recomendação e feche.
 - Uma opção do modal contradiz um requisito que o usuário já enunciou, e o texto da opção não diz isso. Medido em 2026-09-18: o usuário escolheu a opção que não entregava o requisito dele, porque a descrição não dizia; custou uma rodada inteira de reconciliação. **A contradição vai dentro do texto da opção, não em prosa antes do modal.**
+- **Antes de oferecer uma opção ao usuário, confirme que ela cabe na máquina existente.** Consulte o código, os limites de API/gateway, as permissões e as rotas reais antes de colocar uma alternativa no modal: oferecer opção tecnicamente inviável na arquitetura atual desperdiça rodada, força revisão de decisão já fechada e só explode no planejamento ou na execução.
 
 ### Quando parar mesmo assim
 
@@ -29,7 +30,7 @@ Conte as decisões antes de escolher o caminho leve. Um pedido de capacidade nov
 
 O tamanho do documento se decide pela obra, depois de entender o pedido, e não pelo número de perguntas. Medido no mesmo ensaio, com uma mudança pequena de regra de processo que escondia quatro ou cinco decisões: com o critério "escopo ainda aberto", ela saiu arquitetural (spec e plano) em 3 de 3 rodadas do modelo mais forte, porque quanto melhor a entrevista, mais decisões aparecem; com o critério "tamanho da obra", saiu limitada em 3 de 3 (as mesmas perguntas, design curto no chat), e três capacidades novas continuaram arquiteturais, com três rodadas ou mais.
 
-"Chega, escreve" com decisão em aberto **não** autoriza spec com decisão aberta. Liste numa mensagem só cada decisão restante com a sua recomendação ("fecho Q3 com X, Q4 com Y") e peça um aval único. Com o aval, elas estão fechadas, registradas na spec como *decididas pelo usuário ao mandar seguir*, e a spec começa. Sem o aval, nada de spec.
+"Chega, escreve" ou "pode seguir" com decisão aberta **não** autoriza spec com decisão aberta e **nunca** autoriza reclassificar uma decisão de produto como `"assumida por mim"`. Liste numa mensagem só cada decisão restante com a sua recomendação ("fecho Q3 com X, Q4 com Y") e peça um aval único. Com o aval, elas estão fechadas, registradas na spec como *decididas pelo usuário ao mandar seguir*, e a spec começa. Sem o aval, nada de spec.
 
 ## Questione o caminho antes de abrir a árvore
 

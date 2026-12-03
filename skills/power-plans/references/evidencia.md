@@ -166,7 +166,8 @@ estão em `references/classes-de-erro.md`: **leia a classe inteira quando ela se
 2. **O fix é no-op?** Com o código de hoje, a mudança altera alguma coisa? No-op passa verde.
 3. **O caso prometido dispara o critério novo?** Rode o critério contra o caso agora.
 4. **Caminho, comando e nome existem?** Arquivo novo cita o irmão existente; `--help` inteiro,
-   nunca recortado.
+   nunca recortado; 100% dos nomes de tabelas, colunas e funções citados em scripts verificadores,
+   consultas e crons conferidos contra o snapshot real do schema.
 5. **Invariante que você promete preservar:** caminho de exceção procurado e testes existentes lidos;
    se é isolamento, as escritas que mudam o pertencimento também.
 6. **Emissores do comportamento que você REMOVE:** chamadores, literal no código e literal nos

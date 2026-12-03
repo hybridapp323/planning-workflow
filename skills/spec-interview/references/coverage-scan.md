@@ -22,6 +22,15 @@ inteira descoberta na fase de plano, onde a mesma pergunta já custa uma reescri
 
 ## As categorias
 
+### Matriz de convivência com o sistema vivo (obrigatória antes de encerrar)
+
+Antes de declarar a fronteira vazia, percorra explicitamente estes quatro pontos — **nenhum fica implícito**: cada um vira pergunta de produto na rodada seguinte ou linha explícita na spec (*"não se aplica porque X"*):
+
+1. **Colisão com regras, exceções e dados legados ativos em produção.** Não entreviste a feature no vácuo: consulte o estado real do dado e levante exceções de clientes, rotinas paralelas ou regras já ativas que tocam a mesma entidade ou fluxo.
+2. **Convivência entre versões no rollout.** Considere a janela em que o servidor novo já roda enquanto clientes ou aplicativos antigos ainda não atualizaram (ou vice-versa), incluindo rollback seguro de schema enquanto a versão antiga ainda lê e grava.
+3. **Compatibilidade de versão/SDK entre homologação e produção.** Sempre que a spec alterar parâmetros de banco, gateway, proxy ou infraestrutura cuja versão difere entre ambientes, audite como o SDK e os clientes reais reagem à mudança nas duas versões (medido em 12/2026: alterar verbosidade de erro no gateway de versão mais nova em homologação fez chamadas de leitura simples do cliente retornarem HTTP 500, defeito invisível em teste unitário).
+4. **Rotas e pontos de montagem reais.** Antes de especificar estados, permissões ou critérios visuais por modo de uma tela existente, confirme no roteador real do aplicativo quais rotas e modos estão efetivamente montados — registrando explicitamente se um modo ausente exige rota nova ou dispensa (medido em 12/2026: exigir prova visual de dois modos de uma tela quando o roteador só montava um gerou retrabalho na validação).
+
 ### Escopo funcional
 
 - objetivo, e o critério de sucesso com número

@@ -131,5 +131,10 @@ O plano escreve quatro coisas:
    (arquivo de segredos, dependências instaladas), e ferramenta que reescreve a pasta de
    dependências pede instalação isolada por worktree.
 
-A entrega da onda é o branch local, não um PR. Procedimento e porquê: `orchestrating-execute`,
-*Ondas paralelas em worktrees*.
+A entrega da onda é o branch local, não um PR. **Preveja PR ou integração intermediária de uma
+onda SOMENTE quando aquela onda for 100% inerte e sem código provisório descartável** (ex.:
+extração pura, schema estritamente aditivo sem consumidor ativo ou refatoração neutra). Quando a
+onda precisa de código provisório, botão desligado ou estado parcial para sobreviver sozinha,
+mantenha entrega única protegida por **gate único fatiado em leitores paralelos por superfície com
+livro de cobertura 100%** (`orchestrating-execute/references/gate.md`). Procedimento e porquê das
+worktrees: `orchestrating-execute/references/ondas-em-worktrees.md`.
