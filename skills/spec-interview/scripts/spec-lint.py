@@ -35,6 +35,7 @@ SEVERIDADE = {
     "caminho-ambiguo": AVISO,
     "linha-fora-do-arquivo": ERRO,
     "tela-sem-referencia-8-3": ERRO,
+    "prototipo-adiado": ERRO,
     "decisao-produto-assumida": AVISO,
     "matriz-convivencia-ausente": AVISO,
     "termo-aposentado": ERRO,
@@ -89,6 +90,22 @@ REF_VISUAL_CONDICOES_RE = re.compile(
     r"|(?:refer[eê]ncia(?:\s+visual)?|prot[oó]tipo)\s+(?:\([^)]*\)\s*)?dispensad[oa]"
     r"|dispensad[oa]\s+pel[oa]\s+(?:usu[aá]rio|dono)"
     r"|dispensa\s+(?:escrita|expl[ií]cita|de\s+prot[oó]tipo|de\s+refer[eê]ncia)",
+    re.IGNORECASE,
+)
+META_PROTOTIPO_RE = re.compile(
+    r"\b(?:nenhum\s+prot[oó]tipo|proibid[oa]s?|n[aã]o\s+(?:vai|pode|deve|adiar|fica|entrar|delegar|levar)|"
+    r"nunca\s+(?:adie|adiar|vai|fica|delegue|empurre))\b",
+    re.IGNORECASE,
+)
+PROTOTIPO_ADIADO_RE = re.compile(
+    r"(?:"
+    r"prot[oó]tipo\b[^.\n]{0,80}\b(?:ser[aá]|ficar[aá]|fica|vai|entrar[aá]|criad[oa]|constru[ií]d[oa]|desenhad[oa]|feito|aprovad[oa]|enviad[oa]|entregue)\b[^.\n]{0,60}\b(?:no\s+plano|na\s+execu[cç][aã]o|durante\s+a\s+execu[cç][aã]o|na\s+onda|na\s+tarefa|em\s+T\d+|na\s+implementa[cç][aã]o|ap[oó]s\s+a\s+spec|antes\s+de\s+T\d+)"
+    r"|prot[oó]tipo\b[^.\n]{0,40}\b(?:pendente|a\s+criar|a\s+fazer|a\s+construir|a\s+desenhar|a\s+aprovar|ainda\s+n[aã]o\s+(?:criado|aprovado))"
+    r"|condicionad[oa]s?\s+[àa]\s+(?:aprova[cç][aã]o|cria[cç][aã]o|valida[cç][aã]o)\s+d[eo]\s+prot[oó]tipo"
+    r"|prot[oó]tipo\b[^.\n]{0,160}\baprovad[oa]\s+pel[oa]\s+(?:usu[aá]rio|dono)[^.\n]{0,60}\bantes\s+de\s+(?:qualquer\s+edi[cç][aã]o|editar|tocar|alterar|implementar|construir|codar)"
+    r"|(?:criar|construir|desenhar|montar|aprovar|validar)\s+(?:o\s+|um\s+)?prot[oó]tipo\b[^.\n]{0,60}\b(?:no\s+plano|na\s+execu[cç][aã]o|durante\s+a\s+execu[cç][aã]o|na\s+onda|na\s+tarefa|em\s+T\d+|antes\s+da\s+tarefa|antes\s+de\s+T\d+|antes\s+de\s+(?:qualquer\s+edi[cç][aã]o|editar|tocar|implementar))"
+    r"|(?:aprova[cç][aã]o|aval)\s+(?:d[eo]\s+|n[eo]\s+|d[eo]\s+(?:usu[aá]rio|dono)\s+(?:em|n[eo]|d[eo])\s+)?prot[oó]tipo\b[^.\n]{0,80}\b(?:no\s+plano|na\s+execu[cç][aã]o|durante\s+a\s+execu[cç][aã]o|na\s+onda|na\s+tarefa|em\s+T\d+|bloqueia\s+T\d+|antes\s+de\s+T\d+|antes\s+de\s+(?:qualquer\s+edi[cç][aã]o|editar|tocar|alterar|implementar))"
+    r")",
     re.IGNORECASE,
 )
 IMPACTO_PRODUTO_RE = re.compile(
@@ -819,6 +836,23 @@ def check_tela_referencia_8_3(spec, rel):
                 "seção §8.3 sem nenhuma das 3 condições explícitas (referência aprovada/exercitada, decisões visuais fechadas ou dispensa escrita)")
 
 
+def check_prototipo_adiado(spec, rel):
+    """5b. Nenhum protótipo pode ser adiado para criação ou aprovação no plano/execução."""
+    for n, ln in spec.prosa():
+        h2 = spec.h2_linha.get(n, "")
+        if _secao_ignora_ui(h2):
+            continue
+        if META_PROTOTIPO_RE.search(ln):
+            continue
+        sem_crase = CRASE_RE.sub("", ln)
+        if PROTOTIPO_ADIADO_RE.search(sem_crase):
+            rel.add(
+                "prototipo-adiado",
+                n,
+                "spec adia criação ou aprovação de protótipo para o plano/execução: protótipo deve ser aprovado ainda na spec-interview",
+            )
+
+
 def check_decisoes_assumidas(spec, rel):
     """6. Sinaliza decisões 'assumida por mim' com impacto visível, de dado ou de custo."""
     for tab in spec.tabelas:
@@ -1001,6 +1035,7 @@ def lint(caminho, raiz, termos, *, strict_convivencia=False, no_project_lint=Fal
     check_sc_numeros(spec, rel)
     check_lido(spec, repo, rel, ignore_paths=ignore_paths)
     check_tela_referencia_8_3(spec, rel)
+    check_prototipo_adiado(spec, rel)
     check_decisoes_assumidas(spec, rel)
     check_convivencia(spec, rel, strict=strict_conv)
     check_termos(spec, termos_todos, rel)

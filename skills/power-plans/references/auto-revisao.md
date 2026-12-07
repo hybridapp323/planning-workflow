@@ -105,6 +105,8 @@ sonda. Recorte antes de entregar (ver *Um pedido, uma família* e *Sonda não é
   advisor (uma consulta por veredito de gate)?
 - A revisão externa da spec e do plano está FORA do grafo (nenhum `S0`, nenhum "bloqueia a onda
   1"), e o §0.1 registra a revisão feita ou "não solicitada"?
+- Nenhuma tarefa do plano nem portão do grafo cria ou aprova protótipo durante a execução? (Se falta
+  protótipo aprovado para alguma tela, o ciclo volta à `spec-interview` antes de planejar.)
 - Nenhuma decisão do usuário está em aberto (nem "pendente" com recomendação)? Toda decisão de
   negócio que sobrou, inclusive as que a revisão externa criou, foi perguntada e está registrada;
   autorização de execução (ação externa, escrita em dado) fica escrita como pedida na hora, não como

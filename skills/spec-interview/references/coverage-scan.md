@@ -69,6 +69,15 @@ Antes de declarar a fronteira vazia, percorra explicitamente estes quatro pontos
   de ajuste depois da entrega, parte por divergência do protótipo; e dez decisões de produto e
   reversões de um ciclo nasceram de o usuário ver a tela pronta. Aprovar olhando a primeira
   prancha não é exercitar: peça que ele percorra os estados.
+- **nenhum protótipo vai para o plano ou para a execução:** quando há tela nova, mudança visual
+  relevante ou regra do projeto exigindo protótipo antes da implementação, o protótipo é criado,
+  validado e **aprovado pelo usuário ainda na `spec-interview`**, antes de fechar a spec e invocar
+  `power-plans`. A condição (2) (*decisões visuais fechadas*) vale somente quando não existe
+  protótipo pendente — nunca como ponte para criar ou aprovar protótipo em uma tarefa do plano.
+  Qualquer alteração pedida pelo usuário ao ver o protótipo é decisão de produto que muda requisitos
+  e contratos da spec; aprová-lo só durante a execução invalida o plano já congelado e força
+  retrabalho. Medido em 12/2026: adiar o protótipo para uma tarefa do plano passou pela revisão da
+  spec e precisou ser travado antes de iniciar a execução para voltar à fase de spec.
 - **posição e hierarquia das ações:** grupo ao qual pertencem, ordem, destaque e estados
   em que aparecem. "Dentro da tela" não define agrupamento nem peso visual.
 - **transições, quando afetadas:** origem, destino, sequência, condição de conclusão e

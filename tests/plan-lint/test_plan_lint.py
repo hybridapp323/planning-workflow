@@ -838,6 +838,60 @@ class AprimoramentosV2(Asserts):
             self.assertEqual(code3, 0, d3["achados"])
             self.assertSem(d3, "checkout-atrasado")
 
+    # ---- 12. prototipo-no-plano ----
+    def test_12_prototipo_no_plano_reprova_novo_tarefa_pv_e_grafo(self):
+        # 1) Arquivo NOVO em pasta de protótipo na Ownership §3
+        t_own = sub(
+            LIMPO,
+            "| NOVO `scripts/novo-cmd.mjs` (irmão: `scripts/run-check.mjs`) | T3 |",
+            "| NOVO `scripts/novo-cmd.mjs` (irmão: `scripts/run-check.mjs`) | T3 |\n"
+            "| NOVO `docs/prototipos/nova-tela/index.html` (irmão: `docs/evidencia.md`) | T3 |",
+        )
+        code1, d1 = rodar(t_own)
+        self.assertEqual(code1, 1)
+        self.assertAchou(d1, "prototipo-no-plano", trecho="docs/prototipos/nova-tela/index.html")
+
+        # 2) Tarefa de §5 criando protótipo
+        t_task = sub(LIMPO, "### T2 — gama · **Média** · depende de T1", "### T2 — Protótipo HTML interativo · **Média** · depende de T1")
+        code2, d2 = rodar(t_task)
+        self.assertEqual(code2, 1)
+        self.assertAchou(d2, "prototipo-no-plano", trecho="Protótipo HTML interativo")
+
+        # 3) Passo manual PV aprovando protótipo durante a execução
+        t_pv = sub(
+            LIMPO,
+            "### PV — Conferência em homologação · passo manual\n\nA pessoa responsável confere o comportamento em homologação.",
+            "### PV — Aprovação visual · passo manual\n\nA pessoa responsável aprova o protótipo.",
+        )
+        code3, d3 = rodar(t_pv)
+        self.assertEqual(code3, 1)
+        self.assertAchou(d3, "prototipo-no-plano", trecho="aprova protótipo")
+
+        # 4) Grafo §2 com portão de aprovação de protótipo
+        t_grafo = sub(
+            LIMPO,
+            "Ondas: W1 e W2 não rodam juntas, porque mexem no mesmo módulo.",
+            "Ondas: W1 e W2.\n\n```text\nT1 --> [APROVAÇÃO DO DONO NO PROTÓTIPO] --> T2\n```",
+        )
+        code4, d4 = rodar(t_grafo)
+        self.assertEqual(code4, 1)
+        self.assertAchou(d4, "prototipo-no-plano", trecho="grafo §2")
+
+    def test_12_consumir_ou_comparar_prototipo_aprovado_nao_dispara(self):
+        t_ok = sub(
+            LIMPO,
+            "**O que fazer:** cria o alfa.",
+            "**O que fazer:** implementa a tela seguindo o protótipo aprovado em §8.3 e compara lado a lado com os estados capturados do protótipo aprovado.",
+        )
+        t_ok = sub(
+            t_ok,
+            "### T2 — gama · **Média** · depende de T1",
+            "### T2 — Comparar tela com protótipo aprovado · **Média** · depende de T1",
+        )
+        code, d = rodar(t_ok)
+        self.assertEqual(code, 0, d["achados"])
+        self.assertSem(d, "prototipo-no-plano")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -52,6 +52,7 @@ sozinho: releia a referência da fase em que você está antes de continuar.
 - Leia o plano inteiro: precisa ter nível por tarefa, matriz de ownership, contratos literais, grafo com passos do coordenador e `Pronto quando` copiado da spec. Faltou um → pare e volte para `power-plans`.
 - **Rode `plan-lint.py <plano> --spec <spec> --check-dirty`** (da pasta de `power-plans`): valida o perfil do projeto, acusa âncoras deslocadas e cruza `git status` do checkout contra a matriz de ownership antes do primeiro despacho.
 - Tarefa do grafo que revisa o próprio plano não é execução: pule e diga que pulou.
+- **Tarefa ou portão de criar/aprovar protótipo no plano bloqueia o início da execução:** pare e volte para `spec-interview` (aprovar protótipo durante a execução reabre a spec e invalida contratos).
 - **Controle de avanço:** registre aceitação observável, freio de candidatas/tentativas (sem teto de tokens) e saldo pago autorizado num estado corrente único. Trocar SHA, worker ou sessão não zera tentativas.
 - Lote com modelo estocástico não fecha em 100% por amostra: classifique cada vermelho (defeito vs variação) antes de abrir candidata, e leia as respostas dos verdes.
 

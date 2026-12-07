@@ -45,6 +45,12 @@ ciclo despachando o revisor do plano, uma task no run e nenhum worker, sem que o
 pedido revisão. Gate (`S<n>` sobre código escrito, antes de passo irreversível) é outra coisa e
 segue a seção *Dois mecanismos de qualidade*.
 
+**Protótipo ou aprovação de protótipo no grafo bloqueia a execução.** Se o plano traz tarefa,
+arquivo `NOVO` ou portão aguardando criação ou aprovação de protótipo pelo usuário durante a
+execução, **não inicie a onda 1**: pare e devolva para `spec-interview`. Aprovar protótipo no meio
+da execução muda decisões de produto, reabre a spec e invalida contratos já congelados. O
+`plan-lint.py` acusa isso como `prototipo-no-plano`.
+
 ## Controle de avanço e custo
 
 Registre no plano o comportamento observável de aceitação, o freio técnico de candidatas e

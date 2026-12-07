@@ -119,6 +119,8 @@ porque …>`.
 Referência aprovada: `<arquivo, versão e variantes>`. Governa: `<composição / conteúdo /
 movimento>`. Adaptações permitidas: `<diferenças aprovadas e decisão do §9>`. Se a referência
 mudar depois (protótipo novo), esta seção muda junto: é ela que o plano e o aceite seguem.
+Nunca adie criação ou aprovação de protótipo para o plano ou para a execução: se a feature pede
+protótipo, ele entra já aprovado e exercitado aqui antes de fechar a spec.
 
 | Elemento / ação | Posição, grupo e destaque | Estado em que aparece | FR |
 | --- | --- | --- | --- |

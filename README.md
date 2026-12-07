@@ -21,7 +21,9 @@ decisão técnica o agente toma e avisa.
   pequena termina num design curto no chat, obra grande numa spec escrita. Antes do plano, um
   leitor de contexto limpo confere a spec como quem vai construir, e o que for decisão de produto
   volta ao usuário. Feature com tela só fecha com referência visual exercitada
-  pelo usuário, decisões visuais fechadas ou dispensa escrita.
+  pelo usuário, decisões visuais fechadas ou dispensa escrita — nenhum protótipo vai para o plano
+  ou para a execução: se a feature pede protótipo ou tela nova, ele é aprovado na entrevista antes
+  de fechar a spec.
 - **`power-plans`**: o plano de implementação, com o aparato na medida do risco (direto, mínimo,
   parcial, completo): evidência antes de plano, um dono por arquivo, contratos congelados, grafo
   de ondas e um gate antes do passo irreversível. Antes de mostrar o plano a alguém, roda o

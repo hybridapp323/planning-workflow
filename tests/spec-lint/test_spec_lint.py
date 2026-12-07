@@ -201,6 +201,34 @@ class ChecagensSpecLint(Asserts):
         self.assertEqual(code3, 0, d3["achados"])
         self.assertSem(d3, "tela-sem-referencia-8-3")
 
+    # ---- 5b. prototipo-adiado ----
+    def test_5b_prototipo_adiado_para_plano_ou_execucao_e_erro(self):
+        casos = (
+            "Condição que vale: decisões visuais fechadas; o protótipo será criado na tarefa T7 e aprovado antes de T8.",
+            "Condição que vale: decisões visuais fechadas; protótipo pendente de aprovação na execução.",
+            "Condição que vale: decisões visuais fechadas; aprovar o protótipo no plano antes da tarefa de tela.",
+            "Condição que vale: decisões visuais fechadas na entrevista, condicionadas à aprovação de protótipo interativo antes de qualquer edição na tela.",
+        )
+        for cond in casos:
+            texto = sub(
+                LIMPA,
+                "Condição que vale: **referência aprovada e exercitada pelo usuário em 2026-11-10** (`docs/prototipos/exportacao.html`).",
+                cond,
+            )
+            code, d = rodar(texto)
+            self.assertEqual(code, 1, f"deveria falhar: {cond}")
+            self.assertAchou(d, "prototipo-adiado", sev="erro")
+
+        # Meta-regra proibindo adiar protótipo não dá falso positivo.
+        meta = sub(
+            LIMPA,
+            "Condição que vale: **referência aprovada e exercitada pelo usuário em 2026-11-10** (`docs/prototipos/exportacao.html`).",
+            "Condição que vale: **referência aprovada e exercitada pelo usuário em 2026-11-10** (`docs/prototipos/exportacao.html`). Nenhum protótipo fica pendente para a execução.",
+        )
+        code_ok, d_ok = rodar(meta)
+        self.assertEqual(code_ok, 0, d_ok["achados"])
+        self.assertSem(d_ok, "prototipo-adiado")
+
     # ---- 6. decisao-produto-assumida ----
     def test_6_decisao_assumida_com_impacto_de_produto_gera_aviso(self):
         texto = sub(

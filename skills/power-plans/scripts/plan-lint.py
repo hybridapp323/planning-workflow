@@ -50,6 +50,7 @@ SEVERIDADE = {
     "tracado-sem-arquivo": AVISO,
     "registro-invalido": ERRO,
     "revisao-no-grafo": ERRO,
+    "prototipo-no-plano": ERRO,
     "modelo-nomeado": ERRO,
     "checkout-sujo-em-ownership": ERRO,
     "checkout-atrasado": ERRO,
@@ -102,6 +103,24 @@ SECAO_COMPARTILHADA_RE = re.compile(
 )
 SOMENTE_LEITURA_RE = re.compile(
     r"\b(?:somente\s+leitura|apenas\s+leitura|s[oó]\s+leitura|read[- ]?only|para\s+leitura|leitura\s+apenas)\b",
+    re.IGNORECASE,
+)
+META_PROTOTIPO_PLANO_RE = re.compile(
+    r"\b(?:nenhum\s+prot[oó]tipo|proibid[oa]s?|n[aã]o\s+(?:cria|aprova|entra|vai|pode|deve|editar)|"
+    r"nunca\s+(?:cria|aprova|entra)|sem\s+criar\s+prot[oó]tipo)\b",
+    re.IGNORECASE,
+)
+PROTOTIPO_PATH_RE = re.compile(r"(?:^|/)prot[oó]tipos?(?:/|$|[._-])", re.IGNORECASE)
+PROTOTIPO_CONSUMO_TITULO_RE = re.compile(
+    r"\b(?:compar\w*|captur\w*|seguir|segue|fiel\s+ao|basead[oa]\s+no|contra\s+o|aprovad[oa])\b",
+    re.IGNORECASE,
+)
+PROTOTIPO_ACAO_RE = re.compile(
+    r"(?:"
+    r"\b(?:criar|cria|cria[cç][aã]o|construir|constr[oó]i|desenhar|desenha|montar|monta|gerar|gera|elaborar|submeter|aprovar|aprova)\s+(?:o\s+|um\s+|novo\s+)?prot[oó]tipo\b"
+    r"|\b(?:aprova[cç][aã]o|aval)\s+(?:d[eo]\s+|n[eo]\s+|d[eo]\s+(?:usu[aá]rio|dono)\s+(?:em|n[eo]|d[eo])\s+)?prot[oó]tipo\b"
+    r"|\[\s*(?:aprova[cç][aã]o|aval)[^\]\n]{0,40}prot[oó]tipo"
+    r")",
     re.IGNORECASE,
 )
 COMANDO_LANGS = {"", "bash", "sh", "zsh", "shell", "console"}
@@ -1574,6 +1593,101 @@ def check_s0_e_modelos(plano, rel):
                         f"{t['id']} nomeia modelo concreto «{hit.group(0)}» no campo Modelo em vez de <MODELO_…>")
 
 
+def check_prototipo_no_plano(plano, own_info, rel):
+    """Proíbe criar ou aprovar protótipo durante o plano/execução (pertence à spec-interview)."""
+    # 1. Arquivo NOVO de protótipo na matriz de ownership (§3).
+    reportados_arq = set()
+    for cam in sorted(own_info["planejados"]):
+        if PROTOTIPO_PATH_RE.search(cam) and cam not in reportados_arq:
+            reportados_arq.add(cam)
+            ln = own_info["linhas_por_arquivo"].get(cam, 0)
+            rel.add(
+                "prototipo-no-plano",
+                ln,
+                f"arquivo NOVO de protótipo no plano (`{cam}`): protótipo deve ser criado e aprovado na spec-interview, nunca na execução",
+            )
+
+    # 2. Títulos e corpos sob §5 (tarefas e passos manuais como PV).
+    linhas_reportadas = set()
+    total = len(plano.linhas)
+    for k, (n, nivel, titulo, h2) in enumerate(plano.titulos):
+        if nivel not in (3, 4) or not zona_tarefas(h2):
+            continue
+        if not META_PROTOTIPO_PLANO_RE.search(titulo):
+            sem_crase_t = CRASE_RE.sub("", titulo)
+            if PROTOTIPO_ACAO_RE.search(sem_crase_t) or (
+                re.search(r"\bprot[oó]tipo\b", sem_crase_t, re.IGNORECASE)
+                and not PROTOTIPO_CONSUMO_TITULO_RE.search(sem_crase_t)
+            ):
+                linhas_reportadas.add(n)
+                rel.add(
+                    "prototipo-no-plano",
+                    n,
+                    f"tarefa/passo de protótipo em §5 («{titulo[:80]}»): protótipo deve ser aprovado na spec-interview, nunca na execução",
+                )
+        fim = total
+        for n2, nivel2, _, _ in plano.titulos[k + 1:]:
+            if nivel2 <= nivel:
+                fim = n2 - 1
+                break
+        for x in range(n + 1, fim + 1):
+            if x in plano.cercado or x in linhas_reportadas:
+                continue
+            ln = plano.linhas[x - 1]
+            if NAO_FACA_RE.match(ln) or META_PROTOTIPO_PLANO_RE.search(ln):
+                continue
+            sem_crase = CRASE_RE.sub("", ln)
+            if PROTOTIPO_ACAO_RE.search(sem_crase):
+                linhas_reportadas.add(x)
+                rel.add(
+                    "prototipo-no-plano",
+                    x,
+                    "tarefa/passo de §5 cria ou aprova protótipo na execução: protótipo deve ser aprovado na spec-interview",
+                )
+
+    for tab in plano.tabelas_do_tipo("tarefas_compacta"):
+        for n, cels in tab["linhas"]:
+            linha_txt = " | ".join(cels)
+            if META_PROTOTIPO_PLANO_RE.search(linha_txt) or n in linhas_reportadas:
+                continue
+            sem_crase = CRASE_RE.sub("", linha_txt)
+            if PROTOTIPO_ACAO_RE.search(sem_crase):
+                linhas_reportadas.add(n)
+                rel.add(
+                    "prototipo-no-plano",
+                    n,
+                    "tabela de tarefas §5 inclui criação ou aprovação de protótipo na execução: protótipo pertence à spec-interview",
+                )
+
+    # 3. Grafo (§2 / §2.1 / §2.2, inclusive blocos ASCII): portão de aprovação de protótipo.
+    for b in plano.blocos:
+        if not zona_grafo(b["h2"]):
+            continue
+        for n, ln in b["linhas"]:
+            if n in linhas_reportadas or META_PROTOTIPO_PLANO_RE.search(ln):
+                continue
+            if PROTOTIPO_ACAO_RE.search(ln):
+                linhas_reportadas.add(n)
+                rel.add(
+                    "prototipo-no-plano",
+                    n,
+                    "grafo §2 contém criação ou portão de aprovação de protótipo na execução: protótipo pertence à spec-interview",
+                )
+    for n, ln in plano.prosa():
+        if n in linhas_reportadas or not zona_grafo(plano.h2_linha.get(n, "")):
+            continue
+        if META_PROTOTIPO_PLANO_RE.search(ln):
+            continue
+        sem_crase = CRASE_RE.sub("", ln)
+        if PROTOTIPO_ACAO_RE.search(sem_crase):
+            linhas_reportadas.add(n)
+            rel.add(
+                "prototipo-no-plano",
+                n,
+                "grafo §2 contém criação ou portão de aprovação de protótipo na execução: protótipo pertence à spec-interview",
+            )
+
+
 def _num_ou_nd(val):
     if val == "nd":
         return True
@@ -2093,6 +2207,7 @@ def lint(caminho, spec_arg, raiz, termos, *, check_dirty_flag=False, no_project_
     check_lido_e_linhas(plano, repo, rel, vistos=vistos_linhas, ignore_paths=ignore_paths)
     arquivos_tarefas = check_tarefas_e_donos(plano, repo, own_info, rel)
     check_s0_e_modelos(plano, rel)
+    check_prototipo_no_plano(plano, own_info, rel)
     check_registro_ciclo(plano, rel)
     check_comandos(plano, repo, own_info["planejados"], rel, ignore_paths=ignore_paths)
     check_placeholders(plano, rel)

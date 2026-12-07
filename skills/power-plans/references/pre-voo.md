@@ -43,7 +43,7 @@ frontmatter de `.claude/plan-profile.md` (se existir) e executa automaticamente 
 do projeto. Confere, entre outras coisas: **checkout atrás da branch remota (`checkout-atrasado`, acusando inclusive `.claude/plan-profile.md` ausente localmente)**; requisito da spec que nenhuma tarefa cita; caminho de
 arquivo que não existe; `arquivo:linha` além do fim do arquivo; `[SUPOSTO:]` sustentando uma tarefa
 sem "PARE"; tarefa sem `Pronto quando` ou sem `Cobre`; célula vazia em tabela obrigatória; arquivo
-com dois donos; esquema YAML e enums canônicos do `## Registro do ciclo`; script citado nos passos
+com dois donos; tarefa, arquivo `NOVO` ou portão do grafo criando ou aprovando protótipo na execução (`prototipo-no-plano`); esquema YAML e enums canônicos do `## Registro do ciclo`; script citado nos passos
 do coordenador que não existe. Com `--retired termo1,termo2` conta o que uma correção aposentou e
 devia ter sumido do plano; com `--check-dirty` cruza `git status` do checkout contra a matriz de
 ownership; `--allow-behind` dispensa a trava de base atrasada só em auditoria histórica deliberada.
@@ -117,11 +117,13 @@ credencial colada>.
    passo em que a regra da tarefa não é alcançada (o gatilho sai num estado e a regra trata em
    outro), o termo que classifica a entrada e não tem definição na spec, e o cenário sem as
    entradas literais.
-9. INTERFACE COM PROTÓTIPO APROVADO (quando o plano entrega tela). Confira se existe passo antes da
-   onda 1 para capturar todos os estados do protótipo (fechado, expandido, folhas, erro,
-   carregamento), se cada tarefa de tela explicita as transições/animações e a interação de
-   primeiro toque no `Pronto quando`, e se o passo "comparação de tela" exige comparação lado a
-   lado + vídeo quadro a quadro das animações antes de integrar ou publicar.
+9. INTERFACE COM PROTÓTIPO APROVADO (quando o plano entrega tela). Confira primeiro que **nenhuma
+   tarefa, arquivo `NOVO` ou portão do grafo cria ou aguarda aprovação de protótipo durante a
+   execução** (protótipo pendente é bloqueante: volta para `spec-interview`). Depois confira se
+   existe passo antes da onda 1 para capturar todos os estados do protótipo já aprovado (fechado,
+   expandido, folhas, erro, carregamento), se cada tarefa de tela explicita as transições/animações
+   e a interação de primeiro toque no `Pronto quando`, e se o passo "comparação de tela" exige
+   comparação lado a lado + vídeo quadro a quadro das animações antes de integrar ou publicar.
 
 Antes da tabela de achados, entregue a cobertura obrigatória das classes críticas (uma linha por
 item, mesmo quando não há achado — item sem linha conta como não conferido):
@@ -136,8 +138,8 @@ item, mesmo quando não há achado — item sem linha conta como não conferido)
 - por requisito da spec no seu alcance: frase do requisito, frase do contrato/tarefa e condições que
   só a segunda tem ("nenhuma" vale);
 - por cenário de aceitação de vários passos: estado em cada passo e se a regra é alcançada;
-- se há interface com protótipo aprovado: capturas pré-onda 1, transições/primeiro toque e vídeo
-  quadro a quadro.
+- se há interface com protótipo aprovado: zero tarefa/portão criando ou aprovando protótipo na
+  execução, capturas pré-onda 1, transições/primeiro toque e vídeo quadro a quadro.
 
 Depois responda em tabela, do mais grave ao menos grave, só o confirmado com evidência. **Reporte
 TODOS os achados confirmados de severidade alta/bloqueante, SEM TRUNCAR** (jamais corte um

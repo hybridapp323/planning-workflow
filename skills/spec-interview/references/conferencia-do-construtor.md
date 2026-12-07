@@ -37,7 +37,10 @@ projeto responde não é pergunta. Confira também se os quatro pontos da Matriz
 sistema vivo (colisão com regras/exceções/dados legados ativos, convivência entre versões no
 rollout, compatibilidade de versão/SDK entre homologação e produção quando houver mudança de
 parâmetro de banco/gateway/infra, e rotas/pontos de montagem reais de telas citadas) estão
-respondidos ou explicitamente marcados como "não se aplica porque X".
+respondidos ou explicitamente marcados como "não se aplica porque X". Se houver interface afetada,
+confira também que §8.3 já traz referência aprovada/exercitada, decisões visuais fechadas (sem
+protótipo pendente) ou dispensa — nunca criação ou aprovação de protótipo adiada para o plano ou
+a execução (se adiar, liste como PRODUTO).
 
 Liste só as perguntas que você ainda precisaria ver respondidas para planejar bem: os pontos em
 que teria de chutar, e em que o chute errado mudaria o que é construído. Para cada uma:

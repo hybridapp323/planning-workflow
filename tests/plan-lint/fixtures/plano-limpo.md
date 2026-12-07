@@ -68,9 +68,9 @@ Ondas: W1 e W2 não rodam juntas, porque mexem no mesmo módulo.
 
 **Mandato:** revisar, não corrigir.
 
-### PV — Aprovação visual · passo manual
+### PV — Conferência em homologação · passo manual
 
-A pessoa responsável aprova o protótipo.
+A pessoa responsável confere o comportamento em homologação.
 
 ## 5.1 Rastreabilidade
 

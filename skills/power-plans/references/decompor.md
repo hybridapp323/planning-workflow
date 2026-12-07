@@ -259,7 +259,13 @@ banco vazio ou registro recém-criado.
 
 ### Interface com protótipo interativo: captura completa, transições e primeiro toque
 
-Quando a spec referencia um protótipo interativo aprovado, **resumo em prosa não transfere a
+**Nenhum protótipo nasce nem espera aprovação dentro do plano ou da execução.** Quando uma tela
+nova ou mudança visual exige protótipo, ele é criado, exercitado e aprovado pelo usuário ainda na
+`spec-interview` (antes de abrir `power-plans`): qualquer ajuste pedido no protótipo altera a spec
+e invalida contratos já congelados. Se a spec chegar sem protótipo aprovado para uma tela que
+exige um, pare e volte à `spec-interview` (`plan-lint.py` reprova `prototipo-no-plano`).
+
+Quando a spec referencia um protótipo interativo já aprovado, **resumo em prosa não transfere a
 interface para o executor**: quem implementa a partir de texto improvisa hierarquia, tamanho de
 botão, cortes secos entre passos e deixa de fora micro-interações e coreografias de envio ou
 confirmação. O plano trava esse desvio em três pontos obrigatórios:

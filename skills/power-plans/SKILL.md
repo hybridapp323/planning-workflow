@@ -53,7 +53,7 @@ Decida antes de escrever e diga ao usuário qual escolheu e por quê (`reference
 - **Proteção forte — nunca rebaixe risco alto para economizar:** mudança estrutural, segurança, dinheiro, isolamento ou dado irreversível **sempre fica em escala completa**; `parcial` é só para multi-tarefa reversível sem esses riscos. Deploy reversível de código com portão próprio não sobe a escala sozinho.
 - **Na dúvida entre duas escalas reversíveis, a menor** — e suba assim que aparecer risco alto, segundo dono ou contrato novo. Teto: mínimo ~40 linhas; parcial ~200; plano + evidência maior que o diff indica excesso.
 - **Um plano único por tema/subsistema, ondas por trilha.** Não divida um mesmo tema em vários planos em "a fazer": mantenha um único plano em ondas paralelas e escale a verificação por trilha (`references/escala.md`).
-- **Recortar nunca é adiar.** Spec fechada sai planejada inteira neste ciclo (todo `FR` tem tarefa antes de executar). Protótipo, investigação e viabilidade não são plano.
+- **Recortar nunca é adiar.** Spec fechada sai planejada inteira neste ciclo (todo `FR` tem tarefa antes de executar). Protótipo, investigação e viabilidade não são plano — nenhum protótipo nem aprovação de protótipo entra como tarefa de execução (pertence à `spec-interview`).
 
 O **plano mínimo** (`arquivo:linha`/consulta): (1) causa provada; (2) arquivos; (3) quem mais lê/emite; (4) teste que falha com o fix neutralizado; (5) camada de prova mais barata que exercita o consumidor real; (6) publicação e rollback. Precisou de dois donos ou contrato novo no item 3 → suba.
 
@@ -77,7 +77,7 @@ O **plano mínimo** (`arquivo:linha`/consulta): (1) causa provada; (2) arquivos;
 - **Matriz de chave desligada (`references/decompor.md`):** havendo feature flag, liste cada superfície (cliente, admin, workers, crons, webhooks, textos/UI) garantindo comportamento **fail-closed** e decisão apenas por resposta positiva.
 - **`Pronto quando` é cópia literal do cenário da spec** (inclusive em tabelas compactas: colunas `FR` e `Pronto quando` obrigatórias), com a camada de prova mais barata que preserva o mecanismo sob risco (peças reais vs simuladas).
 - **Costura real e realidade de dados (`references/decompor.md`):** exija **1 teste integrado real de costura (sem mocks espelhados)** entre cada fronteira produtor ↔ consumidor semeado com **estado não-virgem** (ex.: versão/epoch > 1, dados legados); arreios locais de dados devem montar **todos os gatilhos ativos** das entidades tocadas sob o **papel real do cliente** (nunca só superusuário); invariantes de cardinalidade ("último X", "único Y") exigem **entidade efêmera isolada**, nunca fixture compartilhada pré-seedada.
-- **Tela (`references/decompor.md`):** com referência/protótipo aprovado (§8.3), passo pré-onda 1 captura todos os estados/transições; `Pronto quando` cobra comparação lado a lado + vídeo quadro a quadro de transições e primeiro toque antes de integrar/publicar. Sem referência nem dispensa → volte à spec.
+- **Tela (`references/decompor.md`):** protótipo nasce e é aprovado na `spec-interview`, nunca como tarefa do plano ou da execução (`plan-lint.py` reprova `prototipo-no-plano`); com protótipo aprovado (§8.3), passo pré-onda 1 apenas captura todos os estados/transições dele, e `Pronto quando` cobra comparação lado a lado + vídeo quadro a quadro de transições e primeiro toque antes de integrar/publicar. Falta protótipo aprovado ou dispensa → pare e volte à `spec-interview`.
 
 ## 4. Grafo
 
