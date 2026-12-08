@@ -97,9 +97,12 @@ sozinho: releia a referência da fase em que você está antes de continuar.
 - **Na integração (antes do gate):** execute obrigatoriamente o **teste integrado real de costura**
   (produtor ↔ consumidor sem mock espelhado, semeado com estado não-virgem).
 - **Tela (referência aprovada):** uma linha por estado (carregando, vazio, erro, resultado; desktop
-  e celular; animações/primeiro toque em vídeo quadro a quadro), conferindo composição e não só bug.
-  Divergência vira correção ou adaptação aceita pelo usuário por escrito. Grave em `comparacao-T<n>.md`
-  na pasta do plano: falta de arquivo bloqueia integração/publicação do front.
+  e celular; animações, transições e primeiro toque em vídeo quadro a quadro), conferindo composição
+  e fidelidade de movimento, não só bug. Com protótipo animado ou multi-cena, o brief leva decupagem
+  literal 1:1 (sem simplificar efeitos centrais) e o aceite grava vídeo contínuo em build de produção
+  atravessando todas as cenas e transições, comparado quadro a quadro contra a referência. Divergência
+  vira correção ou adaptação aceita pelo usuário por escrito. Grave em `comparacao-T<n>.md` na pasta
+  do plano: falta de arquivo bloqueia integração/publicação do front.
 - Rode você mesmo os passos do coordenador de cada onda, e verifique antes de abrir a próxima.
 - Com ondas em worktrees: você é o principal; só você integra, publica, roda ponta a ponta, migra
   e escreve em dado. O coordenador de onda entrega o branch local já em rebase, sem PR.

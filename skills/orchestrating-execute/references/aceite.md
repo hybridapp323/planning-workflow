@@ -128,8 +128,13 @@ opcional, não depende de o plano repetir a exigência e não se troca por "revi
    vazio, erro, folhas secundárias, resultado; computador e celular). Interação, animação e
    **comportamento de primeiro toque** também entram: clique, arraste inicial de controles nativos,
    seleção, progresso, transição entre etapas e coreografia de envio/confirmação. Para tudo que se
-   mexe, grave vídeo (20 a 30 fps) e extraia quadros da janela do gesto/transição — nunca aprove
-   animação ou gesto só por print estático.
+   mexe, grave **vídeo contínuo em build de produção/release** (20 a 60 fps) atravessando todas as
+   cenas e **todas as transições em sequência** — nunca aprove animação, gesto ou troca de cena só
+   por print estático nem testando apenas cenas isoladas (testes isolados escondem flash de 1–2
+   quadros na troca e erros de liberação de recursos ao desmontar uma cena). Extraia tiras de quadros
+   de cada cena **e** tiras em alta taxa nas janelas de transição, e compare quadro a quadro lado a
+   lado contra os quadros/vídeos do protótipo (tempos, curvas, tipografia, efeitos visuais, ausência
+   de flash ou sobreposição).
 2. **Confira composição, não só defeito:** layout e onde a tela vive (dentro do app ou fora),
    navegação e destaque do item atual, proporção e hierarquia dos botões/ações, imagens e exemplos
    que a prancha mostra, ordem e textos. Revisar captura procurando bug (plural, transbordo) não é
@@ -148,8 +153,10 @@ opcional, não depende de o plano repetir a exigência e não se troca por "revi
    Regra em prosa já existia no plano quando o caso abaixo aconteceu; o que faltava era a trava.
 
 O brief do worker de front leva o pacote completo de capturas de todos os estados do protótipo (não
-só um resumo textual) e esta exigência no `Pronto quando`; quem roda e julga a comparação final é
-você, no aceite.
+só um resumo textual) — e, quando houver animações, desenhos ou mídia sincronizada, uma **decupagem
+literal 1:1** extraída do código do protótipo (tempos, curvas, camadas, transições e batidas, com
+proibição explícita de simplificar efeitos centrais) — mais esta exigência no `Pronto quando`; quem
+roda e julga a comparação final é você, no aceite.
 
 Medido em 09/11/2026: o plano mandava comparar com o protótipo, o aceite só revisou capturas
 procurando defeito, e a área foi para produção fora do layout do app, com abas sem destaque,
@@ -163,3 +170,12 @@ de primeiro toque deixou passar cortes secos entre etapas, ausência da coreogra
 confirmação, botões desproporcionais e um controle nativo que só exibia o feedback visual no
 segundo toque (porque um wrapper de tela roubava o primeiro gesto). A segunda rodada com captura
 integral do protótipo e vídeo a 20–30 fps de cada gesto/transição fechou a paridade de primeira.
+
+Medido em 08/12/2026: numa experiência multi-cena com protótipo animado aprovado, aceitar a entrega
+inicial sem decupagem literal 1:1 e sem comparação quadro a quadro em vídeo contínuo de produção
+deixou passar simplificações visuais (efeitos de texto, contadores girando e gráficos reduzidos a
+atalhos travados), dessincronia de efeitos sonoros/táteis, flash de 1–2 quadros da cena anterior na
+troca de tela e travamento fatal ao liberar recursos durante o desmonte de uma cena. Na reconstrução
+com decupagem literal 1:1 + gravação contínua a 60 fps em build de produção comparada quadro a
+quadro contra as tiras do protótipo (por cena e nas transições), o travamento de desmonte e o flash
+foram detectados e eliminados antes da publicação.
