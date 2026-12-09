@@ -98,7 +98,11 @@ credencial colada>.
    ou mais frouxo que o requisito, caso que o contrato não cobre. Para toda operação que grava,
    verifique as 4 respostas obrigatórias (autorização por dono/recurso, chave de repetição,
    resposta perdida após confirmação, concorrência simultânea) e se existem outros escritores
-   (funções auxiliares, gatilhos, jobs) gravando na mesma entidade. Para efeito externo (API de
+   (funções auxiliares, gatilhos, jobs) gravando na mesma entidade. Para toda função ou leitor
+   substituído (`CREATE OR REPLACE`, novo leitor enxuto), confira se o contrato lista literalmente
+   todas as guardas preservadas da versão anterior (papel, acesso/paywall, isolamento, locks e
+   códigos de erro); para toda chave de cache reaproveitada, confira o tempo real de persistência
+   em disco e o critério de frescor na sessão atual. Para efeito externo (API de
    terceiro, cobrança, agenda, envio), verifique se reserva/lock e versão esperada (CAS contra
    mudança entre leitura e ação) acontecem **antes** da chamada externa e se há reconciliação em
    timeout — não só na gravação final. Para qualquer chamada paga/cota nova, verifique se entra no
@@ -115,7 +119,10 @@ credencial colada>.
    texto ou chave em coluna de auditoria/telemetria, confira no escritor real (ou com uma leitura de
    amostra) **em qual coluna** o evento é gravado (ex.: coluna de resultados vs coluna de chamadas)
    e **em qual formato serializado** (ex.: string JSON vs objeto), provando contagem não-zero no
-   formato real antes de congelar. Confira se cada fronteira produtor ↔ consumidor tem teste
+   formato real antes de congelar. Para toda nova expressão de guarda de fila ou rotina agendada,
+   valide o predicado literal contra registros históricos e estados reais do banco (não só contra um
+   fixture limpo): omitir filtro de status ou tipo faz a guarda casar linhas antigas e ficar sempre
+   verdadeira. Confira se cada fronteira produtor ↔ consumidor tem teste
    integrado real de costura sem mock espelhado e com estado não-virgem, se algum comando de prova
    pode passar verde pulando casos obrigatórios (sem credencial/rede/assertiva estrita) e se todas
    as variantes reais de produção (ex.: tipos de evento/canal) estão cobertas nas sondas.
@@ -134,14 +141,16 @@ credencial colada>.
 
 Antes da tabela de achados, entregue a cobertura obrigatória das classes críticas (uma linha por
 item, mesmo quando não há achado — item sem linha conta como não conferido):
-- contratos de escrita, concorrência, idempotência, múltiplos escritores, pré-lock/versão (CAS) em
-  efeitos externos e inclusão de chamadas pagas novas no teto de orçamento;
+- contratos de escrita, concorrência, idempotência, múltiplos escritores, guardas preservadas em
+  funções substituídas, frescor/persistência de chaves de cache reaproveitadas, pré-lock/versão
+  (CAS) em efeitos externos e inclusão de chamadas pagas novas no teto de orçamento;
 - conteúdo literal de rotinas, tópicos, templates e índices/restrições reutilizados ou alterados;
 - matriz "o que roda com a chave desligada" por superfície (ou "não há chave");
 - ordem de deploy/migração, janela banco novo × código antigo com chaves já ligadas, fecho
   transitivo de módulos compartilhados, assinaturas/hashes vigiados e compatibilidade no rollout;
-- validade de provas (sem skip silencioso), sondas (todas as variantes), rollbacks e conferência
-  100% de nomes de schema em verificadores/crons;
+- validade de provas (sem skip silencioso), sondas (todas as variantes), rollbacks, predicados
+  literais de guardas de fila contra registros históricos e conferência 100% de nomes de schema em
+  verificadores/crons;
 - por requisito da spec no seu alcance: frase do requisito, frase do contrato/tarefa e condições que
   só a segunda tem ("nenhuma" vale);
 - por cenário de aceitação de vários passos: estado em cada passo e se a regra é alcançada;
