@@ -109,11 +109,14 @@ sozinho: releia a referência da fase em que você está antes de continuar.
 
 ## 5. Gate, correção e advisor
 
-- **Aceite** é contínuo e sem orçamento. **Gate** é cartada única: revisor read-only em outro modelo
+- **Aceite** é contínuo e sem orçamento. **Gate** é cartada única: revisor em outro modelo
   forte (`Gate / Advisor`, nunca modelo leve em mega-diff), sobre o candidato integrado, antes do
-  passo irreversível. Em entregas grandes (> ~50 arquivos ou múltiplas superfícies), rode **1 único
-  gate fatiado em leitores paralelos por superfície** (Banco/Schema · Servidor/Workers · Interface ·
-  Provas/Scripts), cada um com **livro de cobertura** (`arquivo | modo | status`) conferido pelo
+  passo irreversível, **sempre despachado em terminal visível do Orca** (nunca em processo de shell
+  oculto como `claude -p`, nem inventando flags de modo estritamente somente leitura no CLI — basta
+  instruir modo somente leitura no brief e conferir a árvore antes/depois). Em entregas grandes
+  (> ~50 arquivos ou múltiplas superfícies), rode **1 único gate fatiado em leitores paralelos por
+  superfície** (Banco/Schema · Servidor/Workers · Interface · Provas/Scripts), cada um no seu
+  terminal visível do Orca com **livro de cobertura** (`arquivo | modo | status`) conferido pelo
   coordenador contra **100% de `git diff --name-only`** (`references/gate.md`).
 - **PASSA:** rode o passo. **BLOQUEIA:** triagem primeiro (bloqueio real, residual com dono ou
   refutado com prova). Bloqueios viram correção com teste de neutralização; suíte e ponta a ponta

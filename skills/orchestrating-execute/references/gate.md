@@ -20,10 +20,17 @@ Registre candidato, cenário, resultado e limite: teste lógico aprovado e valid
 pendente são estados diferentes. Sem a prova exigida para aquela etapa, a entrega é
 parcial, não aceita; prova atribuída a uma etapa posterior permanece pendente nela.
 
-**Gate** é uma cartada: um revisor read-only, em outro modelo, **uma vez**, sobre o candidato
+**Gate** é uma cartada: um revisor em outro modelo, **uma vez**, sobre o candidato
 integrado, imediatamente antes do passo irreversível que ele guarda (migration em produção,
 deploy, publicação). Devolve PASSA ou BLOQUEIA, com a lista de achados provados. Decidido pelo
 usuário em 12/09/2026 e reafirmado em 22/09/2026.
+
+**Sempre em terminal visível do Orca (regra do usuário, 09/12/2026):** todo gate (único ou fatiado
+em leitores paralelos) roda via orquestração do Orca em terminais visíveis — **nunca** em processos
+de shell ocultos (`claude -p`, `codex exec` etc.) fora do Orca. Não invente modo/flags extras de
+"estritamente leitura" no CLI (como `--permission-mode plan` ou `--disallowedTools`) como pretexto
+para fugir do Orca: instruir no brief que o revisor atua apenas em leitura é suficiente (e o
+coordenador mantém a conferência da árvore antes/depois).
 
     ondas -> aceite por tarefa -> gate (uma vez) -> PASSA:    passo do coordenador
                                                  -> BLOQUEIA: triagem -> correções com teste -> aceite -> suíte + E2E -> verdes: passo do coordenador
