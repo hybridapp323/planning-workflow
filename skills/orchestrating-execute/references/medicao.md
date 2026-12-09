@@ -33,6 +33,14 @@ próprio coordenador), colheu 11 falhas em vez de 4. As extras eram todas de um 
 mesmo ciclo, o gate de publicação rodava só um diretório, e as 4 falhas pré-existentes viviam
 fora dele: o coordenador pediu ao usuário uma autorização que, medido, não era necessária.
 
+**Variáveis de credencial herdadas no shell do gate causam o mesmo falso vermelho.** Exportar uma
+chave de serviço de banco (além do token exigido pelo script de publicação) faz testes de banco ao
+vivo — que normalmente pulam sem credencial — dispararem chamadas de rede dentro de um portão que
+roda sem permissão de rede. Medido em 08/12/2026: uma variável de credencial de serviço herdada no
+shell do coordenador derrubou o empacotamento por 1 erro de permissão de rede numa suíte de ~25,9
+mil testes; limpar o ambiente para exportar somente as variáveis exigidas pelo script devolveu 100%
+verde.
+
 ## Medir nas dependências do checkout compartilhado é medir outra coisa
 
 **A regra:** a medição que decide (a do aceite da onda e a do fecho) roda onde a publicação

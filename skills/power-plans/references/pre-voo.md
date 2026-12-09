@@ -80,7 +80,10 @@ credencial colada>.
    (template, configuração, seed). Liste os que não estão na matriz de ownership nem no traçado.
    Chave ou opção que desliga uma exigência conta como remoção: procure todo ponto que exige e
    todo texto que manda exigir (instrução de modelo, template, mensagem), em todos os caminhos,
-   partindo do comportamento e não do nome da chave.
+   partindo do comportamento e não do nome da chave. Quando o plano afirmar que um auxiliar interno
+   já respeita uma chave/exceção por tenant e "dispensa repasse no contexto compartilhado", faça
+   `grep` de **todos os chamadores de produção** desse auxiliar (não só dos testes unitários que
+   injetam a chave à mão): qualquer chamador de produção que omita o parâmetro quebra a exceção.
 4. ORDEM, FECHO TRANSITIVO E COMPATIBILIDADE. Compare os passos do coordenador com o script ou
    roteiro real de publicação e de migração do projeto: o que o plano publica cobre o fecho
    transitivo completo de tudo que importa módulos compartilhados alterados? Algum passo liga um
@@ -108,10 +111,14 @@ credencial colada>.
 7. PROVAS, SONDAS, ROLLBACKS E NOMES REAIS EM VERIFICADORES/CRONS. Confira validade de provas,
    sondas e rollbacks, e valide 100% dos nomes reais de tabelas, colunas e funções citados em
    scripts verificadores, consultas e crons planejados contra o snapshot real do schema (não só no
-   código de produção). Confira se cada fronteira produtor ↔ consumidor tem teste integrado real de
-   costura sem mock espelhado e com estado não-virgem, se algum comando de prova pode passar verde
-   pulando casos obrigatórios (sem credencial/rede/assertiva estrita) e se todas as variantes reais
-   de produção (ex.: tipos de evento/canal) estão cobertas nas sondas.
+   código de produção). Para toda consulta de acompanhamento ou script de replay que filtra por
+   texto ou chave em coluna de auditoria/telemetria, confira no escritor real (ou com uma leitura de
+   amostra) **em qual coluna** o evento é gravado (ex.: coluna de resultados vs coluna de chamadas)
+   e **em qual formato serializado** (ex.: string JSON vs objeto), provando contagem não-zero no
+   formato real antes de congelar. Confira se cada fronteira produtor ↔ consumidor tem teste
+   integrado real de costura sem mock espelhado e com estado não-virgem, se algum comando de prova
+   pode passar verde pulando casos obrigatórios (sem credencial/rede/assertiva estrita) e se todas
+   as variantes reais de produção (ex.: tipos de evento/canal) estão cobertas nas sondas.
 8. CENÁRIOS DE VÁRIOS PASSOS. Para cada cenário de aceitação com mais de uma interação: percorra
    o código de hoje passo a passo e escreva em que estado o sistema está em cada passo. Aponte o
    passo em que a regra da tarefa não é alcançada (o gatilho sai num estado e a regra trata em

@@ -135,6 +135,16 @@ gravado**, de um teste feito dias antes. Três verificações de segundos derrub
 afirmação: ler o auxiliar, ler o teste vizinho, e dar um `select` na linha. Nenhuma foi feita
 porque a afirmação parecia confirmada. Quem achou foi a revisão externa.
 
+Medido em 08/12/2026, num ciclo de leitor semântico com acompanhamento em produção: o plano
+especificou uma consulta de monitoramento buscando um marcador de rejeição na coluna de chamadas
+(`0` ocorrências reais) enquanto o gravador persistia o texto na coluna irmã de resultados (`341`
+ocorrências), e um script de replay assumiu objetos JSON onde a tabela gravava strings JSON
+(zerando todas as comparações legadas). No mesmo plano, uma afirmação de carga garantiu que um
+auxiliar já respeitava a exceção de um tenant sem exigir repasse no contexto compartilhado — mas
+`0` dos `4` chamadores de produção repassavam a chave, enquanto os testes unitários passavam
+injetando-a à mão. Uma leitura de amostra do formato real da coluna e um `grep` de todos os
+chamadores de produção teriam derrubado as duas suposições antes de congelar o plano.
+
 > **A linha só fecha com a CONTAGEM do falsificador, sobre o universo inteiro da afirmação.**
 > Escreva a consulta ou o `grep` que conta o caso que derruba a afirmação, e o número que ela
 > devolveu, mesmo que seja zero. Contagem que confirma a afirmação mede outra coisa e não fecha

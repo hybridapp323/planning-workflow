@@ -74,6 +74,12 @@ Para cada `worker_done`, nesta ordem, e nenhum passo pula o anterior:
    - **Na integração (antes do gate): rode o teste integrado real de costura** (produtor ↔
      consumidor reais sem mock espelhado, semeado com estado não-virgem como versão/epoch de
      configuração > 1 ou dados legados reais) para cada fronteira alterada pelo ciclo.
+   - **Substituir uma camada existente de validação exige rodar os testes legados de regressão daquele
+     módulo já no aceite.** Quando uma tarefa substitui ou envolve uma pilha antiga de guardas de
+     segurança ou anti-fabricação, aceitar só pelos testes novos do módulo aprova regressões
+     silenciosas em vetos antigos. Medido em 08/12/2026: trocar o validador de um handler passou
+     244/244 testes novos enquanto quebrava 67 testes em 15 suítes legadas de segurança; compor
+     com os vetos existentes em vez de substituí-los levou 814/814 a verde.
    Tarefa que mexe em detector de texto: seus casos saem de frases reais do histórico e da lista de
    variações do plano (negação, erro de digitação, outra flexão, acento colado no termo), não da
    frase do relatório. Foi assim que o aceite pegou dois dos defeitos dessa família em 25/09/2026.
