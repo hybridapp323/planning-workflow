@@ -78,7 +78,7 @@ Antes de encerrar, em todo caminho, faça por escrito (na limitada, o passo 4 us
 
 1. **Liste toda decisão que você tomou sozinho** (formato, nome, ordem, default, limite, vazio, local).
 2. **Cada escolha com efeito no que o usuário vê, dado gravado ou custo vira pergunta na próxima rodada.** Só detalhe interno sem efeito externo fica como `"assumida por mim"`.
-3. **Silêncio nunca conta como resposta.**
+3. **Não feche a spec nem avance ao plano com decisão de produto em aberto.** Mesmo que a revisão reabra a questão, pergunte no chat com sua recomendação e aguarde resposta explícita. Silêncio nunca conta como resposta.
 4. **Percorra `references/coverage-scan.md` inteiro**, incluindo a **Matriz de convivência com o sistema vivo** (1. colisão com regras, exceções e dados legados ativos em produção; 2. convivência entre versões no rollout e rollback seguro; 3. compatibilidade de versão/SDK entre homologação e produção ao mudar parâmetro de banco/gateway/infra; 4. rotas e pontos de montagem reais antes de especificar modos de tela). Todo **Parcial** ou **Ausente** vira pergunta da próxima rodada ou linha explícita na spec: *"não se aplica porque X"*.
 
 Sobrou item no passo 1 (mais de 2–3 internos) ou categoria aberta no passo 4 → monte nova rodada.

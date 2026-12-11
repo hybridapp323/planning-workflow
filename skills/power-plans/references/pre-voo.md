@@ -138,6 +138,7 @@ credencial colada>.
    expandido, folhas, erro, carregamento), se cada tarefa de tela explicita as transições/animações
    e a interação de primeiro toque no `Pronto quando`, e se o passo "comparação de tela" exige
    comparação lado a lado + vídeo quadro a quadro das animações antes de integrar ou publicar.
+10. DECISÕES DE PRODUTO. Aponte como bloqueante toda escolha ainda aberta na spec ou no plano, inclusive as reabertas pela revisão ou adiadas para a execução.
 
 Antes da tabela de achados, entregue a cobertura obrigatória das classes críticas (uma linha por
 item, mesmo quando não há achado — item sem linha conta como não conferido):

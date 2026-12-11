@@ -115,7 +115,8 @@ Conferência mecânica e de olhos novos, nesta ordem (`references/pre-voo.md`):
   - **Completa:** recomende **revisão externa** (em plano > ~1.000 linhas ou 12+ tarefas, recomende dividir a revisão externa por trilha em paralelo se necessário) e peça o modelo.
   - **Mínima e parcial:** recomende **commit e push**; revisão externa só se pedida.
 - Usuário já nomeou modelo → rode sem perguntar. O modelo decide o mecanismo (subagente do harness ou orquestração com terminal visível; nunca headless nem troca silenciosa).
-- **Revisão externa roda UMA vez** (nova rodada só com autorização explícita). Ao receber o relatório: confira cada bloqueador, leve decisões de negócio ao usuário antes do commit, reescreva no lugar o aceito, registre contagens por custo, commite e dê push sem novo aval com a estimativa final. Bloqueador de redesenho resolve-se neste ciclo, nunca virando parte adiada. Nenhum worker sobe daqui (`orchestrating-execute` exige pedido explícito).
+- **Nunca feche, commite ou publique o plano com decisão de produto em aberto.** Se surgir ou voltar na revisão, pergunte no chat com sua recomendação e aguarde resposta explícita. Incorpore a decisão na spec e no plano e valide ambos antes de fechar.
+- **Revisão externa roda UMA vez** (nova rodada só com autorização explícita). Confira cada bloqueador, reescreva no lugar o aceito e registre contagens por custo. Com as decisões fechadas, commite e dê push sem novo aval com a estimativa final. Bloqueador de redesenho resolve-se neste ciclo, nunca virando parte adiada. Nenhum worker sobe daqui (`orchestrating-execute` exige pedido explícito).
 
 ## Documentação viva
 
