@@ -36,7 +36,7 @@ sozinho: releia a referência da fase em que você está antes de continuar.
 
 1. **O time é do usuário, a distribuição é sua.** O usuário só lista os modelos; você decide tarefa e esforço sem perguntar, reparos inclusive. Nunca introduza modelo fora da lista: sem cobertura, pergunte.
 2. **O irreversível é seu.** Git, mudança de schema, deploy e publicação são do coordenador. Worker não roda git.
-3. **Toda entrega passa pelo seu aceite, com casos seus.** Teste verde do worker não é aceite, e o aceite não herda o alcance declarado pelo teste.
+3. **Aceite cada operação crítica pelo efeito.** Peça estado inicial, mudança e resultado observado. Varie o caso e confira o destino real.
 4. **Tela se aceita por comparação, não por ausência de defeito.** Com referência visual aprovada, só integre ou publique o front com o arquivo de comparação lado a lado presente para cada tarefa de tela.
 5. **Um gate, uma rodada.** `BLOQUEIA` vira triagem e correção com teste; o gate não roda de novo sem aval explícito do usuário.
 6. **Rumo:** decisão de negócio vai ao usuário (com recomendação). Freio técnico (2ª reprovação da mesma família, limite de candidatas/tentativas) vai ao advisor, no modelo do gate, com registro `ADV-n`.
@@ -76,7 +76,8 @@ sozinho: releia a referência da fase em que você está antes de continuar.
 - **Todo dispatch leva:** os caminhos da spec e do plano; a tarefa, pelo identificador; os
   arquivos dela, listados, e "nenhum fora desta lista"; os contratos que ela consome, colados
   literal; o que o projeto proíbe delegar; quem roda a verificação pesada; "escale em vez de
-  improvisar"; e o `Pronto quando`, copiado do plano.
+  improvisar" e o `Pronto quando` copiado do plano. Peça que a devolução mostre a mudança de
+  estado e a prova do efeito nas operações críticas.
 - Dado que um teste vai ler entra versionado antes do despacho.
 - **A prova de neutralização só toca arquivo que o worker possui.** Se o alvo é de outro dono, a
   prova é sua, numa cópia isolada. Worker que morreu deixa a árvore suja até prova em contrário.
@@ -118,10 +119,10 @@ sozinho: releia a referência da fase em que você está antes de continuar.
   superfície** (Banco/Schema · Servidor/Workers · Interface · Provas/Scripts), cada um no seu
   terminal visível do Orca com **livro de cobertura** (`arquivo | modo | status`) conferido pelo
   coordenador contra **100% de `git diff --name-only`** (`references/gate.md`).
-- **PASSA:** rode o passo. **BLOQUEIA:** triagem primeiro (bloqueio real, residual com dono ou
-  refutado com prova). Bloqueios viram correção com teste de neutralização; suíte e ponta a ponta
-  verdes → rode o passo (gate não roda de novo sem aval explícito; falha pós-correção volta para
-  correção via `systematic-debugging`). Nunca rode passo irreversível enquanto o gate roda.
+- **PASSA** permite o passo previsto. **BLOQUEIA** exige conferir IDs e versão antes do reparo
+  com `scripts/triagem.py` (`references/gate.md`). Antes de avançar, confira a prova por ID,
+  os outros caminhos da mesma regra e o conjunto corrigido. Aproveite a revisão prevista do PR
+  para o que mudou. Falha volta para correção via `systematic-debugging`, sem repetir o gate.
 - **Trava pós-revisão de PR (`references/gate.md`):** qualquer correção nascida de revisão de PR que
   altere lógica de produção ou contrato exige **conferência cruzada de funções/rotinas irmãs** e
   **re-execução do teste integrado real de costura** sobre a árvore integrada antes do merge
@@ -170,8 +171,8 @@ sozinho: releia a referência da fase em que você está antes de continuar.
   registro; dizer o que ficou de fora.
 - **Preencha a parte de execução do `## Registro do ciclo` do plano** (o bloco e as regras estão
   nas referências da skill `power-plans`, arquivo `registro-do-ciclo.md`): emendas de contrato, escalações, veredito e achados do gate,
-  comparação de tela, sonda externa, tokens. Desconhecido é `nd`. Sem ele ninguém consegue medir
-  se o processo melhorou.
+  comparação de tela, sonda externa e tokens medidos. Desconhecido é `nd`. Abrir PR mantém
+  `entregue: nd` até comprovar a entrega prevista.
 - Depois de entregue, quem atender uma rodada de correção pedida pelo usuário soma em
   `depois_de_entregue` no mesmo bloco.
 - Uma linha por skill do ciclo: o que entra em qual arquivo, ou "nada entra, porque X".

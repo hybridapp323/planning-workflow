@@ -59,8 +59,15 @@ Para cada `worker_done`, nesta ordem, e nenhum passo pula o anterior:
    No diff dos testes, confira também os caminhos de arquivo que eles leem: caminho ignorado
    (`git check-ignore` responde) ou fora do repositório é devolução, porque só existe nesta árvore.
 2. **Aceite com casos seus.** Rode o `Pronto quando` com casos que não são os do worker, em cópia
-   limpa, e confira a prova de neutralização (seção *Dois mecanismos de qualidade*). Confira três
-   invariantes obrigatórias de prova no aceite:
+   limpa, e confira a prova de neutralização. Para cada passagem crítica, inclusive dentro de uma
+   tarefa, fixe o resultado esperado pela spec ou pelo consumidor real. Varie uma condição que possa
+   mudar esse resultado, como a ordem dos eventos, uma confirmação vazia ou a troca de identidade.
+   Releia o efeito no destino. Se a simulação substitui justamente a decisão sob teste, ou se o
+   produto se comporta de outro modo ao reconhecer o ambiente de teste, essa prova é parcial.
+   Confira a versão, o caso e o limite na devolução existente. Em 12/2026, dez ocorrências
+   amostradas tinham testes próximos. Nenhum exercitava a situação inteira e conferia o efeito.
+   Três variações mínimas falharam antes da correção e passaram depois.
+   Confira também estes controles:
    - **Teste negativo pareado com chamada positiva na mesma sessão viva, conferindo o código exato
      da camada sob teste.** Um erro 401 ou 400 retornado por camada anterior (sessão revogada,
      gateway ou validação de entrada) **nunca** prova guard ou regra de camada interna (403, 409,

@@ -17,6 +17,7 @@ Saída: 0 sem erro, 1 com erro, 2 uso ou plano ilegível.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import json
 import os
 import posixpath
@@ -49,6 +50,7 @@ SEVERIDADE = {
     "afirmacao-sem-contagem": ERRO,
     "tracado-sem-arquivo": AVISO,
     "registro-invalido": ERRO,
+    "excecao-sem-decisao": ERRO,
     "revisao-no-grafo": ERRO,
     "prototipo-no-plano": ERRO,
     "modelo-nomeado": ERRO,
@@ -1688,13 +1690,38 @@ def check_prototipo_no_plano(plano, own_info, rel):
             )
 
 
+def check_excecoes(plano, spec, rel):
+    """Só marcadores explícitos. Identificar efeitos não declarados cabe ao pré-voo."""
+    for tabela in plano.tabelas:
+        if not re.search(r"desligad[ao]|\boff\b", " ".join(tabela["cab"]), re.I):
+            continue
+        for n, celulas in tabela["linhas"]:
+            texto = " | ".join(celulas)
+            if not re.search(r"\[exce[cç][aã]o\b", texto, re.I):
+                continue
+            refs = re.findall(r"\[exce[cç][aã]o\s+([\w.-]+)\]", texto, re.I)
+            falha = re.search(r"\bfalha\s*=\s*([^|]+)", texto, re.I)
+            if (len(refs) != 1 or refs[0].lower() in ("id", "nd", "pendente")
+                    or not re.search(r"(?<![\w-])" + re.escape(refs[0]) + r"(?![\w-])", spec)
+                    or not falha or falha[1].strip(" .—-").lower() in ("", "nd", "pendente", "a decidir")):
+                rel.add("excecao-sem-decisao", n,
+                        "exceção à chave desligada exige [Exceção ID] com ID da spec e Falha = conduta definida")
+
+
 def _num_ou_nd(val):
     if val == "nd":
         return True
-    return isinstance(val, (int, float)) and not isinstance(val, bool)
+    return type(val) is int and val >= 0
 
 
-def check_registro_ciclo(plano, rel):
+def ler_registro_ciclo(texto):
+    """Para leitores do histórico. Retorna (mapa, problemas) sem exigir registro em planos antigos."""
+    rel = Relatorio()
+    doc = check_registro_ciclo(Plano(texto), rel, exigir=False)
+    return doc, [a["mensagem"] for a in rel.achados]
+
+
+def check_registro_ciclo(plano, rel, *, exigir=True):
     """Valida presença e esquema YAML canônico do bloco `## Registro do ciclo`."""
     reg_titulo = None
     for n, nivel, titulo, _ in plano.titulos:
@@ -1702,7 +1729,7 @@ def check_registro_ciclo(plano, rel):
             reg_titulo = (n, titulo)
             break
     if reg_titulo is None:
-        if plano.escala() != "minima":
+        if exigir and plano.escala() != "minima":
             rel.add("registro-invalido", 0, "seção '## Registro do ciclo' ausente (obrigatória fora da escala mínima)")
         return
 
@@ -1765,7 +1792,7 @@ def check_registro_ciclo(plano, rel):
         for c in campos_num:
             if c in sub and not _num_ou_nd(sub[c]):
                 rel.add("registro-invalido", bloco["n"],
-                        f"'{nome}.{c}' deve ser número ou 'nd', encontrado: {sub[c]!r}")
+                        f"'{nome}.{c}' deve ser contagem inteira não negativa ou 'nd', encontrado: {sub[c]!r}")
         for subk, subfields in (submapas_num or {}).items():
             if subk not in sub:
                 continue
@@ -1776,7 +1803,7 @@ def check_registro_ciclo(plano, rel):
             for sf in subfields:
                 if sf in sm and not _num_ou_nd(sm[sf]):
                     rel.add("registro-invalido", bloco["n"],
-                            f"'{nome}.{subk}.{sf}' deve ser número ou 'nd', encontrado: {sm[sf]!r}")
+                            f"'{nome}.{subk}.{sf}' deve ser contagem inteira não negativa ou 'nd', encontrado: {sm[sf]!r}")
         for ek, permitidos in (enums or {}).items():
             if "." in ek:
                 p1, p2 = ek.split(".", 1)
@@ -1791,6 +1818,19 @@ def check_registro_ciclo(plano, rel):
                 if val not in permitidos:
                     rel.add("registro-invalido", bloco["n"],
                             f"'{nome}.{ek}' inválido: '{sub[ek]}' (permitidos: {', '.join(sorted(permitidos))})")
+
+    execucao = doc.get("execucao")
+    if isinstance(execucao, dict):
+        for k in ("gate_veredito", "gate_bloqueadores", "gate_s1"):
+            if k in execucao:
+                rel.add("registro-invalido", bloco["n"], f"use o mapa execucao.gate em vez de execucao.{k}")
+        entrega = execucao.get("entregue", "nd")
+        if entrega != "nd":
+            try:
+                datetime.fromisoformat(str(entrega))
+            except ValueError:
+                rel.add("registro-invalido", bloco["n"],
+                        "execucao.entregue exige data ISO ou nd. Anote a abertura do PR à parte.")
 
     _checa_mapa(
         "spec",
@@ -1821,6 +1861,7 @@ def check_registro_ciclo(plano, rel):
         "depois_de_entregue",
         campos_num=("rodadas_do_usuario", "commits_de_correcao"),
     )
+    return doc
 
 
 def e_script(t):
@@ -2186,6 +2227,7 @@ def lint(caminho, spec_arg, raiz, termos, *, check_dirty_flag=False, no_project_
     required_sections = _lista_str(perfil.get("required_sections"))
 
     spec_info = None
+    texto_spec = ""
     ref = spec_arg or cabecalho_spec(plano)
     if ref is None:
         sev = AVISO if plano.escala() == "minima" else ERRO
@@ -2197,7 +2239,10 @@ def lint(caminho, spec_arg, raiz, termos, *, check_dirty_flag=False, no_project_
             rel.add("spec-nao-encontrada", 0, f"spec não encontrada: {ref}", severidade=ERRO)
         else:
             spec_info = str(sp)
-            check_fr(plano, ler_spec(sp), rel)
+            texto_spec = ler_spec(sp)
+            check_fr(plano, texto_spec, rel)
+
+    check_excecoes(plano, texto_spec, rel)
 
     check_tabelas(plano, rel)
     check_afirmacoes(plano, rel)

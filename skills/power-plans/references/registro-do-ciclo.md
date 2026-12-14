@@ -32,7 +32,7 @@ registro_do_ciclo:
     bloqueadores: {total: 0, documental: 0, decisao: 0, redesenho: 0, recusados: 0}
   execucao:
     inicio: nd               # AAAA-MM-DD
-    entregue: nd             # AAAA-MM-DD
+    entregue: nd             # AAAA-MM-DD só ao comprovar a entrega definida no plano
     emendas_de_contrato: 0
     escalacoes: {total: 0, que_o_plano_respondia: 0}
     gate: {veredito: sem_gate, achados: 0}     # passa | bloqueia | sem_gate
@@ -62,6 +62,11 @@ registro_do_ciclo:
 - **Arquivos auxiliares de estado (sidecars `.estado.md`) ficam dentro da subpasta do ciclo**,
   nunca soltos na raiz da pasta de planos (onde poluem listagens e confundem scripts de varredura).
 - **Número desconhecido é `nd`, nunca chute.** Um zero inventado estraga a medição mais que um vazio.
+- **PR aberto é revisão em curso.** Mantenha `entregue: nd` até a entrega prevista se confirmar.
+  Registre o link na evidência do ciclo. Integração e disponibilização podem ter datas diferentes.
+- Em `gate.achados`, copie a quantidade de relatos do parecer original, antes da triagem. Registre
+  o veredito inicial mesmo depois de corrigir. Contagens são inteiros não negativos ou `nd`.
+  Em `tokens`, só use medição atribuível ao ciclo, sem somar duas vezes o mesmo consumo.
 - **Conte no momento do fato.** Emenda de contrato e escalação se contam quando acontecem, no
   documento do ciclo; o fecho só copia o total. Reconstituir de memória no fim subconta.
 - `conferencia` conta o que o leitor de contexto limpo perguntou sobre a spec pronta, e quantas

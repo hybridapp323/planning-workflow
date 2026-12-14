@@ -176,6 +176,13 @@ desligada:
 ligada (nunca por ausência de erro, fallback permissivo ou cache obsoleto), e o plano exige teste
 provando que a superfície fica inerte com a chave desligada ou indisponível.
 
+Na própria linha afetada, se a chave desligada ou indisponível ainda deixar consulta ou efeito
+**novo** para quem não aderiu, vincule a exceção à decisão do usuário na spec. Exemplo de célula
+após a decisão: `[Exceção D7] manter a consulta nos pedidos já iniciados. Falha = aguardar e
+retomar uma vez`. Use o ID real em uma linha e descreva quem é atingido. Sem decisão explícita,
+volte ao usuário antes de fechar o trecho dependente. Comportamento anterior preservado dispensa
+marcador. Teste também o caminho de quem ficou de fora, sem chamada nova não aprovada.
+
 ### Critério de pronto: é contrato também, e cola literal
 
 O `Pronto quando` de cada tarefa **é o cenário de aceitação do FR**, copiado da spec, não uma

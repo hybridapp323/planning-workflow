@@ -54,11 +54,12 @@ Cada `SKILL.md` é um **roteiro curto**, com uma linha por regra e um ponteiro p
 estético: depois de uma compactação de contexto, o harness devolve só o começo de cada skill. O
 que passa do teto some justamente nas sessões longas, que são as de execução.
 
-Três scripts sustentam isso:
+Os scripts que sustentam o fluxo são os seguintes.
 
 | Script | Faz |
 | --- | --- |
 | `skills/power-plans/scripts/plan-lint.py` | Confere o plano contra a spec e contra o repositório: requisito sem tarefa, caminho e linha que não existem, tarefa sem critério de pronto, célula vazia, arquivo com dois donos |
+| `skills/orchestrating-execute/scripts/triagem.py` | Confere versão de partida e compara identificadores dos pareceres com os da triagem, mesmo com leitores paralelos |
 | `scripts/check-skills.sh` | Recusa `SKILL.md` acima do teto ou que cite arquivo inexistente. Roda no `pre-commit` (`.githooks/`) |
 | `scripts/sync-harnesses.sh` | Instala as skills em cada CLI de agente da máquina e mantém todos atualizados |
 

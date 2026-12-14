@@ -78,6 +78,9 @@ fi
 
 # Testes unitários do plugin (test_suite.py agrega subpastas com hífen, ex.: tests/plan-lint, tests/spec-lint)
 if [ -d "$root/tests" ]; then
+  # Os testes criam repositórios temporários. O hook de commit exporta o índice
+  # do plugin, que não pode receber entradas de nenhum desses repositórios.
+  unset GIT_INDEX_FILE GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
   if [ -f "$root/tests/test_suite.py" ]; then
     if ! python3 -m unittest discover -s "$root/tests" -p 'test_suite.py'; then
       echo "ERRO suíte de testes falhou em tests/."

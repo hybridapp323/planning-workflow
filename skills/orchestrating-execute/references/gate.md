@@ -36,11 +36,15 @@ coordenador mantém a conferência da árvore antes/depois).
                                                  -> BLOQUEIA: triagem -> correções com teste -> aceite -> suíte + E2E -> verdes: passo do coordenador
                                                                                                                  -> falhou: correção -> suíte + E2E
 
+Peça a cada leitor um identificador estável no início de cada achado (`B1`, `B2` para bloqueios
+e `R1`, `R2` para ressalvas), seguido de espaço e descrição. O leitor declara o total de cada
+classe, incluindo as ressalvas. Preserve o parecer original junto às evidências do ciclo.
+
 - **PASSA:** rode o passo do coordenador.
 - **BLOQUEIA:** primeiro a triagem (abaixo). Cada achado que ela confirma como bloqueio vira
   correção com dono e com o teste que fica vermelho ao neutralizar; você aceita cada correção com
-  casos seus; suíte por nome e E2E (a prova ponta a ponta do plano, se o projeto tem) verdes: rode
-  o passo do coordenador. **O gate não roda de novo, e você não precisa de um PASSA dele para
+  casos seus e confere o conjunto corrigido como indicado abaixo. Avance com suíte por nome,
+  prova ponta a ponta do plano e demais verificações previstas aprovadas. **O gate não roda de novo, e você não precisa de um PASSA dele para
   seguir.** Corrigir o que o gate listou nunca reabre o gate, e o revisor não é chamado para
   conferir a própria lista.
 - **Teste falhou é correção, não revisão.** Suíte ou E2E reprovando depois das correções volta
@@ -52,14 +56,34 @@ coordenador mantém a conferência da árvore antes/depois).
 isolado; você tem o plano, as decisões do usuário e os riscos já aceitos. Uma linha por achado no
 documento do ciclo:
 
-| achado | reproduzido como (`arquivo:linha`, teste ou consulta) | veredito | dono |
+| Achado | Prova | Veredito | Dono |
 | --- | --- | --- | --- |
+| A B1 | teste de troca, falha ao reabrir | bloqueio real | T2 |
+
+Prefixe o ID com o leitor, mesmo quando só há um. Use a tabela existente por gate.
+Na prova, indique como reproduziu ou refutou. Duas ocorrências da mesma causa preservam os dois
+IDs e podem referenciar uma só prova. O total bruto inclui todos os relatos, antes de agrupar.
 
 O veredito é um de três. **Bloqueio real:** vira correção antes do passo irreversível. **Real,
 não bloqueia:** residual com dono na watchlist, e o usuário vê. **Refutado:** com a evidência que o
 derruba. Refutar exige a mesma prova que o gate teve de dar; descartar sem ela é como um aviso da
 rodada 1 voltou como defeito duas rodadas depois (seção *O advisor*). Achado que contradiz decisão
 do usuário registrada no plano não é bloqueio, é a decisão; vai ao usuário só se trouxer fato novo.
+
+**Antes de distribuir correções**, confira a tabela contra os pareceres. Use o total anunciado
+por cada leitor (bloqueios mais ressalvas). Se recebeu texto sem IDs, identifique cada ocorrência
+numa cópia fiel e confira os totais com o original, inclusive ressalvas em prosa. Exemplo com
+dois leitores e a pasta desta skill em `SKILL_DIR`:
+
+```bash
+python3 "$SKILL_DIR/scripts/triagem.py" conferir ciclo.md --parecer A 3 a.txt --parecer B 2 b.txt
+```
+
+Falha, arquivo truncado ou divergência de IDs exige conciliação antes do despacho. O comando
+confere presença e formato. Julgue a evidência de cada decisão e registre na mesma célula a
+contraprova na versão final. Repita a conferência para fechar a lista. Se houver mais de um
+gate, passe só a seção correspondente, com a tabela e o cabeçalho. Escape `|` internos com barra
+invertida. Nunca use a própria tabela como fonte dos IDs originais.
 
 **Segunda rodada, só com autorização explícita do usuário.** Você só a propõe quando entrou
 mudança grande que o plano não previa e que não nasceu de achado do gate (tarefa nova, escopo
@@ -93,7 +117,13 @@ leitor dilui atenção e deixa arquivos críticos só de passagem. Continue roda
    superfícies críticas; o gate roda no modelo forte da linha `Gate / Advisor` no maior esforço
    aceito pelo CLI.
 
-### Trava pós-revisão de PR (antes do merge)
+### Aceite da correção e revisão de PR
+
+Se o reparo altera um efeito externo, uma regra compartilhada ou comportamento fora da prova
+inicial, indique a mudança na revisão independente de PR já prevista. Confira se o parecer cobre
+essa versão e esse efeito. Limite do serviço, revisão antiga ou ausente deixam a parte sem prova
+pendente. Verifique-a diretamente e cumpra o portão do projeto. Sem PR, use o aceite independente
+previsto no projeto. Isso não cria outra rodada adversarial.
 
 Quando o ciclo passa por revisão de PR (humana ou automatizada) e nascem correções que alteram
 **lógica de produção ou contrato**, proíba corrigir em subagentes isolados e mergear direto. Antes
@@ -131,6 +161,17 @@ o gate ser chamado de novo. Como despachar essa correção: seção seguinte.
 Uma linha por lição. O caso que pagou cada uma, com a medição, está em
 `references/correcao-pos-gate.md`; leia antes de escrever o primeiro brief de correção.
 
+- **Confirme a base antes da primeira edição.** A coordenação coloca no brief o identificador
+  completo do candidato integrado já revisado e distribui as alterações de contrato comuns.
+  Em cópia Git, a coordenação confere a árvore e roda nela
+  `python3 "$SKILL_DIR/scripts/triagem.py" base "$SHA"` com esse identificador fixo. O agente
+  confirma a versão recebida antes de editar. Em cópia sem Git, compare o conteúdo ao manifesto
+  da mesma versão. Divergiu, suspenda esse despacho e corrija a base sem apagar trabalho alheio.
+- **Resposta, estado ou erro compartilhado.** Localize também quem interpreta o mesmo resultado,
+  inclusive nas trilhas antigas. Na prova do achado, indique o efeito em cada caminho e exercite
+  os afetados na versão integrada, incluindo o caso permitido e a recuperação. Em 12/2026,
+  três de quatro cópias partiram da versão errada. Uma falha temporária foi corrigida em dois
+  caminhos e continuou a encerrar o trabalho em um terceiro.
 - **Mesma família de achado em arquivos diferentes:** proíba o remendo por call site e exija um
   ponto de estrangulamento. Sintoma: você escreve "e este caminho também precisa propagar X" pela
   terceira vez.

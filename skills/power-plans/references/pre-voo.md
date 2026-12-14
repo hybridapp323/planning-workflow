@@ -111,7 +111,11 @@ credencial colada>.
 6. MATRIZ "O QUE RODA COM A CHAVE DESLIGADA". Quando o plano usa feature flag ou chave de ativação,
    verifique todas as superfícies (cliente, admin, workers, crons, webhooks, textos/UI): o
    comportamento padrão é fechado (fail-closed) e cada consumidor decide por resposta positiva, sem
-   vazar efeito, consulta ou texto novo enquanto a chave estiver desligada?
+   vazar efeito, consulta ou texto novo enquanto a chave estiver desligada? Siga também o caminho
+   antigo com falha e recuperação. Procure exceções omitidas mesmo com o lint verde. Ele confere
+   só o marcador, a referência na spec e o campo de falha. Confira se a resposta do usuário cobre
+   o público e o resultado, inclusive quando a proteção temporária vira encerramento definitivo.
+   Em 12/2026, a regra de uma opção nova interrompia trabalho de quem não a usava.
 7. PROVAS, SONDAS, ROLLBACKS E NOMES REAIS EM VERIFICADORES/CRONS. Confira validade de provas,
    sondas e rollbacks, e valide 100% dos nomes reais de tabelas, colunas e funções citados em
    scripts verificadores, consultas e crons planejados contra o snapshot real do schema (não só no

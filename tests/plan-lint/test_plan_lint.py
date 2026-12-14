@@ -108,6 +108,50 @@ class Asserts(unittest.TestCase):
 
 
 class Unitarios(unittest.TestCase):
+    def test_leitura_reutiliza_o_validador_do_plano(self):
+        reg, erros = PL.ler_registro_ciclo(REGISTRO_VALIDO)
+        self.assertEqual(reg["execucao"]["gate"]["achados"], 0)
+        self.assertEqual(erros, [])
+        self.assertEqual(PL.ler_registro_ciclo("# Legado"), (None, []))
+        for bad in ("veredito: azul", "achados: -1", "achados: 1.5"):
+            campo = "veredito: sem_gate" if bad.startswith("veredito") else "achados: 0"
+            src = sub(REGISTRO_VALIDO, campo, bad)
+            rel = PL.Relatorio()
+            PL.check_registro_ciclo(PL.Plano(src), rel)
+            self.assertTrue(rel.achados)
+            self.assertEqual(PL.ler_registro_ciclo(src)[1], [a["mensagem"] for a in rel.achados])
+
+    def test_pr_aberto_nao_fecha_entrega_e_gate_usa_mapa(self):
+        for ok in ("2026-12-01", "2026-12-01T08:00:00-04:00", "nd"):
+            self.assertFalse(PL.ler_registro_ciclo(REGISTRO_VALIDO.replace("entregue: nd", "entregue: " + ok))[1])
+        for old, new in (("entregue: nd", "entregue: 2026-12-01 (PR aberto)"),
+                         ("entregue: nd", "entregue: 2026-02-30"),
+                         ("gate: {veredito: sem_gate, achados: 0}", "gate_veredito: passa")):
+            _, erros = PL.ler_registro_ciclo(sub(REGISTRO_VALIDO, old, new))
+            self.assertTrue(erros, new)
+
+    def test_excecao_desligada_exige_decisao_na_spec_e_conduta_na_falha(self):
+        modelo = "| Superfície | Chave desligada | Prova |\n|---|---|---|\n| Fila | {} | T3 |"
+        for celula, falha in [
+            ("Fluxo anterior", False),
+            ("[Exceção D7] mantém consulta. Falha = retomar depois", False),
+            ("[Exceção D70] mantém consulta. Falha = retomar depois", True),
+            ("[Exceção D7] mantém consulta", True),
+            ("[Exceção] mantém consulta. Falha = retomar depois", True),
+            ("[Exceção D7] mantém consulta. Falha = pendente", True),
+        ]:
+            with self.subTest(celula=celula):
+                rel = PL.Relatorio()
+                PL.check_excecoes(PL.Plano(modelo.format(celula)), "| D7 | Decisão confirmada |", rel)
+                self.assertEqual(bool(rel.achados), falha)
+        rel = PL.Relatorio()
+        outra = modelo.replace("Chave desligada", "Tratamento").format("[Exceção] de cálculo")
+        PL.check_excecoes(PL.Plano(outra), "", rel)
+        self.assertFalse(rel.achados)
+        code, dados = rodar(LIMPO + "\n" + modelo.format("[Exceção D87] mantém consulta"))
+        self.assertEqual(code, 1)
+        self.assertIn("excecao-sem-decisao", [a["checagem"] for a in dados["achados"]])
+
     def test_split_row_respeita_crase_e_pipe_escapado(self):
         self.assertEqual(PL.split_row("| a | `x|y` | b |"), ["a", "`x|y`", "b"])
         self.assertEqual(PL.split_row("| a \\| b | c |"), ["a | b", "c"])
