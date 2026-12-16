@@ -132,45 +132,33 @@ Fora disso, terminal de task aceita que continua aberto é erro seu, não pendê
 
 ### Entrega de front com protótipo aprovado: comparação lado a lado, sempre
 
-Se a spec ou o plano cita um protótipo aprovado pelo usuário (artefato, Figma, HTML, pranchas),
-**toda** tarefa que entrega tela só é aceita com a comparação lado a lado contra ele. Não é
-opcional, não depende de o plano repetir a exigência e não se troca por "revisei os screenshots".
+**O resultado aprovado é o contrato.** A tecnologia pode mudar. Qualquer alteração visível ou
+de comportamento exige correção ou decisão escrita do usuário. Vale também para controles
+nativos, transições curtas, retorno, interrupção e primeiro toque.
 
-1. **Uma linha por estado de cada prancha que a tarefa toca:** a captura da implementação ao lado
-   da prancha aprovada, no mesmo estado (inicial, selecionado, expandido/recolhido, carregando,
-   vazio, erro, folhas secundárias, resultado; computador e celular). Interação, animação e
-   **comportamento de primeiro toque** também entram: clique, arraste inicial de controles nativos,
-   seleção, progresso, transição entre etapas e coreografia de envio/confirmação. Para tudo que se
-   mexe, grave **vídeo contínuo em build de produção/release** (20 a 60 fps) atravessando todas as
-   cenas e **todas as transições em sequência** — nunca aprove animação, gesto ou troca de cena só
-   por print estático nem testando apenas cenas isoladas (testes isolados escondem flash de 1–2
-   quadros na troca e erros de liberação de recursos ao desmontar uma cena). Extraia tiras de quadros
-   de cada cena **e** tiras em alta taxa nas janelas de transição, e compare quadro a quadro lado a
-   lado contra os quadros/vídeos do protótipo (tempos, curvas, tipografia, efeitos visuais, ausência
-   de flash ou sobreposição).
-2. **Confira composição, não só defeito:** layout e onde a tela vive (dentro do app ou fora),
-   navegação e destaque do item atual, proporção e hierarquia dos botões/ações, imagens e exemplos
-   que a prancha mostra, ordem e textos. Revisar captura procurando bug (plural, transbordo) não é
-   comparar com o protótipo: os dois passam juntos e a tela sai diferente.
-3. **Diferença é devolução.** Cada divergência vira correção (`T<n>b`) ou adaptação aceita pelo
-   usuário por escrito, registrada no documento do ciclo com o motivo. Divergência que só você
-   aceitou é desvio do protótipo, não adaptação.
-4. **Guarde as comparações num arquivo por tarefa**, na pasta do plano (`comparacao-T<n>.md`:
-   para cada estado, o caminho da captura, a prancha e a versão do protótipo, e a lista de
-   divergências com o destino de cada uma), e mande ao usuário na entrega. Sem ele, a tarefa de
-   front não está aceita.
-5. **O arquivo é a trava da integração.** O passo que integra ou publica o front começa
-   listando os arquivos de comparação das tarefas de tela; faltou um, o passo não roda. Uma
-   aprovação do usuário sobre outra coisa (as artes, o backend, "pode integrar o seu trabalho")
-   não substitui a comparação: diga que a tela ainda não foi comparada e faça antes de integrar.
-   Regra em prosa já existia no plano quando o caso abaixo aconteceu; o que faltava era a trava.
+1. **Antes de despachar**, abra a versão aprovada e o guia de design local com suas remissões.
+   Passe os dois, os IDs do mapa, os recortes de todos os estados e os critérios literais da
+   tarefa a quem implementa e revisa. Para animação, inclua tempos, curvas, geometria, camadas,
+   efeitos, áudio e hápticas extraídos da fonte. Código do controle e gesto têm dono explícito.
+2. **Primeiro estado**, compare antes de ampliar. Por ID, abra o original e a implementação
+   em paralelo na mesma plataforma, tamanho útil, tema, conteúdo, permissão e posição de
+   rolagem. Confira enquadramento, hierarquia, tipo, cor, material, ícone, espaçamento e alvo
+   de toque. Comprove no código a peça real por trás do controle.
+3. **Movimento**, grave as duas sequências completas, aplicação em modo de produção. Alinhe no
+   gatilho e percorra a janela inteira na cadência original. Meça duração, fases, trajetória,
+   sobreposição e transição entre cenas. Tiras ilustram as medições. Amostra esparsa pode
+   saltar a transição inteira. Se faltar resolução temporal, capture de novo.
+4. **Registre `comparacao-T<n>.md` por tarefa** na pasta do plano. Inclua candidato, versão
+   aprovada, revisor e, por ID, condições, par acessível, janelas, medidas dos dois lados e
+   destino de cada diferença. Preserve as provas acessíveis e entregue o comparativo ao usuário.
+5. **Antes de integrar ou publicar**, rode a validação do projeto, abra os pares do candidato
+   e reconcilie os IDs com o mapa. Refaça os afetados por correções. Arquivo ausente, captura
+   de outro estado, mídia inacessível ou teste usado no lugar do par deixa a tarefa pendente.
+   Devolva ao responsável. A aprovação de outra etapa não libera esta.
 
-O brief do worker de front leva o pacote completo de capturas de todos os estados do protótipo (não
-só um resumo textual) — e, quando houver animações, desenhos ou mídia sincronizada, uma **decupagem
-literal 1:1** extraída do código do protótipo (tempos, curvas, camadas, transições e batidas, com
-proibição explícita de simplificar efeitos centrais) — mais esta exigência no `Pronto quando`; quem
-roda e julga a comparação final é você, no aceite.
-
+Medido em 12/2026: um relatório com todos os estados aprovados citou como topo uma captura
+já rolada. De 231 quadros foram extraídos seis, um por segundo, para transições de 200 a
+310 ms. O registro existia e o visual teve de ser refeito depois da entrega.
 Medido em 09/11/2026: o plano mandava comparar com o protótipo, o aceite só revisou capturas
 procurando defeito, e a área foi para produção fora do layout do app, com abas sem destaque,
 itens de uma lista sem as imagens da prancha, opções de escolha sem o exemplo visual e um

@@ -48,7 +48,7 @@ Segundo portão: **nada se escreve, nem spec nem código, enquanto houver decis�
 2. **Pesquisa é de subagente; a sua janela é da entrevista.** Explorar código, docs, histórico e web vai para subagentes de contexto limpo em paralelo, cada um com pergunta estreita e retorno com `arquivo:linha`. Você lê direto só as regras acima e a linha que sustenta uma decisão (resumo de subagente é pista). Sem subagente no harness, leia só o necessário.
 3. **Fato é trabalho seu, decisão é do usuário.** Nunca pergunte ao usuário o que você pode medir no código ou no banco. Não bloqueie a rodada inteira por uma busca: pergunte agora o que já está pronto.
 4. **Fato externo é sonda, não premissa.** Comportamento de API externa ou modelo de que o desenho depende mede-se com chamada real agora ou como passo inicial do plano.
-5. **Feature com tela só fecha com referência visual (`§8.3`) — nenhum protótipo vai para o plano ou a execução:** antes de fechar spec ou design curto com interface, tem de valer uma das três condições detalhadas em `references/coverage-scan.md` — (1) protótipo ou tela existente aprovada e **exercitada** pelo usuário; (2) decisões visuais fechadas na entrevista (apenas quando não há tela nova nem protótipo exigido); ou (3) dispensa registrada. Se houver tela nova, mudança visual relevante ou regra do projeto pedindo protótipo antes de implementar, **crie, valide e aprove o protótipo aqui na entrevista antes de fechar a spec** — nunca delegue protótipo ou aprovação de protótipo para uma tarefa do plano ou da execução (qualquer ajuste no protótipo altera a spec e os contratos; `spec-lint.py` reprova `prototipo-adiado`). Com referência aprovada, extraia dela o que governa e pergunte só lacunas ou conflitos.
+5. **Interface (§8.3).** Antes de desenhar, abra o guia de design do projeto e as regras vinculadas. Siga as três condições de `references/coverage-scan.md`. Tela nova, mudança visual relevante ou exigência do projeto pede protótipo criado, validado e aprovado aqui (`spec-lint.py` reprova `prototipo-adiado`). O aprovado fixa o resultado visível e interativo. Entregue o original versionado com o mapa de estados, medidas, controles reais por plataforma e movimentos de `references/spec-template.md`. Pergunte só o que faltar ou conflitar.
 
 ### Questione o caminho antes de abrir a árvore
 
@@ -131,7 +131,7 @@ Conferência fechada, mostre no chat em até dez linhas o que o usuário pode co
 | "Detalhe, decido na implementação" | Muda o que o usuário vê, dado ou custo → pergunte em qualquer caminho. |
 | "Percorri a árvore, então cobri tudo" | A árvore só tem os galhos abertos. Rode `references/coverage-scan.md` e a Matriz de convivência. |
 | "A tela eu descrevo em texto" | Decisão de tela se toma vendo: referência exercitada, decisões fechadas ou dispensa. |
-| "Crio e aprovo o protótipo numa tarefa do plano antes da tela" | Nenhum protótipo vai para o plano ou a execução: mudança no protótipo reabre a spec e os contratos. Aprove aqui na `spec-interview`. |
+| "Crio e aprovo o protótipo numa tarefa do plano antes da tela" | Aprove antes de fechar a spec. O original aprovado e o mapa acompanham planejamento, execução e aceite. |
 | "Ele pediu esse caminho, só detalhar" | Escreva o objetivo e cheque caminho mais barato antes da primeira rodada. |
 | "Ele não questionou, concordou" | Silêncio não é aval; ele só viu o que você mostrou. |
 

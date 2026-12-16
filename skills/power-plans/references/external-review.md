@@ -6,7 +6,9 @@ Vale quando a feature é grande, quando toca dado de produção, ou quando o usu
 
 ## O que entregar ao revisor
 
-Três coisas, e o caminho absoluto de cada uma:
+Inclua o caminho absoluto de cada material. Se houver interface aprovada, entregue também o
+original exercitável, o mapa e o guia visual do projeto. Peça que o revisor abra o original,
+cite variantes e medidas verificadas e bloqueie regiões, gestos ou controles sem dono e prova.
 
 1. A spec.
 2. O plano.

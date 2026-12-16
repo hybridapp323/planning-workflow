@@ -116,16 +116,11 @@ Condição que vale (uma das três): `<referência aprovada e exercitada pelo us
 decisões visuais fechadas na entrevista, listadas abaixo | referência dispensada pelo usuário
 porque …>`.
 
-Referência aprovada: `<arquivo, versão e variantes>`. Governa: `<composição / conteúdo /
-movimento>`. Adaptações permitidas: `<diferenças aprovadas e decisão do §9>`. Se a referência
-mudar depois (protótipo novo), esta seção muda junto: é ela que o plano e o aceite seguem.
-Nunca adie criação ou aprovação de protótipo para o plano ou para a execução: se a feature pede
-protótipo, ele entra já aprovado e exercitado aqui antes de fechar a spec.
+**Com aprovação, o protótipo define a interface.** Registre original, versão, variantes, guia visual lido e decisões do §9 que autorizam desvios. Atualize se o aprovado mudar. Vincule o mapa existente ou preencha abaixo, sem manter duas cópias. Marque no protótipo as peças que a demonstração apenas simula.
 
-| Elemento / ação | Posição, grupo e destaque | Estado em que aparece | FR |
-| --- | --- | --- | --- |
-| <ação> | <grupo e ordem, não apenas "na tela"> | <condição> | FR-n |
-
+| ID / FR | Região, estado e gatilho | Medida e origem | Controle real por plataforma | Movimento e prova |
+| --- | --- | --- | --- | --- |
+| <ID e FR> | <elemento, posição, visibilidade> | <geometria, texto, estilo e fonte> | <peça nativa ou motivo para adaptação> | <par estático ou janela, tempos, curva e efeitos> |
 Se houver transição: `<origem -> etapas -> destino; o que confirma a conclusão e o que
 pode aparecer junto>`. Interromper, sair e reabrir: `<estado preservado e quando repetir
 é permitido>`. Movimento reduzido: `<resultado equivalente>`. Tempos e tolerâncias vêm

@@ -12,6 +12,10 @@ terminal na hora (*O que fazer a cada `worker_done`*, acima). Isso é coordenar,
 Medido em 20/09/2026: uma tarefa complexa aceita na terceira devolução custou duas devoluções ao
 mesmo worker e nenhuma rodada de revisor.
 
+**Se a revisão inclui interface aprovada**, entregue ao leitor o guia de design, o original e os
+pares do candidato. Ele abre os dois lados e registra IDs, medidas e janelas conferidas. Falta de
+cobertura ou divergência sem aval bloqueia. O relatório do executor sozinho não prova fidelidade.
+
 **Aceite não herda o alcance declarado pelo teste.** Confira quais peças ele simula e
 se alguma delas é justamente a fronteira sob risco. Etapas assíncronas executadas juntas
 podem esconder uma corrida; iniciar do zero pode esconder defeito ao retornar com estado

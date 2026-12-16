@@ -98,9 +98,8 @@ cron virado tarefa de backlog; o usuário teve de pedir de novo.
    Se o projeto não tem pastas de estado, pergunte uma vez se quer adotá-las; sem resposta,
    siga a convenção que existe.
 3. Commite com caminhos explícitos.
-   **Com protótipo aprovado e entrega de front:** antes do commit, confira que cada tela entregue
-   tem a comparação lado a lado com a prancha (seção *Entrega de front com protótipo aprovado*).
-   Faltou uma, o ciclo não fecha.
+   **Interface aprovada.** Antes do commit, abra os pares do candidato, confira todos os IDs
+   e medidas de `comparacao-T<n>.md` conforme `references/aceite.md`. Sem prova, não feche.
 4. Responda os portões de entrega do projeto, sem esperar o usuário perguntar. Se o projeto entrega por bundle ou build nativo, diga sim ou não para cada um.
 5. Atualize a documentação que este projeto exige atualizar no mesmo commit.
 6. Feche as tasks no Orca com o resultado real, e os terminais: `wave.sh sweep` tem de responder que não há terminal de task encerrada aberto, e o único terminal seu na árvore é o do coordenador. Task que fica aberta some do radar e reaparece como confusão na próxima sessão.

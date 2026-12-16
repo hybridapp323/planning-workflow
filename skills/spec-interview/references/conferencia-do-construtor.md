@@ -42,6 +42,10 @@ confira também que §8.3 já traz referência aprovada/exercitada, decisões vi
 protótipo pendente) ou dispensa — nunca criação ou aprovação de protótipo adiada para o plano ou
 a execução (se adiar, liste como PRODUTO).
 
+Com protótipo aprovado, abra o original e o guia visual do projeto. Confronte cada região,
+estado, controle simulado e transição com o mapa do §8.3. Cite a variante inspecionada e
+uma medida verificada. Registre lacunas, inclusive se só recebeu texto ou não pôde abrir.
+
 Liste só as perguntas que você ainda precisaria ver respondidas para planejar bem: os pontos em
 que teria de chutar, e em que o chute errado mudaria o que é construído. Para cada uma:
 - a pergunta;

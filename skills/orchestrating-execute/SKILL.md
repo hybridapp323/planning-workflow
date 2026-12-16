@@ -37,7 +37,7 @@ sozinho: releia a referência da fase em que você está antes de continuar.
 1. **O time é do usuário, a distribuição é sua.** O usuário só lista os modelos; você decide tarefa e esforço sem perguntar, reparos inclusive. Nunca introduza modelo fora da lista: sem cobertura, pergunte.
 2. **O irreversível é seu.** Git, mudança de schema, deploy e publicação são do coordenador. Worker não roda git.
 3. **Aceite cada operação crítica pelo efeito.** Peça estado inicial, mudança e resultado observado. Varie o caso e confira o destino real.
-4. **Tela se aceita por comparação, não por ausência de defeito.** Com referência visual aprovada, só integre ou publique o front com o arquivo de comparação lado a lado presente para cada tarefa de tela.
+4. **Interface aprovada.** Abra o guia de design local e o original antes do despacho. No aceite, confronte os pares de cada ID. Arquivo presente com prova incompleta bloqueia integração e publicação.
 5. **Um gate, uma rodada.** `BLOQUEIA` vira triagem e correção com teste; o gate não roda de novo sem aval explícito do usuário.
 6. **Rumo:** decisão de negócio vai ao usuário (com recomendação). Freio técnico (2ª reprovação da mesma família, limite de candidatas/tentativas) vai ao advisor, no modelo do gate, com registro `ADV-n`.
 7. **Espera longa é visível.** Em espera > 15 min, avise em uma linha o que espera, de quem e quando olha de novo, e adiante o que não depende dela.
@@ -97,13 +97,10 @@ sozinho: releia a referência da fase em que você está antes de continuar.
   (5) confirme na lista que sumiu. Não passou → task nova (`T<n>b`) no mesmo terminal.
 - **Na integração (antes do gate):** execute obrigatoriamente o **teste integrado real de costura**
   (produtor ↔ consumidor sem mock espelhado, semeado com estado não-virgem).
-- **Tela (referência aprovada):** uma linha por estado (carregando, vazio, erro, resultado; desktop
-  e celular; animações, transições e primeiro toque em vídeo quadro a quadro), conferindo composição
-  e fidelidade de movimento, não só bug. Com protótipo animado ou multi-cena, o brief leva decupagem
-  literal 1:1 (sem simplificar efeitos centrais) e o aceite grava vídeo contínuo em build de produção
-  atravessando todas as cenas e transições, comparado quadro a quadro contra a referência. Divergência
-  vira correção ou adaptação aceita pelo usuário por escrito. Grave em `comparacao-T<n>.md` na pasta
-  do plano: falta de arquivo bloqueia integração/publicação do front.
+- **Interface (`references/aceite.md`).** Cada responsável recebe o original versionado, guia
+  visual, mapa, capturas e critérios da tarefa. Confira você mesmo `comparacao-T<n>.md`, as
+  duas mídias de cada estado e os vídeos sincronizados quadro a quadro. Registre medidas e
+  diferenças. Sem par válido, corrija ou deixe pendente. Desvio exige aval escrito do usuário.
 - Rode você mesmo os passos do coordenador de cada onda, e verifique antes de abrir a próxima.
 - Com ondas em worktrees: você é o principal; só você integra, publica, roda ponta a ponta, migra
   e escreve em dado. O coordenador de onda entrega o branch local já em rebase, sem PR.

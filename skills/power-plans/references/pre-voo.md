@@ -135,13 +135,11 @@ credencial colada>.
    passo em que a regra da tarefa não é alcançada (o gatilho sai num estado e a regra trata em
    outro), o termo que classifica a entrada e não tem definição na spec, e o cenário sem as
    entradas literais.
-9. INTERFACE COM PROTÓTIPO APROVADO (quando o plano entrega tela). Confira primeiro que **nenhuma
-   tarefa, arquivo `NOVO` ou portão do grafo cria ou aguarda aprovação de protótipo durante a
-   execução** (protótipo pendente é bloqueante: volta para `spec-interview`). Depois confira se
-   existe passo antes da onda 1 para capturar todos os estados do protótipo já aprovado (fechado,
-   expandido, folhas, erro, carregamento), se cada tarefa de tela explicita as transições/animações
-   e a interação de primeiro toque no `Pronto quando`, e se o passo "comparação de tela" exige
-   comparação lado a lado + vídeo quadro a quadro das animações antes de integrar ou publicar.
+9. INTERFACE. Aprovação de protótipo adiada para a execução bloqueia. Havendo aprovação,
+   abra o original e o guia visual do projeto. Refaça o percurso do §8.3 aos IDs de cada
+   `Pronto quando`. Verifique controles reais por plataforma, primeiro toque e transições.
+   Exija capturas por estado antes do despacho e comparação lado a lado com vídeos alinhados
+   antes de integrar e publicar. ID sem tarefa ou prova específica bloqueia.
 10. DECISÕES DE PRODUTO. Aponte como bloqueante toda escolha ainda aberta na spec ou no plano, inclusive as reabertas pela revisão ou adiadas para a execução.
 
 Antes da tabela de achados, entregue a cobertura obrigatória das classes críticas (uma linha por
@@ -159,8 +157,8 @@ item, mesmo quando não há achado — item sem linha conta como não conferido)
 - por requisito da spec no seu alcance: frase do requisito, frase do contrato/tarefa e condições que
   só a segunda tem ("nenhuma" vale);
 - por cenário de aceitação de vários passos: estado em cada passo e se a regra é alcançada;
-- se há interface com protótipo aprovado: zero tarefa/portão criando ou aprovando protótipo na
-  execução, capturas pré-onda 1, transições/primeiro toque e vídeo quadro a quadro.
+- com interface aprovada, liste variante aberta, medida conferida e IDs por tarefa, com pares
+  estáticos e janelas de vídeo do primeiro toque às transições. A aprovação precede o plano.
 
 Depois responda em tabela, do mais grave ao menos grave, só o confirmado com evidência. **Reporte
 TODOS os achados confirmados de severidade alta/bloqueante, SEM TRUNCAR** (jamais corte um

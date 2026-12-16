@@ -277,24 +277,16 @@ interface para o executor**: quem implementa a partir de texto improvisa hierarq
 botão, cortes secos entre passos e deixa de fora micro-interações e coreografias de envio ou
 confirmação. O plano trava esse desvio em três pontos obrigatórios:
 
-1. **Pacote de referência antes da onda 1 (passo do coordenador).** Antes de despachar qualquer
-   tarefa de interface, capture o protótipo inteiro em todos os estados relevantes (inicial,
-   selecionado, expandido/recolhido, carregamento, erro, folhas secundárias, confirmação e pós-ação)
-   e registre a lista de transições, animações, gestos e tempos da referência. O brief de cada tarefa
-   de tela referencia esses arquivos diretamente — nunca só uma paráfrase.
-2. **Transições e controles nativos entram no contrato e no `Pronto quando`.** Transição entre
-   passos, abertura/expansão de seções, animação de envio/confirmação e feedback tátil/visual do
-   controle nativo não são "polimento posterior": entram explícitos na tarefa com critério verificável.
-   Quando um controle do sistema (slider, seletor, campo) convive com gestos ou wrappers da tela
-   (ex.: detector de toque para dispensar teclado), o critério exige testar a resposta visual e
-   funcional já no **primeiro toque**, não apenas depois do foco adquirido.
-3. **Comparação lado a lado com prints + vídeo quadro a quadro antes de integrar ou publicar.**
-   Capturas estáticas provam composição; **não** provam transição, voo, morph nem resposta de
-   primeiro toque. Para toda parte animada ou gestual, o passo "comparação de tela" do coordenador
-   exige gravação em vídeo (20 a 30 fps) com quadros extraídos da janela do gesto/transição,
-   comparada contra a referência aprovada, além da execução real das ações críticas contra o backend
-   (erros de latência ou limite de recurso sob uso real aparecem ali, não em mock).
-
+1. **Antes de dividir.** Abra o guia local e a versão aprovada. Confira a cobertura do mapa
+   do §8.3 em cada plataforma, incluindo estados intermediários, rolagem, folhas e falhas.
+   Atribua cada ID a uma tarefa. Antes do despacho, entregue os recortes com suas medidas.
+2. **Por tarefa.** No `Pronto quando` cite os IDs, o componente real, o primeiro toque e as
+   transições. Separe a aparência do controle de quem recebe o gesto e confirma a conclusão.
+   Inclua quem integra as partes. Requisito escrito só no fim do plano se perde no despacho.
+3. **Prova.** Nomeie quem captura e quem abre os pares. Compare o mesmo estado sob as mesmas
+   condições. Para movimento, alinhe as duas gravações no gatilho e inspecione a janela
+   completa, quadro a quadro. Exija medidas e destino dos desvios antes de integrar e publicar.
+   Execute também as ações críticas contra o serviço real.
 Medido em 11/2026: num fluxo multi-etapas com protótipo interativo aprovado, despachar tarefas de
 interface a partir de descrição textual e validar a primeira entrega apenas com capturas estáticas
 deixou passar hierarquia alterada, botões de ação desproporcionais, controle nativo sem feedback

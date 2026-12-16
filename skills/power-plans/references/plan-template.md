@@ -162,7 +162,7 @@ Todo campo que não é cópia 1:1 de uma coluna tem esta tabela, e cada origem u
 | <etapa> | <dono e confirmação observável> | <condição, não só uma flag> | <comportamento> |
 
 Identidade da execução: `<como rejeitar conclusão antiga>`. Para interface, referência:
-`<spec §8.3>`. Registre a visibilidade por etapa quando ela atravessar donos.
+`<spec §8.3, versão aprovada, link para o mesmo mapa, guias do projeto>`. Registre a visibilidade por etapa quando ela atravessar donos.
 
 ## 5. Tarefas
 
@@ -181,7 +181,7 @@ arquivo:linha]` ou `[SUPOSTO: o que o falsifica]`. Nenhum `[SUPOSTO:]` pode sust
 implementação: se sustentar, o primeiro passo desta tarefa e medi-lo, e "se der diferente,
 PARE e escale">
 
-**Pronto quando:** <o cenário de aceitação do FR, COPIADO da spec: dado / quando / então. Não
+**Pronto quando:** <se houver interface, IDs lado a lado, controles, gesto e janela de vídeo> <o cenário de aceitação do FR, COPIADO da spec: dado / quando / então. Não
 parafraseie — o worker recebe esta frase literal no briefing. Se não existe cenário para copiar,
 o buraco é na spec, e é lá que se conserta. Tarefa que mexe em detector de texto acrescenta aqui
 a lista de variações e a amostra real de falso positivo (`references/classes-de-erro.md`, classe 17)>
@@ -238,7 +238,7 @@ Só o coordenador roda estes. Nenhum worker.
 1. <integrar as entregas da onda 1 e aceitar cada uma com casos seus>
 2. <conferir que os contratos de §4 não mudaram>
 3. <com ondas em worktrees: integrar o branch de cada onda na ordem de §2.3, com o rebase feito pela onda; suíte por nome depois de cada integração>
-4. <com tarefa de tela e referência visual aprovada: comparação lado a lado de cada uma, gravada em `comparacao-T<n>.md` na pasta do plano. Sem o arquivo de cada tarefa de tela, o front não é integrado nem publicado>
+4. <com interface aprovada, abrir cada `comparacao-T<n>.md` e confrontar os pares medidos com os IDs do mapa no candidato. Ausência, incompatibilidade ou desvio sem aval bloqueia integração e publicação>
 
 ### C2 — depois de S1 (nunca antes)
 1. <aplicar migration>
