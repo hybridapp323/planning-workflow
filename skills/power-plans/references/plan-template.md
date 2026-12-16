@@ -164,6 +164,10 @@ Todo campo que não é cópia 1:1 de uma coluna tem esta tabela, e cada origem u
 Identidade da execução: `<como rejeitar conclusão antiga>`. Para interface, referência:
 `<spec §8.3, versão aprovada, link para o mesmo mapa, guias do projeto>`. Registre a visibilidade por etapa quando ela atravessar donos.
 
+Para interface, mantenha uma linha literal com motivo real. Use `simples` para ajuste localizado mesmo repetido ou tela simples. Use `independente` para reformulação de várias telas, fluxo de várias etapas e estados, movimento complexo, transições coordenadas, componente compartilhado de grande impacto ou pedido explícito. Liste chaves por estado e variante, original, exceções, ambiente, meios de captura e custo. Reserve a sessão após aceite e correções técnicas e antes da entrega, com modelo indicado ou <MODELO_MEDIA>. O coordenador comprova as correções sem repetir a sessão.
+
+Fidelidade visual: independente | transições coordenadas
+
 ## 5. Tarefas
 
 ### T<n> — <título> · **<Nível>** · <dependências ou "sem dependência">

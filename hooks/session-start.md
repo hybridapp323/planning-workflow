@@ -12,7 +12,7 @@
 
 Protótipo, investigação e pergunta ("dá pra…?", "como funciona…?") não abrem spec nem plano: responda ou construa o protótipo. Pergunta sobre algo quebrado ("por que não disparou?") é bug.
 
-**Interface, inclusive no caminho direto.** Antes de desenhar, planejar, revisar ou implementar, abra o guia de design do projeto e siga seus links. O protótipo aprovado define o resultado. Só a técnica pode mudar sem nova decisão. Aceite exige pares do mesmo estado lado a lado e movimento quadro a quadro.
+**Interface, inclusive no caminho direto.** Antes de desenhar, planejar, revisar ou implementar, abra o guia de design do projeto e siga seus links. O protótipo aprovado define o resultado. Só a técnica pode mudar sem nova decisão. Aceite exige pares do mesmo estado lado a lado e movimento quadro a quadro. Interface grande, movimento complexo ou pedido explícito exige o Verificador de Fidelidade Visual de `orchestrating-execute` uma vez ao final. Ajuste simples fica com o coordenador.
 
 **O caminho leve corta documento, nunca pergunta.** Decisão de produto (muda o que o usuário vê, o dado gravado ou o custo) é do usuário; decisão técnica você toma e avisa, mantendo os portões do projeto. Antes do caminho leve, conte as decisões de produto ocultas (dado existente, quem mais usa, erro). Nenhuma: faça. Poucas e independentes: pergunte todas numa mensagem com recomendação e siga direto. Muitas ou em cadeia: `spec-interview`. Capacidade nova com custo, limite ou falha próprios é sempre escopo aberto, mesmo em pedido de uma linha ("adiciona login").
 

@@ -116,7 +116,7 @@ Condição que vale (uma das três): `<referência aprovada e exercitada pelo us
 decisões visuais fechadas na entrevista, listadas abaixo | referência dispensada pelo usuário
 porque …>`.
 
-**Com aprovação, o protótipo define a interface.** Registre original, versão, variantes, guia visual lido e decisões do §9 que autorizam desvios. Atualize se o aprovado mudar. Vincule o mapa existente ou preencha abaixo, sem manter duas cópias. Marque no protótipo as peças que a demonstração apenas simula.
+**Com aprovação, o protótipo define a interface.** Registre original, versão, variantes, guia visual lido e decisões do §9 que autorizam desvios. Atualize se o aprovado mudar. Vincule o mapa existente ou preencha abaixo, sem manter duas cópias. Marque no protótipo as peças que a demonstração apenas simula. Por ID indique reprodução fiel, representação nativa ou adaptação aprovada. Delimite o que pode variar por plataforma, o que permanece obrigatório e o vínculo com a decisão. A simulação de um material não altera o contrato de tamanho, gesto ou movimento.
 
 | ID / FR | Região, estado e gatilho | Medida e origem | Controle real por plataforma | Movimento e prova |
 | --- | --- | --- | --- | --- |

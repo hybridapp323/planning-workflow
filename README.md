@@ -32,7 +32,7 @@ decisão técnica o agente toma e avisa.
 - **`orchestrating-execute`**: executa o plano. Portão de atribuição de modelo, laço de ondas com
   aceite do coordenador por tarefa, comparação de tela com a referência aprovada como trava da
   integração, um gate por plano em rodada única, advisor de rumo com registro. Usa a skill
-  `orchestration` do Orca para a mecânica.
+  `orchestration` do Orca para a mecânica. Em interfaces grandes ou com movimento complexo, o [Verificador de Fidelidade Visual](skills/orchestrating-execute/references/fidelidade-visual.md) navega e captura por conta própria uma vez após as correções técnicas. Modelo indicado pelo usuário ou o de tarefas médias. O coordenador resolve e comprova os achados. Ajustes simples seguem com ele.
 - **`systematic-debugging`**: causa raiz antes de conserto, em quatro fases.
 
 São genéricas de propósito. As regras de cada repositório saem do `CLAUDE.md` / `AGENTS.md` dele e
@@ -58,6 +58,7 @@ Os scripts que sustentam o fluxo são os seguintes.
 
 | Script | Faz |
 | --- | --- |
+| `skills/power-plans/scripts/visual_review.py` | Confere classificação, parecer único, cobertura, pares e fechamento antes de entregar |
 | `skills/power-plans/scripts/plan-lint.py` | Confere o plano contra a spec e contra o repositório: requisito sem tarefa, caminho e linha que não existem, tarefa sem critério de pronto, célula vazia, arquivo com dois donos |
 | `skills/orchestrating-execute/scripts/triagem.py` | Confere versão de partida e compara identificadores dos pareceres com os da triagem, mesmo com leitores paralelos |
 | `scripts/check-skills.sh` | Recusa `SKILL.md` acima do teto ou que cite arquivo inexistente. Roda no `pre-commit` (`.githooks/`) |

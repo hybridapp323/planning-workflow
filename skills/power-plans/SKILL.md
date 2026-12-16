@@ -54,6 +54,7 @@ Decida antes de escrever e diga ao usuário qual escolheu e por quê (`reference
 - **Na dúvida entre duas escalas reversíveis, a menor** — e suba assim que aparecer risco alto, segundo dono ou contrato novo. Teto: mínimo ~40 linhas; parcial ~200; plano + evidência maior que o diff indica excesso.
 - **Um plano único por tema/subsistema, ondas por trilha.** Não divida um mesmo tema em vários planos em "a fazer": mantenha um único plano em ondas paralelas e escale a verificação por trilha (`references/escala.md`).
 - **Recortar nunca é adiar.** Spec fechada sai planejada inteira neste ciclo (todo `FR` tem tarefa antes de executar). Investigação, viabilidade, criação e aprovação do protótipo precedem o plano. O original aprovado acompanha a execução.
+- Para interface, classifique a entrega conforme `references/plan-template.md`, inclusive em plano parcial ou mínimo. Preveja uma rodada independente quando aplicável, com custo e ambientes. No caminho direto registre no mapa.
 
 O **plano mínimo** (`arquivo:linha`/consulta): (1) causa provada; (2) arquivos; (3) quem mais lê/emite; (4) teste que falha com o fix neutralizado; (5) camada de prova mais barata que exercita o consumidor real; (6) publicação e rollback. Precisou de dois donos ou contrato novo no item 3 → suba.
 

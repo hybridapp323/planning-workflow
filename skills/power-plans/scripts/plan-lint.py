@@ -22,6 +22,7 @@ import json
 import os
 import posixpath
 import re
+import runpy
 import shlex
 import subprocess
 import sys
@@ -2241,6 +2242,13 @@ def lint(caminho, spec_arg, raiz, termos, *, check_dirty_flag=False, no_project_
             spec_info = str(sp)
             texto_spec = ler_spec(sp)
             check_fr(plano, texto_spec, rel)
+
+    visual = "\n".join(line for n, line in enumerate(plano.linhas, 1) if n not in plano.cercado)
+    if re.search(r"(?im)^Fidelidade visual:|\[Mapa visual\]\(|protótipo aprovado|referência visual aprovada", visual + "\n" + texto_spec):
+        try:
+            runpy.run_path(str(Path(__file__).with_name("visual_review.py")))["decision"](visual)
+        except ValueError as exc:
+            rel.add("fidelidade-visual", 0, str(exc), severidade=ERRO)
 
     check_excecoes(plano, texto_spec, rel)
 

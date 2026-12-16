@@ -14,7 +14,7 @@ mesmo worker e nenhuma rodada de revisor.
 
 **Se a revisão inclui interface aprovada**, entregue ao leitor o guia de design, o original e os
 pares do candidato. Ele abre os dois lados e registra IDs, medidas e janelas conferidas. Falta de
-cobertura ou divergência sem aval bloqueia. O relatório do executor sozinho não prova fidelidade.
+cobertura ou divergência sem aval bloqueia. O relatório do executor sozinho não prova fidelidade. A leitura técnica não substitui a sessão independente prevista em `references/fidelidade-visual.md`. Aguarde essa etapa antes da entrega.
 
 **Aceite não herda o alcance declarado pelo teste.** Confira quais peças ele simula e
 se alguma delas é justamente a fronteira sob risco. Etapas assíncronas executadas juntas

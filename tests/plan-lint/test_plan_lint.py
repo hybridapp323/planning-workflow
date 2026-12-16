@@ -232,6 +232,11 @@ class PlanoLimpo(Asserts):
 
 
 class Defeitos(Asserts):
+    def test_visual_decision(self):
+        text = LIMPO + "\nProtótipo aprovado.\n"
+        self.assertAchou(rodar(text)[1], "fidelidade-visual")
+        self.assertSem(rodar(text + "Fidelidade visual: simples | ajuste de cor")[1], "fidelidade-visual")
+
     def test_fr_ausente_nao_casa_em_fr10(self):
         code, d = rodar(re.sub(r"\bFR-1\b", "FR-9", LIMPO))
         self.assertEqual(code, 1)
@@ -932,7 +937,7 @@ class AprimoramentosV2(Asserts):
             "### T2 — gama · **Média** · depende de T1",
             "### T2 — Comparar tela com protótipo aprovado · **Média** · depende de T1",
         )
-        code, d = rodar(t_ok)
+        code, d = rodar(t_ok + "\nFidelidade visual: simples | tela isolada")
         self.assertEqual(code, 0, d["achados"])
         self.assertSem(d, "prototipo-no-plano")
 

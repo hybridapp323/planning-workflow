@@ -10,6 +10,7 @@ Referência da skill `orchestrating-execute`. Leia antes de criar o primeiro ter
 | --- | --- | --- |
 | Complexa | você escolhe entre os listados | só se nomeado; senão você decide por tarefa |
 | Média | você escolhe entre os listados | só se nomeado; senão você decide por tarefa |
+| Verificador de Fidelidade Visual (quando indicado) | nomeado para o papel ou o de Média, confirme visão e ferramentas antes de executar | nomeado ou o de Média |
 | Baixa | você escolhe entre os listados | só se nomeado; senão você decide por tarefa |
 | Gate / Advisor | o nomeado; sem nome, o mais forte dos listados | o nomeado; sem nome, o mais alto que o CLI aceita |
 | Coordenador de onda | você escolhe entre os listados (só com ondas em worktrees separadas) | |

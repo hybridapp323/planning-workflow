@@ -98,7 +98,7 @@ cron virado tarefa de backlog; o usuário teve de pedir de novo.
    Se o projeto não tem pastas de estado, pergunte uma vez se quer adotá-las; sem resposta,
    siga a convenção que existe.
 3. Commite com caminhos explícitos.
-   **Interface aprovada.** Antes do commit, abra os pares do candidato, confira todos os IDs
+   **Interface aprovada.** Cobre também o fechamento de `references/fidelidade-visual.md` quando independente. Não repita a rodada. Antes do commit, abra os pares do candidato, confira todos os IDs
    e medidas de `comparacao-T<n>.md` conforme `references/aceite.md`. Sem prova, não feche.
 4. Responda os portões de entrega do projeto, sem esperar o usuário perguntar. Se o projeto entrega por bundle ou build nativo, diga sim ou não para cada um.
 5. Atualize a documentação que este projeto exige atualizar no mesmo commit.

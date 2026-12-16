@@ -139,7 +139,7 @@ credencial colada>.
    abra o original e o guia visual do projeto. Refaça o percurso do §8.3 aos IDs de cada
    `Pronto quando`. Verifique controles reais por plataforma, primeiro toque e transições.
    Exija capturas por estado antes do despacho e comparação lado a lado com vídeos alinhados
-   antes de integrar e publicar. ID sem tarefa ou prova específica bloqueia.
+   antes de integrar e publicar. ID sem tarefa ou prova específica bloqueia. Confira a classificação de fidelidade contra a entrega inteira e cobre a rodada independente se aplicável, inclusive sem gate técnico.
 10. DECISÕES DE PRODUTO. Aponte como bloqueante toda escolha ainda aberta na spec ou no plano, inclusive as reabertas pela revisão ou adiadas para a execução.
 
 Antes da tabela de achados, entregue a cobertura obrigatória das classes críticas (uma linha por
