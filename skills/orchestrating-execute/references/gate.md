@@ -89,15 +89,28 @@ contraprova na versão final. Repita a conferência para fechar a lista. Se houv
 gate, passe só a seção correspondente, com a tabela e o cabeçalho. Escape `|` internos com barra
 invertida. Nunca use a própria tabela como fonte dos IDs originais.
 
-**Segunda rodada, só com autorização explícita do usuário.** Você só a propõe quando entrou
-mudança grande que o plano não previa e que não nasceu de achado do gate (tarefa nova, escopo
-novo, mudança de arquitetura), com o delta em uma linha; autorizada, a rodada é só sobre o delta.
+**Segunda rodada, só com autorização explícita do usuário — PROIBIDO inventar gate extra.**
+Você só propõe uma rodada extra quando entrou mudança grande que o plano não previa e que não nasceu de achado do gate (tarefa nova, escopo novo, mudança de arquitetura), com o delta em uma linha; autorizada, a rodada é só sobre o delta.
 **Correção de achado nunca é superfície nova**, mesmo quando cria módulo, muda contrato ou passa
 por arquivo que o gate não leu: foi o gate que a pediu, e quem a prova é o teste e o E2E. Esse era
 o furo da regra anterior, que aceitava "módulo novo" ou "contrato alterado" como motivo: a
 correção estrutural que esta skill exige (um ponto de estrangulamento) quase sempre cria um ou
 outro. Relatado pelo usuário em 27/09/2026: 8 rodadas extras de gate, e o tempo delas, pelo laço
 gate → correção → gate.
+
+**Armadilha do laço autoalimentado (medido em 17/12/2026):** um ciclo cujo plano previa **um único
+gate** fatiado em três leitores rodou **seis rodadas extras de revisão adversarial** (R2 a R7)
+atrás de um carimbo `APROVA` que o plano proibia exigir, e as reprovações dessas rodadas extras
+dispararam o freio técnico e consultas extras de advisor — mesmo com dezenas de milhares de testes,
+validação ponta a ponta em laboratório e ambiente de homologação já verdes. Cada nova rodada
+adversarial fabricava novas variações de borda sem convergir.
+
+- **Nunca** interprete instrução inicial genérica ("faça revisão adversarial", "quando o candidato
+  for aprovado sem regressões, abra o PR") nem frase do parecer do revisor ("recomendo repetir o
+  gate antes do PR") como aval para uma 2ª rodada de gate.
+- **Nunca** rode gate que não esteja literalmente listado no plano. Após a única rodada prevista,
+  o trabalho volta 100% para corrigir os achados reais com testes e focar nos testes verdes em
+  suíte, laboratório e homologação — fechando pelo aceite do coordenador.
 
 Quantos gates: **um por plano**, antes do primeiro passo irreversível, sobre tudo que foi
 integrado até ali. Um segundo só quando existe um segundo passo irreversível com superfície

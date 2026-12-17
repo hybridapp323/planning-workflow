@@ -34,12 +34,15 @@ Só nestes três pontos, e em nenhum outro:
 2. **Um achado ou uma escalação contradiz um contrato congelado ou uma afirmação de carga do
    plano.** Isso é redesenho, e redesenho no meio da execução é onde a pressa erra. Chame antes
    de reescrever o contrato.
-3. **Um freio técnico disparou:** segunda reprovação da mesma família ou limite de candidatas,
-   tentativas ou esforço do plano/runner. Suspenda novos candidatos e gastos do lote; consulte
-   automaticamente o advisor do gate sobre causa, mecanismo e instrumento. O coordenador
-   retoma dentro da spec/autorização depois de contraprova offline, sem perguntar ao usuário
-   só pela contagem. Se a saída exigir requisito novo, aceite de residual, ação não autorizada
-   ou saldo pago adicional, essa decisão continua com o usuário.
+3. **Um freio técnico disparou:** segunda falha repetida da mesma família em testes reais,
+   laboratório/E2E ou passos previstos no plano, ou limite de candidatas, tentativas ou esforço do
+   plano/runner. Suspenda novos candidatos e gastos do lote; consulte automaticamente o advisor do
+   gate sobre causa, mecanismo e instrumento. O coordenador retoma dentro da spec/autorização
+   depois de contraprova offline, sem perguntar ao usuário só pela contagem. **Nunca** dispare
+   rodadas extras de gate adversarial para acionar ou "fechar" o freio técnico: se a única rodada
+   do gate previsto já ocorreu, a saída do advisor é validada pelo coordenador em suítes reais e
+   laboratório/E2E, nunca por outro gate. Se a saída exigir requisito novo, aceite de residual, ação
+   não autorizada ou saldo pago adicional, essa decisão continua com o usuário.
 
 O que NÃO é advisor, mesmo quando parece decisão importante:
 

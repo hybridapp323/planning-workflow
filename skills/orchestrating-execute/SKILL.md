@@ -38,8 +38,8 @@ sozinho: releia a referência da fase em que você está antes de continuar.
 2. **O irreversível é seu.** Git, mudança de schema, deploy e publicação são do coordenador. Worker não roda git.
 3. **Aceite cada operação crítica pelo efeito.** Peça estado inicial, mudança e resultado observado. Varie o caso e confira o destino real.
 4. **Interface aprovada.** Abra o guia de design local e o original antes do despacho. No aceite, confronte os pares de cada ID. Arquivo presente com prova incompleta bloqueia integração e publicação. Antes de distribuir modelos, confira a classificação e prepare o Verificador de Fidelidade Visual de `references/fidelidade-visual.md`.
-5. **Um gate, uma rodada.** `BLOQUEIA` vira triagem e correção com teste; o gate não roda de novo sem aval explícito do usuário.
-6. **Rumo:** decisão de negócio vai ao usuário (com recomendação). Freio técnico (2ª reprovação da mesma família, limite de candidatas/tentativas) vai ao advisor, no modelo do gate, com registro `ADV-n`.
+5. **Proibido gate extra fora do plano.** Só rode os gates explicitamente previstos no plano, cada um em **uma única rodada**. Após `BLOQUEIA`/`REPROVA`, corrija com testes e prove verde na suíte e no laboratório/E2E pelo coordenador: **nunca** dispare R2, R3… de revisão adversarial nem espere novo carimbo `APROVA` do revisor sem aval explícito do usuário para aquela nova rodada.
+6. **Rumo:** decisão de negócio vai ao usuário (com recomendação). Freio técnico (2ª falha real da mesma família em testes/E2E/lab, ou limite de candidatas/tentativas) vai ao advisor, no modelo do gate, com registro `ADV-n` — nunca cria nem justifica nova rodada de gate.
 7. **Espera longa é visível.** Em espera > 15 min, avise em uma linha o que espera, de quem e quando olha de novo, e adiante o que não depende dela.
 8. **Sonda externa não se adia em silêncio.** Se o usuário adiar medição externa antes do código, registre o que fica sem prova e marque `[SUPOSTO:]` nas tarefas dependentes.
 9. **Reparo é do modelo da tarefa.** Conserte no aceite só o trivial sem decisão de comportamento; o resto volta ao worker no mesmo terminal.
@@ -119,7 +119,9 @@ sozinho: releia a referência da fase em que você está antes de continuar.
 - **PASSA** permite o passo previsto. **BLOQUEIA** exige conferir IDs e versão antes do reparo
   com `scripts/triagem.py` (`references/gate.md`). Antes de avançar, confira a prova por ID,
   os outros caminhos da mesma regra e o conjunto corrigido. Aproveite a revisão prevista do PR
-  para o que mudou. Falha volta para correção via `systematic-debugging`, sem repetir o gate.
+  para o que mudou. Falha volta para correção via `systematic-debugging`, **jamais** repetindo
+  o gate (nem se o parecer pedir "nova revisão" nem por leitura elástica de "PR sem regressões":
+  quem fecha a correção é o teste verde, o laboratório/E2E e o aceite do coordenador).
 - **Fidelidade visual independente** (`references/fidelidade-visual.md`). Mesmo sem gate, após aceite e correções técnicas e antes de integrar definitivamente ou publicar, despache uma única sessão limpa quando indicada. Só o coordenador corrige e comprova. O revisor nunca penaliza controle nativo por limitação do protótipo e audita o inverso (peça customizada onde o guia exige nativo). Exija o fechamento automático.
 - **Trava pós-revisão de PR (`references/gate.md`):** qualquer correção nascida de revisão de PR que
   altere lógica de produção ou contrato exige **conferência cruzada de funções/rotinas irmãs** e
