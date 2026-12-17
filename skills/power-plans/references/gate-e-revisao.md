@@ -26,7 +26,9 @@ ele guarda só acontece depois de o gate ter rodado e de as correções aceitas 
 no E2E. **BLOQUEIA não pede segunda rodada; pede correção com teste**, e teste que reprova volta
 para correção, nunca para o gate. Escreva isso no plano com essas
 palavras: "C<z> não acontece sem a aprovação do gate" é a frase que faz o executor chamar o
-revisor de novo até ouvir PASSA.
+revisor de novo até ouvir PASSA. **Proibido gate extra fora do plano:** durante a execução, um
+gate extra ou nova rodada só existe como exceção quando o coordenador identificar mudança grande
+de escopo, explicar o motivo ao usuário e receber autorização explícita antes.
 
 **O plano declara o modelo e orçamento do advisor, sem agendar consulta.** Use o mesmo modelo
 e esforço da linha `Gate / Advisor`. Além de mecanismo/contrato, limite técnico de candidatas,

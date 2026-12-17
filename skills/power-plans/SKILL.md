@@ -91,8 +91,8 @@ O **plano mínimo** (`arquivo:linha`/consulta): (1) causa provada; (2) arquivos;
 
 ## 5. Gate e advisor
 
-- **Um gate por plano**, sobre o candidato integrado, antes do primeiro passo irreversível (em entregas grandes > ~50 arquivos ou múltiplas superfícies, fatiado em leitores paralelos por superfície com livro de cobertura 100%). Segundo gate só com segundo passo irreversível de superfície própria ou produção em etapas declarada. Nunca um por onda; mínima e parcial sem gate.
-- Gate é tarefa com nível, dono e `"bloqueia C<z>"` no título; `BLOQUEIA` pede correção com teste, não segunda rodada.
+- **Um gate por plano**, sobre o candidato integrado, antes do primeiro passo irreversível (em entregas grandes > ~50 arquivos ou múltiplas superfícies, fatiado em leitores paralelos por superfície com livro de cobertura 100%). Segundo gate só com segundo passo irreversível de superfície própria ou produção em etapas declarada. Nunca um por onda; mínima e parcial sem gate. **Gate extra fora do plano é proibido**: na execução só roda rodada extra em exceção de grande mudança de escopo, depois de o coordenador explicar o motivo e receber autorização explícita do usuário.
+- Gate é tarefa com nível, dono e `"bloqueia C<z>"` no título; `BLOQUEIA` pede correção com teste e validação pelo coordenador (suíte/E2E/lab), nunca segunda rodada automática. Jamais escreva "C<z> não acontece sem a aprovação do gate".
 - Declare `Gate / Advisor` na tabela de níveis e em §7 registre aceitação observável, freio de tentativas/patinação (sem teto de tokens) e saldo pago autorizado num estado corrente único. Revisão da spec/plano nunca entra no grafo.
 
 ## 6. Fecho do plano

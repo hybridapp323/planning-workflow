@@ -89,9 +89,9 @@ contraprova na versão final. Repita a conferência para fechar a lista. Se houv
 gate, passe só a seção correspondente, com a tabela e o cabeçalho. Escape `|` internos com barra
 invertida. Nunca use a própria tabela como fonte dos IDs originais.
 
-**Segunda rodada, só com autorização explícita do usuário — PROIBIDO inventar gate extra.**
-Você só propõe uma rodada extra quando entrou mudança grande que o plano não previa e que não nasceu de achado do gate (tarefa nova, escopo novo, mudança de arquitetura), com o delta em uma linha; autorizada, a rodada é só sobre o delta.
-**Correção de achado nunca é superfície nova**, mesmo quando cria módulo, muda contrato ou passa
+**Gate extra fora do plano é PROIBIDO — única exceção: mudança grande de escopo autorizada antes.**
+Só existe gate extra ou segunda rodada em **exceção**: quando o coordenador julgar que o escopo mudou muito fora do que o plano previa (tarefa nova, escopo novo, mudança de arquitetura que não nasceu de achado do gate), explicar claramente o motivo e o delta ao usuário e receber **autorização explícita antes** de rodar; autorizada, a rodada cobre só o delta.
+**Correção de achado nunca é mudança de escopo**, mesmo quando cria módulo, muda contrato ou passa
 por arquivo que o gate não leu: foi o gate que a pediu, e quem a prova é o teste e o E2E. Esse era
 o furo da regra anterior, que aceitava "módulo novo" ou "contrato alterado" como motivo: a
 correção estrutural que esta skill exige (um ponto de estrangulamento) quase sempre cria um ou
