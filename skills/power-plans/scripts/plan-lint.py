@@ -53,6 +53,7 @@ SEVERIDADE = {
     "registro-invalido": ERRO,
     "excecao-sem-decisao": ERRO,
     "revisao-no-grafo": ERRO,
+    "frase-aprovacao-gate": ERRO,
     "prototipo-no-plano": ERRO,
     "modelo-nomeado": ERRO,
     "checkout-sujo-em-ownership": ERRO,
@@ -116,6 +117,19 @@ META_PROTOTIPO_PLANO_RE = re.compile(
 PROTOTIPO_PATH_RE = re.compile(r"(?:^|/)prot[oó]tipos?(?:/|$|[._-])", re.IGNORECASE)
 PROTOTIPO_CONSUMO_TITULO_RE = re.compile(
     r"\b(?:compar\w*|captur\w*|seguir|segue|fiel\s+ao|basead[oa]\s+no|contra\s+o|aprovad[oa])\b",
+    re.IGNORECASE,
+)
+FRASE_APROVACAO_GATE_RE = re.compile(
+    r"(?:"
+    r"\b(?:n[aã]o|nunca|jamais)\s+(?:acontece|avan[cç]a|segue|publica|roda|deploya|executa|sobe|inicia)\s+sem\s+(?:a\s+)?aprova[cç][aã]o\s+do\s+gate\b"
+    r"|\b(?:bloquead[oa]|travad[oa]|aguarda(?:ndo)?|depende(?:ndo)?)\s+(?:at[eé]\s+(?:a\s+)?|d?a\s+|de\s+)?aprova[cç][aã]o\s+do\s+gate\b"
+    r"|\b(?:s[oó]|apenas|somente)\s+(?:acontece|avan[cç]a|segue|publica|roda|deploya|sobe|ap[oó]s|depois\s+d[ae]|com)\s+(?:(?:ap[oó]s|depois\s+d[ae]|com)\s+)?(?:a\s+)?aprova[cç][aã]o\s+do\s+gate\b"
+    r"|\b(?:exige|requer|aguarda)\s+(?:novo\s+)?(?:veredito\s+|carimbo\s+)?(?:PASSA|APROVA(?:_PR)?)\s+do\s+gate\b"
+    r")",
+    re.IGNORECASE,
+)
+META_FRASE_GATE_RE = re.compile(
+    r"\b(?:jamais|nunca|n[aã]o|proibid[oa]|evite)\s+(?:escreva|escrever|use|usar|coloque|colocar)\b",
     re.IGNORECASE,
 )
 PROTOTIPO_ACAO_RE = re.compile(
@@ -2011,6 +2025,21 @@ def check_comandos(plano, repo, planejados, rel, ignore_paths=()):
                 _checa_tokens_comando(toks, cwd, n, repo, planejados, rel, ignore_paths)
 
 
+def check_frase_aprovacao_gate(plano, rel):
+    """Bloqueia prosa que condiciona avanço/deploy a novo carimbo PASSA/aprovação do gate."""
+    for n, ln in plano.prosa():
+        if META_FRASE_GATE_RE.search(ln):
+            continue
+        m = FRASE_APROVACAO_GATE_RE.search(ln)
+        if m:
+            rel.add(
+                "frase-aprovacao-gate",
+                n,
+                f"não condicione avanço/deploy à aprovação do gate («{m.group(0)}»); "
+                "escreva que o gate roda uma vez e as correções são aprovadas na suíte e em laboratório/homologação",
+            )
+
+
 def check_placeholders(plano, rel):
     for n, ln in plano.prosa():
         sem_crase = CRASE_RE.sub("", ln)
@@ -2260,6 +2289,7 @@ def lint(caminho, spec_arg, raiz, termos, *, check_dirty_flag=False, no_project_
     check_lido_e_linhas(plano, repo, rel, vistos=vistos_linhas, ignore_paths=ignore_paths)
     arquivos_tarefas = check_tarefas_e_donos(plano, repo, own_info, rel)
     check_s0_e_modelos(plano, rel)
+    check_frase_aprovacao_gate(plano, rel)
     check_prototipo_no_plano(plano, own_info, rel)
     check_registro_ciclo(plano, rel)
     check_comandos(plano, repo, own_info["planejados"], rel, ignore_paths=ignore_paths)

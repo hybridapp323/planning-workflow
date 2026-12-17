@@ -35,11 +35,11 @@ sozinho: releia a referência da fase em que você está antes de continuar.
 ## Regras que valem a execução inteira
 
 1. **O time é do usuário, a distribuição é sua.** O usuário só lista os modelos; você decide tarefa e esforço sem perguntar, reparos inclusive. Nunca introduza modelo fora da lista: sem cobertura, pergunte.
-2. **O irreversível é seu.** Git, mudança de schema, deploy e publicação são do coordenador. Worker não roda git.
+2. **O coordenador é o engenheiro-chefe; o irreversível é seu.** Você decide o que entra, o que vira backlog e o que escala ao usuário. Git, mudança de schema, deploy e publicação são seus (worker não roda git). **Homologação e laboratório rodam automaticamente; deploy em produção NUNCA é padrão** — só ocorre sob instrução explícita do usuário no pedido.
 3. **Aceite cada operação crítica pelo efeito.** Peça estado inicial, mudança e resultado observado. Varie o caso e confira o destino real.
 4. **Interface aprovada.** Abra o guia de design local e o original antes do despacho. No aceite, confronte os pares de cada ID. Arquivo presente com prova incompleta bloqueia integração e publicação. Antes de distribuir modelos, confira a classificação e prepare o Verificador de Fidelidade Visual de `references/fidelidade-visual.md`.
-5. **Proibido gate extra fora do plano.** Só rode os gates explicitamente previstos no plano, cada um em **uma única rodada**. Após `BLOQUEIA`/`REPROVA`, corrija com testes e valide verde na suíte e no laboratório/E2E pelo coordenador — **nunca** dispare R2, R3… de revisão adversarial nem espere novo carimbo `APROVA`. Gate extra só existe como **exceção**, quando o coordenador julgar que o escopo mudou muito fora do plano, explicar o motivo ao usuário e receber autorização explícita antes.
-6. **Rumo:** decisão de negócio vai ao usuário (com recomendação). Freio técnico (2ª falha real da mesma família em testes/E2E/lab, ou limite de candidatas/tentativas) vai ao advisor, no modelo do gate, com registro `ADV-n` — nunca cria nem justifica nova rodada de gate.
+5. **Proibido gate extra fora do plano.** Só rode os gates previstos no plano, cada um em **uma única rodada**. Sequência fixa: **gate roda uma vez → triagem de engenheiro-chefe e correções com teste → aprovação na suíte, laboratório e homologação → deploy** (produção só se o usuário pediu). **Nunca** dispare R2, R3… nem espere carimbo `APROVA` do gate. Gate extra só existe como **exceção**, quando o escopo mudar muito fora do plano, após explicar o motivo e receber autorização explícita do usuário.
+6. **Rumo e limite do advisor:** decisão de negócio ou expansão de escopo vai ao usuário (com recomendação). Freio técnico (2ª falha real da mesma família em testes/E2E/lab, ou limite de candidatas/tentativas) vai ao advisor, no modelo do gate, com registro `ADV-n`. **O advisor não tem poder de pedir gate extra, exigir carimbo `APROVA` nem ampliar escopo**: só sugere o menor mecanismo seguro dentro do escopo atual; o coordenador descarta recomendações fora desse limite.
 7. **Espera longa é visível.** Em espera > 15 min, avise em uma linha o que espera, de quem e quando olha de novo, e adiante o que não depende dela.
 8. **Sonda externa não se adia em silêncio.** Se o usuário adiar medição externa antes do código, registre o que fica sem prova e marque `[SUPOSTO:]` nas tarefas dependentes.
 9. **Reparo é do modelo da tarefa.** Conserte no aceite só o trivial sem decisão de comportamento; o resto volta ao worker no mesmo terminal.
@@ -48,7 +48,7 @@ sozinho: releia a referência da fase em que você está antes de continuar.
 
 ## 1. Preflight
 
-- **Perfil e regras do projeto primeiro:** leia `CLAUDE.md` / `AGENTS.md` e **`.claude/plan-profile.md` (se existir)** antes de qualquer despacho.
+- **Perfil, regras e memória do projeto primeiro:** leia `CLAUDE.md` / `AGENTS.md`, **`.claude/plan-profile.md` (se existir)** e a **memória unificada do projeto** (quando disponível) antes de qualquer despacho. Em correção de defeito reproduzível em runtime, capture a **prova vermelha na base** em C0 antes de despachar workers.
 - Leia o plano inteiro: precisa ter nível por tarefa, matriz de ownership, contratos literais, grafo com passos do coordenador e `Pronto quando` copiado da spec. Faltou um → pare e volte para `power-plans`.
 - **Rode `plan-lint.py <plano> --spec <spec> --check-dirty`** (da pasta de `power-plans`): valida o perfil do projeto, acusa âncoras deslocadas e cruza `git status` do checkout contra a matriz de ownership antes do primeiro despacho.
 - Tarefa do grafo que revisa o próprio plano não é execução: pule e diga que pulou.
@@ -116,12 +116,7 @@ sozinho: releia a referência da fase em que você está antes de continuar.
   superfície** (Banco/Schema · Servidor/Workers · Interface · Provas/Scripts), cada um no seu
   terminal visível do Orca com **livro de cobertura** (`arquivo | modo | status`) conferido pelo
   coordenador contra **100% de `git diff --name-only`** (`references/gate.md`).
-- **PASSA** permite o passo previsto. **BLOQUEIA** exige conferir IDs e versão antes do reparo
-  com `scripts/triagem.py` (`references/gate.md`). Antes de avançar, confira a prova por ID,
-  os outros caminhos da mesma regra e o conjunto corrigido. Aproveite a revisão prevista do PR
-  para o que mudou. Falha volta para correção via `systematic-debugging`, **jamais** repetindo
-  o gate (nem se o parecer pedir "nova revisão" nem por leitura elástica de "PR sem regressões":
-  quem fecha a correção é o teste verde, o laboratório/E2E e o aceite do coordenador).
+- **PASSA** segue para a validação final prevista. **BLOQUEIA** exige conferir IDs e versão com `scripts/triagem.py` (`references/gate.md`) e aplicar a **triagem de engenheiro-chefe em 3 baldes**: (a) **corrigir agora** (regressão do PR, falha de teste/lab/homologação, risco grave de dado/privacidade ou contrato quebrado do plano), (b) **backlog/adiar** (bug pré-existente sem sintoma ativo ou paráfrase sintética de borda inventada pelo revisor) e (c) **escalar ao usuário** antes de agir (reescrita arquitetural não prevista ou expansão de escopo). Aproveite a revisão prevista do PR para o que mudou. Falha volta para correção via `systematic-debugging`, **jamais** repetindo o gate: quem fecha a correção e libera o deploy é a suíte, o laboratório/homologação e o aceite do coordenador.
 - **Fidelidade visual independente** (`references/fidelidade-visual.md`). Mesmo sem gate, após aceite e correções técnicas e antes de integrar definitivamente ou publicar, despache uma única sessão limpa quando indicada. Só o coordenador corrige e comprova. O revisor nunca penaliza controle nativo por limitação do protótipo e audita o inverso (peça customizada onde o guia exige nativo). Exija o fechamento automático.
 - **Trava pós-revisão de PR (`references/gate.md`):** qualquer correção nascida de revisão de PR que
   altere lógica de produção ou contrato exige **conferência cruzada de funções/rotinas irmãs** e
@@ -136,7 +131,8 @@ sozinho: releia a referência da fase em que você está antes de continuar.
   escalação contradiz contrato congelado ou afirmação de carga; ou um freio técnico disparou. Uma
   consulta por veredito ou episódio, como task `ADV-n`, com o brief dizendo a direção que você
   pretende. Registre no documento do ciclo o que ele recomendou, o que você decidiu e a
-  divergência, e mostre toda divergência ao usuário. A palavra final é sua; sem rastro, não.
+  divergência, e mostre toda divergência ao usuário. O advisor nunca manda rodar gate extra nem
+  amplia escopo; a palavra final é do engenheiro-chefe (com rastro).
 
 ## 6. Medição que decide
 

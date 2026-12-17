@@ -8,7 +8,7 @@ Descubra no `CLAUDE.md` / `AGENTS.md` do projeto o que não se delega. Quase sem
 
 - git: `add` com caminhos explícitos, `commit`, `push`;
 - aplicar mudança de schema;
-- deploy de função ou serviço;
+- deploy de função ou serviço (**homologação e laboratório rodam automaticamente; produção NUNCA é padrão** — só mediante instrução explícita do usuário no pedido);
 - publicação para usuário.
 
 Estes são os passos que definem onde as ondas quebram. Se você se pegar delegando um deles, o grafo do plano estava errado, não o projeto.

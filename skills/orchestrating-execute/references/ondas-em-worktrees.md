@@ -15,9 +15,12 @@ e proponha um coordenador secundário por trilha (`power-plans`, *Ondas são tri
 Não execute as camadas em silêncio.
 
 **O brief do coordenador de onda** leva o plano, a onda dele, a tabela de papéis copiada do plano,
-a atribuição de modelos já decidida (ele não roda o portão de atribuição de novo) e esta skill: ele roda o laço de ondas para a própria onda, com o mesmo aceite e o mesmo fechamento
-de terminais. Commita só no branch dele; não publica nada (homologação inclusive), não aplica
-migração, não escreve em dado e não integra na branch principal.
+a atribuição de modelos já decidida (ele não roda o portão de atribuição de novo) e esta skill: ele
+roda o laço de ondas **somente offline** na worktree dele (em trilhas com 3+ tarefas), com o mesmo
+aceite e fechamento de terminais. Commita só no branch dele; **nunca** edita contratos congelados,
+não abre PR, não publica nada (laboratório, homologação ou produção), não aplica migração, não
+escreve em dado e não integra na branch principal. O principal integra e roda a costura real entre
+trilhas.
 
 **A entrega, pelo coordenador de onda:**
 

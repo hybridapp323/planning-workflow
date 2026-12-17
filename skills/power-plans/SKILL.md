@@ -35,9 +35,9 @@ Um plano na medida do risco, e nada mais: nenhuma linha de código, nenhuma migr
 | 8. Revisão externa ou commit | `references/gate-e-revisao.md`, `references/external-review.md` |
 | Esqueleto do plano | `references/plan-template.md` |
 
-## 0. Base atualizada e perfil do projeto (antes da Escala)
+## 0. Base atualizada, perfil e memória do projeto (antes da Escala)
 
-Antes da Escala, confira se o checkout está em dia com a branch principal remota (se atrás ou sujo, trabalhe numa worktree limpa dela — `plan-lint.py` reprova base atrasada). Só então leia `CLAUDE.md` / `AGENTS.md` e **`.claude/plan-profile.md` (se existir)**; `plan-lint.py` executa automaticamente o validador do projeto. Sem esses arquivos, pergunte antes de escrever.
+Antes da Escala, confira se o checkout está em dia com a branch principal remota (se atrás ou sujo, trabalhe numa worktree limpa dela — `plan-lint.py` reprova base atrasada). Só então leia `CLAUDE.md` / `AGENTS.md`, **`.claude/plan-profile.md` (se existir)** e a **memória unificada do projeto** (quando disponível); `plan-lint.py` executa automaticamente o validador do projeto. Sem esses arquivos, pergunte antes de escrever.
 
 ## 1. Escala: o menor aparato que ainda prova
 
@@ -74,7 +74,7 @@ O **plano mínimo** (`arquivo:linha`/consulta): (1) causa provada; (2) arquivos;
 - **Nível por tarefa** (complexa, média, baixa) por custo do erro + profundidade de raciocínio, nunca tamanho (empate → suba). Use placeholders `<MODELO_COMPLEXA>`, `<MODELO_MEDIA>`, `<MODELO_BAIXA>`, `<MODELO_GATE>`.
 - **Um arquivo, um dono.** Conflito → junte, parta ou serialize (somente leitura não conflita).
 - **A matriz sai do traçado (§3.1):** uma linha por `FR`, colunas por salto (`nasce → transporta → decide → emite → efeito observável`) com `arquivo:linha` (última coluna leva o arquivo que renderiza e o dono). Entram na matriz: testes existentes travando comportamento alterado (reescrever/renomear, nunca apagar), a **fonte** de arquivos gerados (+ comando regenerador) e linhas `NOVO` citando irmão existente e config descobridora. Procure responsabilidade duplicada entre tarefas.
-- **Contratos congelados em C0** literal em código pelo coordenador: tipos, request/response, chaves, props, fixtures, ordem de eventos e derivação por origem. Operação de escrita exige as **4 respostas** (autorização por dono/recurso, chave de repetição, resposta perdida pós-confirmação, concorrência simultânea). Leia regras entre si e contra o `FR`: contrato nunca é mais restrito que o requisito.
+- **Contratos e linha de base vermelha em C0:** congele contratos literais em código pelo coordenador (tipos, request/response, chaves, props, fixtures, ordem de eventos e derivação por origem). Em correção de defeito reproduzível em runtime, C0 também captura a **prova vermelha na base** antes dos workers para ancorar cada tarefa a um alvo objetivo vermelho → verde. Operação de escrita exige as **4 respostas** (autorização por dono/recurso, chave de repetição, resposta perdida pós-confirmação, concorrência simultânea). Leia regras entre si e contra o `FR`: contrato nunca é mais restrito que o requisito.
 - **Matriz de chave desligada (`references/decompor.md`):** havendo feature flag, liste cada superfície (cliente, admin, workers, crons, webhooks, textos/UI) e só ative por resposta positiva. Efeito novo fora do público exige decisão explícita sobre a exceção e a falha.
 - **`Pronto quando` é cópia literal do cenário da spec** (inclusive em tabelas compactas: colunas `FR` e `Pronto quando` obrigatórias), com a camada de prova mais barata que preserva o mecanismo sob risco (peças reais vs simuladas).
 - **Costura real e realidade de dados (`references/decompor.md`):** exija **1 teste integrado real de costura (sem mocks espelhados)** entre cada fronteira produtor ↔ consumidor semeado com **estado não-virgem** (ex.: versão/epoch > 1, dados legados); arreios locais de dados devem montar **todos os gatilhos ativos** das entidades tocadas sob o **papel real do cliente** (nunca só superusuário); invariantes de cardinalidade ("último X", "único Y") exigem **entidade efêmera isolada**, nunca fixture compartilhada pré-seedada.
@@ -82,7 +82,7 @@ O **plano mínimo** (`arquivo:linha`/consulta): (1) causa provada; (2) arquivos;
 
 ## 4. Grafo
 
-- **Ondas são trilhas, não camadas**, quebrando onde o coordenador age (git, migração, deploy, publicação). Trilha com 2+ tarefas ganha onda paralela com worktree e coordenador secundário quando seguro (senão, §2.1 diz `"Ondas paralelas: não, porque …"`). Dependência cruzada → contrato em C0, ponto de integração ou mover consumidora (não funda trilhas).
+- **Ondas são trilhas, não camadas**, quebrando onde o coordenador age (git, migração, deploy, publicação). Trilha com **3+ tarefas** ganha onda paralela com worktree e coordenador secundário **somente offline** quando seguro (sem editar contratos congelados nem tocar laboratório, homologação, PR ou produção; o principal integra e roda a costura real entre trilhas; quando não seguro, §2.1 diz `"Ondas paralelas: não, porque …"`). Dependência cruzada → contrato em C0, ponto de integração ou mover consumidora (não funda trilhas).
 - Escreva sempre: grafo ASCII, o que roda junto, o que **não** roda junto (com razão) e caminho crítico. Sem teto fixo de workers.
 - **PR/integração intermediária de uma onda SOMENTE quando 100% inerte e sem código provisório descartável**; caso contrário, mantenha entrega única protegida por **gate único fatiado em leitores paralelos por superfície com livro de cobertura 100%** (`references/grafo.md`).
 - **Ordene por dependência de comportamento:** aditivo/inerte → entrega → chave que liga por último (reversível em uma linha). Passo de validação com falha esperada por tarefa futura → reordene.
@@ -92,7 +92,7 @@ O **plano mínimo** (`arquivo:linha`/consulta): (1) causa provada; (2) arquivos;
 ## 5. Gate e advisor
 
 - **Um gate por plano**, sobre o candidato integrado, antes do primeiro passo irreversível (em entregas grandes > ~50 arquivos ou múltiplas superfícies, fatiado em leitores paralelos por superfície com livro de cobertura 100%). Segundo gate só com segundo passo irreversível de superfície própria ou produção em etapas declarada. Nunca um por onda; mínima e parcial sem gate. **Gate extra fora do plano é proibido**: na execução só roda rodada extra em exceção de grande mudança de escopo, depois de o coordenador explicar o motivo e receber autorização explícita do usuário.
-- Gate é tarefa com nível, dono e `"bloqueia C<z>"` no título; `BLOQUEIA` pede correção com teste e validação pelo coordenador (suíte/E2E/lab), nunca segunda rodada automática. Jamais escreva "C<z> não acontece sem a aprovação do gate".
+- Gate é tarefa com nível, dono e `"bloqueia C<z>"` no título; a sequência é **gate roda uma vez → correções dos achados confirmados com teste → aprovação na suíte, laboratório e homologação → deploy/publicação** (produção só sob instrução explícita do usuário; nunca automática). `BLOQUEIA` nunca abre segunda rodada automática. Jamais escreva `"C<z> não acontece sem a aprovação do gate"` (`plan-lint.py` bloqueia essa frase).
 - Declare `Gate / Advisor` na tabela de níveis e em §7 registre aceitação observável, freio de tentativas/patinação (sem teto de tokens) e saldo pago autorizado num estado corrente único. Revisão da spec/plano nunca entra no grafo.
 
 ## 6. Fecho do plano

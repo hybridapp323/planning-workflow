@@ -941,6 +941,31 @@ class AprimoramentosV2(Asserts):
         self.assertEqual(code, 0, d["achados"])
         self.assertSem(d, "prototipo-no-plano")
 
+    # ---- 13. frase-aprovacao-gate ----
+    def test_13_frase_aprovacao_gate_reprova_e_permite_sequencia_correta(self):
+        for ruim in (
+            "C2 não acontece sem a aprovação do gate.",
+            "Deploy bloqueado até aprovação do gate.",
+            "Publicação só após aprovação do gate.",
+            "C2 exige PASSA do gate antes de seguir.",
+        ):
+            with self.subTest(ruim=ruim):
+                texto = sub(LIMPO, "Ondas: W1", f"Ondas: W1\n\n{ruim}")
+                code, d = rodar(texto)
+                self.assertEqual(code, 1)
+                self.assertAchou(d, "frase-aprovacao-gate")
+
+        for ok in (
+            "C2 ocorre após o gate rodar uma vez e as correções passarem na suíte e em laboratório/homologação.",
+            "C2 não exige aprovação do gate; quem aprova o deploy é a suíte e o laboratório.",
+            'Jamais escreva "C2 não acontece sem a aprovação do gate".',
+        ):
+            with self.subTest(ok=ok):
+                texto = sub(LIMPO, "Ondas: W1", f"Ondas: W1\n\n{ok}")
+                code, d = rodar(texto)
+                self.assertEqual(code, 0, d["achados"])
+                self.assertSem(d, "frase-aprovacao-gate")
+
 
 if __name__ == "__main__":
     unittest.main()

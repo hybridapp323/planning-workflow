@@ -16,9 +16,12 @@ segunda opinião; faltou rastro. Por isso a regra de carga desta seção é o re
 **O que o advisor é.** Um agente read-only, no modelo da linha `Gate / Advisor` do portão, que
 recebe a reprovação (ou a escalação), **a direção que você pretende tomar** e as alternativas que
 você descartou, e devolve o critério que discrimina entre elas. Ele não revisa código: isso é o
-gate. Não escreve brief, não corrige, não decide.
+gate. Não escreve brief, não corrige, não decide. **Limites rígidos:** o advisor tem **zero poder
+de pedir gate extra, condicionar avanço a novo carimbo `APROVA` ou propor expansão de escopo /
+reescrita fora do plano**; só recomenda o menor mecanismo seguro dentro do escopo atual. Se o
+parecer ultrapassar esse limite, o engenheiro-chefe **descarta** essa parte e registra o descarte.
 
-> **Gate diz o que está errado. Advisor diz por onde consertar. O coordenador decide.**
+> **Gate diz o que está errado. Advisor diz o menor mecanismo seguro dentro do escopo. O engenheiro-chefe decide.**
 
 Sem a direção pretendida no brief, o advisor refaz o gate, e você paga duas revisões pelo preço
 de nenhuma decisão.

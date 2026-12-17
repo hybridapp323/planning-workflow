@@ -36,9 +36,9 @@ de shell ocultos (`claude -p`, `codex exec` etc.) fora do Orca. Não invente mod
 para fugir do Orca: instruir no brief que o revisor atua apenas em leitura é suficiente (e o
 coordenador mantém a conferência da árvore antes/depois).
 
-    ondas -> aceite por tarefa -> gate (uma vez) -> PASSA:    passo do coordenador
-                                                 -> BLOQUEIA: triagem -> correções com teste -> aceite -> suíte + E2E -> verdes: passo do coordenador
-                                                                                                                 -> falhou: correção -> suíte + E2E
+    ondas -> aceite por tarefa -> gate (uma vez) -> PASSA:    suíte + lab/homologação -> deploy (produção só se pedido)
+                                                 -> BLOQUEIA: triagem engenheiro-chefe -> correções com teste -> aceite -> suíte + lab/homologação -> verdes: deploy (produção só se pedido)
+                                                                                                                                                     -> falhou: correção -> suíte + lab/homologação
 
 Peça a cada leitor um identificador estável no início de cada achado (`B1`, `B2` para bloqueios
 e `R1`, `R2` para ressalvas), seguido de espaço e descrição. O leitor declara o total de cada
@@ -56,9 +56,7 @@ classe, incluindo as ressalvas. Preserve o parecer original junto às evidência
   nunca para o gate. Três consertos falhados no mesmo teste viram questão de arquitetura, como
   aquela skill já manda.
 
-**Triagem: você confirma cada achado no código antes de despachar.** O revisor leu o candidato
-isolado; você tem o plano, as decisões do usuário e os riscos já aceitos. Uma linha por achado no
-documento do ciclo:
+**Triagem de engenheiro-chefe: você confirma cada achado no código e classifica antes de despachar.** O revisor leu o candidato isolado; você é o engenheiro-chefe e tem o plano, as decisões do usuário e os riscos já aceitos. Uma linha por achado no documento do ciclo:
 
 | Achado | Prova | Veredito | Dono |
 | --- | --- | --- | --- |
@@ -68,11 +66,13 @@ Prefixe o ID com o leitor, mesmo quando só há um. Use a tabela existente por g
 Na prova, indique como reproduziu ou refutou. Duas ocorrências da mesma causa preservam os dois
 IDs e podem referenciar uma só prova. O total bruto inclui todos os relatos, antes de agrupar.
 
-O veredito é um de três. **Bloqueio real:** vira correção antes do passo irreversível. **Real,
-não bloqueia:** residual com dono na watchlist, e o usuário vê. **Refutado:** com a evidência que o
-derruba. Refutar exige a mesma prova que o gate teve de dar; descartar sem ela é como um aviso da
-rodada 1 voltou como defeito duas rodadas depois (seção *O advisor*). Achado que contradiz decisão
-do usuário registrada no plano não é bloqueio, é a decisão; vai ao usuário só se trouxer fato novo.
+Classifique cada achado em um destes vereditos (validados por `triagem.py`):
+1. **`bloqueio real` (corrigir agora):** regressão introduzida pelo PR, falha em teste/laboratório/homologação, risco grave de dado/privacidade/segurança ou contrato quebrado do plano.
+2. **`real, não bloqueia` (backlog / adiar):** defeito pré-existente fora do escopo sem sintoma ativo em produção ou variação/paráfrase sintética de borda inventada pelo revisor — vira residual visível ao usuário, sem travar a entrega.
+3. **`escalar ao usuário` (antes de agir):** correção que exige reescrita arquitetural não prevista ou expansão de escopo. Nunca amplie a arquitetura silenciosamente para agradar o parecer.
+4. **`refutado`:** derrubado com a mesma evidência que o gate teve de dar (descartar achado real sem prova continua proibido).
+
+Achado que contradiz decisão do usuário registrada no plano não é bloqueio, é a decisão; vai ao usuário só se trouxer fato novo.
 
 **Antes de distribuir correções**, confira a tabela contra os pareceres. Use o total anunciado
 por cada leitor (bloqueios mais ressalvas). Se recebeu texto sem IDs, identifique cada ocorrência

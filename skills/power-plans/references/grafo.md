@@ -13,9 +13,10 @@ Corte nesta ordem:
    contrato ou ponto de integração (abaixo). Não use "componente conexo do grafo": uma única aresta
    cruzada junta tudo num grupo só, e o paralelo some de novo. Conte as arestas cruzadas e escreva o
    número no §2.1.
-2. **Cada trilha vira uma onda paralela com coordenador secundário** (seção abaixo), sempre que for
-   seguro. É o padrão, não a exceção. Trilha de uma tarefa só não justifica coordenador: entra na
-   onda de quem a consome ou na do principal.
+2. **Cada trilha com 3+ tarefas vira uma onda paralela com coordenador secundário somente offline**
+   (seção abaixo), sempre que for seguro. É o padrão para trilhas maiores, não a exceção. Trilha de
+   uma ou duas tarefas não justifica coordenador próprio: entra na onda de quem a consome ou na do
+   principal.
 3. **Dentro da onda, despache por dependência.** Uma tarefa sobe assim que as dependências dela
    foram aceitas, sem esperar as vizinhas da mesma profundidade.
 
@@ -119,11 +120,12 @@ de uma aresta devolve o plano às camadas.
 
 O plano escreve quatro coisas:
 
-1. **A tabela de papéis.** Só o principal integra na branch principal, publica (homologação
-   inclusive), roda teste ponta a ponta, aplica migração e escreve em dado: com dois coordenadores
-   publicando no mesmo recurso único (um ambiente de homologação, um ambiente de teste por tipo), o
-   teste de um roda com o código do outro. O coordenador de onda despacha e aceita os workers
-   dela, roda a suíte, commita no próprio branch e resolve os conflitos com a branch principal.
+1. **A tabela de papéis.** Só o principal integra na branch principal, edita contratos congelados,
+   roda costura real entre trilhas, publica (homologação, laboratório ou produção), abre PR, aplica
+   migração e escreve em dado: com dois coordenadores publicando no mesmo recurso único, o teste de
+   um roda com o código do outro. O coordenador de onda atua **somente offline** na worktree dela:
+   despacha e aceita os workers da trilha, roda a suíte local, commita no próprio branch e resolve
+   os conflitos com a branch principal.
 2. **Os arquivos que duas ondas tocam**, com o trecho de cada uma. Mesmo trecho nas duas é colisão:
    junte, serialize ou parta, como dentro de uma onda.
 3. **A ordem de integração**, que é também a ordem dos rebases.

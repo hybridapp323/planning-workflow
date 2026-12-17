@@ -65,7 +65,7 @@ def conferir(ciclo, pareceres):
             erros.append(f"linha {n}: preencha achado, prova, veredito e dono. Escape barras verticais internas.")
             continue
         achado, _, veredito, _ = row
-        if veredito.lower() not in ("bloqueio real", "real, não bloqueia", "refutado"):
+        if veredito.lower() not in ("bloqueio real", "real, não bloqueia", "escalar ao usuário", "refutado"):
             erros.append(f"linha {n}: veredito inválido para {achado}")
         vistos[achado] += 1
     for nome, itens in (("ausentes", esperado - vistos.keys()), ("extras", vistos.keys() - esperado),

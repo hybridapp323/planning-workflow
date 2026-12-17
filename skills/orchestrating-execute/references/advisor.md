@@ -23,6 +23,7 @@ usuário só pela contagem. Entregue histórico, critério ainda vermelho, custo
 direção pretendida e alternativas. Peça decisão de mecanismo, contraprova e lote mínimo.
 O coordenador só retoma dentro da autorização após prova causal offline e controles.
 Requisito, residual, ação sem autorização ou quota paga adicional continuam com o usuário.
+O advisor não pode pedir gate extra, condicionar avanço a carimbo `APROVA` nem ampliar escopo; qualquer recomendação fora desse limite é descartada pelo engenheiro-chefe.
 Modelo indisponível deve ser relatado sem troca silenciosa nem liberação do gasto.
 
 A alteração na skill global `orchestration` é reproduzível pelo

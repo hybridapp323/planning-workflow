@@ -21,14 +21,16 @@ gate. Medido em 20 e 21/09/2026: quatro ondas com um gate por onda rodaram cinco
 tarefas de correção; seis tarefas com um gate rodaram um, corrigiram com teste e publicaram na
 mesma noite.
 
-Um gate é uma tarefa como as outras, com nível, dono e dependência. O passo do coordenador que
-ele guarda só acontece depois de o gate ter rodado e de as correções aceitas passarem na suíte e
-no E2E. **BLOQUEIA não pede segunda rodada; pede correção com teste**, e teste que reprova volta
-para correção, nunca para o gate. Escreva isso no plano com essas
-palavras: "C<z> não acontece sem a aprovação do gate" é a frase que faz o executor chamar o
-revisor de novo até ouvir PASSA. **Proibido gate extra fora do plano:** durante a execução, um
-gate extra ou nova rodada só existe como exceção quando o coordenador identificar mudança grande
-de escopo, explicar o motivo ao usuário e receber autorização explícita antes.
+Um gate é uma tarefa como as outras, com nível, dono e dependência. A sequência fixa é: **o gate
+roda uma vez → correções dos achados confirmados com teste → aprovação na suíte, laboratório e
+homologação → deploy/publicação** (produção só sob instrução explícita do usuário; homologação e
+laboratório rodam automaticamente). **BLOQUEIA não pede segunda rodada; pede correção com teste**,
+e teste que reprova volta para correção, nunca para o gate. Jamais escreva no plano
+`"C<z> não acontece sem a aprovação do gate"` (`plan-lint.py` bloqueia essa frase): essa redação
+faz o executor chamar o revisor de novo até ouvir PASSA. **Proibido gate extra fora do plano:**
+durante a execução, um gate extra ou nova rodada só existe como exceção quando o coordenador
+identificar mudança grande de escopo, explicar o motivo ao usuário e receber autorização explícita
+antes.
 
 **O plano declara o modelo e orçamento do advisor, sem agendar consulta.** Use o mesmo modelo
 e esforço da linha `Gate / Advisor`. Além de mecanismo/contrato, limite técnico de candidatas,

@@ -40,6 +40,7 @@ class Triagem(unittest.TestCase):
 
     def test_mesmo_id_por_leitor_e_ressalva(self):
         self.check_table("| Outra | Lista |\n|---|---|\n| 1 | 2 |\n" + TABELA, 0, "3/3")
+        self.check_table(TABELA.replace("real, não bloqueia", "escalar ao usuário"), 0, "3/3")
 
     def test_total_igual_com_troca_de_id_nao_fecha(self):
         self.check_table(TABELA.replace("B R1", "A B1"), 1, "B R1")
