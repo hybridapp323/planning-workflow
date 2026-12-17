@@ -143,7 +143,10 @@ nativos, transições curtas, retorno, interrupção e primeiro toque.
 2. **Primeiro estado**, compare antes de ampliar. Por ID, abra o original e a implementação
    em paralelo na mesma plataforma, tamanho útil, tema, conteúdo, permissão e posição de
    rolagem. Confira enquadramento, hierarquia, tipo, cor, material, ícone, espaçamento e alvo
-   de toque. Comprove no código a peça real por trás do controle.
+   de toque. Comprove no código a peça real por trás do controle nos dois sentidos: nunca
+   rebaixe um controle nativo da plataforma para imitar a simulação do protótipo, e recuse
+   substituto customizado quando o guia visual ou o mapa exigir controle nativo sem exceção
+   técnica aprovada.
 3. **Movimento**, grave as duas sequências completas, aplicação em modo de produção. Alinhe no
    gatilho e percorra a janela inteira na cadência original. Meça duração, fases, trajetória,
    sobreposição e transição entre cenas. Tiras ilustram as medições. Amostra esparsa pode

@@ -120,7 +120,7 @@ sozinho: releia a referência da fase em que você está antes de continuar.
   com `scripts/triagem.py` (`references/gate.md`). Antes de avançar, confira a prova por ID,
   os outros caminhos da mesma regra e o conjunto corrigido. Aproveite a revisão prevista do PR
   para o que mudou. Falha volta para correção via `systematic-debugging`, sem repetir o gate.
-- **Fidelidade visual independente** (`references/fidelidade-visual.md`). Mesmo sem gate, após aceite e correções técnicas e antes de integrar definitivamente ou publicar, despache uma única sessão limpa quando indicada. Só o coordenador corrige e comprova. Exija o fechamento automático.
+- **Fidelidade visual independente** (`references/fidelidade-visual.md`). Mesmo sem gate, após aceite e correções técnicas e antes de integrar definitivamente ou publicar, despache uma única sessão limpa quando indicada. Só o coordenador corrige e comprova. O revisor nunca penaliza controle nativo por limitação do protótipo e audita o inverso (peça customizada onde o guia exige nativo). Exija o fechamento automático.
 - **Trava pós-revisão de PR (`references/gate.md`):** qualquer correção nascida de revisão de PR que
   altere lógica de produção ou contrato exige **conferência cruzada de funções/rotinas irmãs** e
   **re-execução do teste integrado real de costura** sobre a árvore integrada antes do merge

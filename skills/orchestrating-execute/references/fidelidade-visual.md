@@ -40,9 +40,25 @@ Escreva apenas suas provas e seu parecer na pasta indicada.
    Compare lado a lado em condições equivalentes de dados, dimensão útil, tema, plataforma,
    acesso e posição. Confira também erro, vazio e carregamento quando existirem.
 3. Confira hierarquia, textos, fonte, medidas, ícones, alinhamento, sombras, materiais,
-   camadas e alvo de toque. Reprodução fiel preserva o aprovado. Representação nativa exige
-   confirmar o controle real e só libera a variação intrínseca descrita na aprovação.
-   Adaptação aprovada só libera a diferença autorizada para aquela plataforma.
+   camadas e alvo de toque. Reprodução fiel preserva o aprovado. Adaptação aprovada só
+   libera a diferença autorizada para aquela plataforma.
+   **Controles nativos da plataforma (conferência nos dois sentidos):**
+   - **Nunca penalize um controle nativo contra a simulação do protótipo.** Protótipos web
+     ou estáticos não renderizam controles nativos do sistema operacional (botões, seletores,
+     folhas, barras, campos); apenas os aproximam. Não reprove nem peça substituição de um
+     controle nativo real por componente desenhado à mão devido a diferenças intrínsecas de
+     renderização do sistema (material, brilho, borda, peso ou tipografia internos do controle).
+     Confirme no código que o controle nativo correto foi usado e verifique posição, hierarquia,
+     texto, ícone, área de toque, estados e comportamento.
+   - **Audite no sentido inverso (omissão de nativo bloqueia).** Confronte o código e as
+     capturas com o guia visual do projeto e o mapa de peças. Sempre que um controle deveria
+     ser nativo segundo o guia visual ou o mapa — e foi entregue como componente customizado
+     ou genérico sem exceção técnica justificada e aprovada (por exemplo, animação ou gesto que
+     o controle nativo não suporta) — marque o item como `diverge` (nunca `confere`), indicando
+     o controle nativo esperado e eventual inconsistência com telas irmãs.
+   Medido em 12/2026: comparar aparência de botão nativo contra protótipo web levou um revisor
+   a reprovar o controle nativo e induzir sua troca por botão genérico, enquanto um botão de
+   ação em outra tela passou sem usar o controle nativo exigido pelo guia visual.
 4. Grave as duas sequências completas, produto em modo de produção. Veja em velocidade
    normal e depois todos os quadros alinhados pelo gatilho. Compare duração, curvas,
    trajetória, efeitos, sincronismo, continuidade, piscadas, saltos e travamentos. Distinga
